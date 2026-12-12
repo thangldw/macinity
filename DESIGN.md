@@ -22,7 +22,7 @@ Global macOS users and developers, with EN/VI/JA/ZH localization. Japanese local
 
 ### Visual and component ownership
 
-The public landing, guide and privacy pages follow the KakeFlow product-page design. Load macinity-page.css first and the portfolio site-shell.css last. The shell supplies the white and dark canvases, accent, typography, controls, scrollbar and portfolio header. The route stylesheet composes the two-column hero, signal diagram, capability grid and reading sections. The app icon identifies Macinity within the diagram. MacinityTheme.swift remains the native palette owner. The generated macinity-brand.css is a legacy asset and is not loaded by these pages.
+The public landing, guide and privacy pages follow the KakeFlow product-page design. Load macinity-page.css first and the portfolio site-shell.css last. The shell supplies the white and dark canvases, accent, typography, controls, scrollbar and portfolio header. The route stylesheet composes the two-column hero, signal diagram, capability grid and reading sections. The app icon identifies Macinity within the diagram. MacinityTheme.swift remains the native palette owner.
 
 ### Content and behavior
 
