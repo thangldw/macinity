@@ -1,10 +1,10 @@
 # Draft cask for a personal tap (for example thangldw/homebrew-tap/Casks/macinity.rb).
 # Not published: the tap repository does not exist yet, and the release is ad-hoc signed and
 # not notarized, so Homebrew's official cask repository would reject it.
-# On each release, update `version` and `sha256` from release.json (publishedDMGSHA256).
+# `version` and `sha256` are written from release.json by scripts/sync_cask.py; do not edit them by hand.
 cask "macinity" do
   version "3.2.0"
-  sha256 "57aa780a4a3b86af79661fcc78641621fd9f660424d148da0beb52b70eec73e7"
+  sha256 "77f691dc585ae52108ca11fad722a8c8225a418f1e65abbf9fae104b3408f819"
 
   url "https://github.com/thangldw/macinity/releases/download/v#{version}/Macinity-#{version}.dmg"
   name "Macinity"
