@@ -15,9 +15,9 @@ Adds a menu-bar quick panel, `macinity://` links, opt-in clipboard history with 
 
 ### Install and release status
 
-Macinity 3.2.0 is published. Use the [release page](https://github.com/thangldw/macinity/releases/tag/v3.2.0) for published assets; a local build is not a published download. The release is ad-hoc signed and **not notarized**. macOS may require **System Settings → Privacy & Security → Open Anyway** after the first blocked launch. Do not disable Gatekeeper or remove quarantine. Requirements: macOS 13+, ARM64 or x86_64; physical Intel/macOS 13 verification remains incomplete. Homebrew installation is unavailable.
+Macinity 3.2.0 is published. Use the [release page](https://github.com/thangldw/macinity/releases/tag/v3.2.0) for published assets; a local build is not a published download. The release is ad-hoc signed and **not notarized**. macOS may require **System Settings → Privacy & Security → Open Anyway** after the first blocked launch. Do not disable Gatekeeper or remove quarantine. Requirements: macOS 13+, ARM64 or x86_64; physical Intel/macOS 13 verification remains incomplete. Homebrew installation is unavailable; `packaging/homebrew/macinity.rb` is an unpublished draft cask.
 
-Download the DMG and matching SHA-256 file, verify the checksum, open the disk image, read the first-launch guide and drag Macinity.app into Applications. Retain your data when upgrading: bundle ID the existing bundle identifier and the existing Application Support directory intentionally remain unchanged.
+Download the DMG and matching SHA-256 file, verify the checksum, open the disk image, read the first-launch guide and drag Macinity.app into Applications. Upgrades keep your data: the bundle identifier `com.thang.toolbox` and the `~/Library/Application Support/Toolbox` directory intentionally remain unchanged.
 
 ### What you can do
 
@@ -37,18 +37,18 @@ No account, telemetry, analytics, automatic deletion or cloud sync. Explicit net
 
 ### Build, contribute and documentation
 
-Build with Swift 6 and full Xcode. From `apps/macinity`, run `swift test`, `./scripts/test_monitoring.sh`, `./scripts/lint_localizations.swift`, `./scripts/build_universal.sh` and `./scripts/build_dmg.sh`. The resulting app is `dist/Macinity.app`; the source executable and modules use `Macinity`. Verify with `./scripts/verify_release.sh --allow-adhoc`; this checks structural integrity, not Apple notarization.
+Requires Swift 6 on macOS 13+. `swift test` needs full Xcode for XCTest; Command Line Tools can run the smoke scripts and the release build. From `apps/macinity`, run `swift test`, the smoke scripts `./scripts/test_core.sh`, `./scripts/test_storage.sh`, `./scripts/test_changes.sh`, `./scripts/test_app.sh` and `./scripts/test_monitoring.sh`, then `./scripts/lint_localizations.swift`. Build with `./scripts/build_app.sh` (host architecture) or `./scripts/build_universal.sh` (ARM64 + x86_64), then `./scripts/build_dmg.sh`. The app is `apps/macinity/dist/Macinity.app`; the source executable and modules use `Macinity`. `script/build_and_run.sh` builds and launches it. Verify with `./scripts/verify_release.sh --allow-adhoc`; this checks structural integrity, not Apple notarization. From the repository root, `bash tests/documentation_contract.sh` checks the documentation.
 
 Read [User guide](docs/USER-GUIDE.md), [Architecture](docs/ARCHITECTURE.md), [Operations](docs/OPERATIONS.md), [Release operations](docs/OPERATIONS-RELEASE.md), [Contributing](CONTRIBUTING.md) and [Changelog](CHANGELOG.md). Previous Macinity releases remain in GitHub's immutable tag/release history. [Apache License 2.0](LICENSE).
 
 ## Tiếng Việt
 
-Macinity 3.2.0 hợp nhất giám sát và tiện ích trong không gian quản lý Mac native. Phát triển bởi [thangldw](https://thangldw.github.io/) & Codex.
+Macinity 3.2.0 hợp nhất giám sát và tiện ích trong một workspace quản lý Mac native. Phát triển bởi [thangldw](https://thangldw.github.io/) & Codex.
 
 - Action Center gom mục yêu thích và thao tác gần đây; Smart Diagnostics giải thích trạng thái CPU, bộ nhớ, dung lượng và mạng quan sát được. Work Profiles cho xem trước thao tác workspace, âm thanh và Keep Awake.
 - Tiện ích gồm startup/background, Keep Awake, ổ ngoài/file đang mở, cổng, đổi tên hàng loạt có preview/hoàn tác, SHA-256, so sánh thư mục, package/runtime và quản lý thiết bị/workspace.
-- Bổ sung thông tin pin/lịch sử sạc xả, nhóm cảm biến dễ đọc, tách Disk/Network, tự quét ứng dụng và tiện ích Wi-Fi.
-- Hỗ trợ Anh, Việt, Nhật và Trung giản thể; ngôn ngữ/giao diện nằm trong Settings.
+- Bổ sung thông tin pin và lịch sử sạc xả, nhóm cảm biến dễ đọc, màn hình Disk và Network riêng, tự quét ứng dụng và tiện ích Wi-Fi.
+- Hỗ trợ tiếng Anh, Việt, Nhật và Trung giản thể; ngôn ngữ và giao diện nằm trong Settings.
 
 ### Mới trong 3.2
 
@@ -56,69 +56,69 @@ Thêm bảng nhanh trên menu bar, liên kết `macinity://`, lịch sử clipbo
 
 ### Cài đặt và trạng thái release
 
-Macinity 3.2.0 đã phát hành. Tải artifact đã công bố từ [release page](https://github.com/thangldw/macinity/releases/tag/v3.2.0); local build không phải download đã phát hành. Release ký ad-hoc và **chưa notarize**. Khi lần mở đầu bị chặn, macOS có thể yêu cầu **System Settings → Privacy & Security → Open Anyway**. Không tắt Gatekeeper/xóa quarantine. Yêu cầu macOS 13+, ARM64/x86_64; kiểm chứng Intel/macOS 13 vật lý còn thiếu. Chưa có Homebrew.
+Macinity 3.2.0 đã phát hành. Tải artifact đã công bố từ [release page](https://github.com/thangldw/macinity/releases/tag/v3.2.0); bản build cục bộ không phải bản phát hành. Release ký ad-hoc và **chưa notarize**. Khi lần mở đầu bị chặn, macOS có thể yêu cầu **System Settings → Privacy & Security → Open Anyway**. Không tắt Gatekeeper hay xóa quarantine. Yêu cầu macOS 13+, ARM64 hoặc x86_64; kiểm chứng trên máy Intel/macOS 13 thật còn thiếu. Chưa cài được qua Homebrew; `packaging/homebrew/macinity.rb` là bản nháp cask chưa công bố.
 
-Tải DMG và SHA-256 cùng phiên bản, xác minh checksum, mở disk image, đọc hướng dẫn và kéo Macinity.app vào Applications. Khi nâng cấp giữ dữ liệu: bundle ID bundle identifier hiện có và thư mục Application Support hiện có được giữ nguyên có chủ đích.
+Tải DMG và file SHA-256 cùng phiên bản, xác minh checksum, mở disk image, đọc hướng dẫn mở lần đầu và kéo Macinity.app vào Applications. Nâng cấp vẫn giữ dữ liệu: bundle identifier `com.thang.toolbox` và thư mục `~/Library/Application Support/Toolbox` được giữ nguyên có chủ đích.
 
 ### Chức năng
 
-- Giám sát: identity/trend process, CPU/memory, tốc độ disk/network, battery/thermal, menu-bar tùy chọn.
-- Phần cứng: profile máy, nhiệt độ CPU/GPU mapped khả dụng, RPM quạt, nhiệt pin/công suất hệ thống quan sát; freshness/missing rõ ràng.
-- Wi-Fi/LAN: interface/IP/gateway/DNS/media/carrier, signal/channel/link rate và nearby scan theo nút.
-- Phép đo mạng: DNS/TCP443 tới đích nhập và20probe ICMP latency/loss/jitter; cancel và timestamp kết quả cũ.
-- Health: history local bounded mặc định tắt, baseline median, sensor chart phiên/JSON/CSV, in-app alert opt-in.
-- Thay đổi mạng: connection/path observations trong RAM phiên opt-in; không packet capture/firewall.
-- Storage/projects: allocation thư mục, duplicate candidates, artifact rebuildable trong root đã chọn, developer workspace/growth checkpoints.
-- Applications: dossier/leftover có evidence; evidence không phải quyền xóa. Đổi priority CPU cần review rõ ràng.
-- Changes/recovery: evidence installer/comparison, duyệt trước khi chuyển file đủ điều kiện vào Trash, restore khi path gốc trống.
+- Giám sát trực tiếp: định danh và xu hướng process, CPU/bộ nhớ, tốc độ disk/network, pin/nhiệt độ và trạng thái menu bar tùy chọn.
+- Phần cứng: hồ sơ máy, nhiệt độ CPU/GPU đã map (nếu có), RPM quạt, nhiệt độ pin và công suất hệ thống quan sát được, kèm độ mới và số đo thiếu.
+- Wi-Fi/LAN: interface/IP/gateway/DNS/media/carrier, tín hiệu/kênh/link rate Wi-Fi và quét mạng lân cận khi bấm nút.
+- Đo mạng: kiểm tra DNS/TCP443 tới đích đã nhập và 20 probe ICMP đo latency/loss/jitter theo nút bấm; có hủy và giữ timestamp kết quả cũ.
+- Health: lịch sử cục bộ có giới hạn, mặc định tắt, baseline trung vị, biểu đồ cảm biến theo phiên, xuất JSON/CSV và cảnh báo trong app khi bật.
+- Thay đổi mạng: quan sát kết nối/đường đi trong phiên khi bật; không bắt gói tin, không phải firewall.
+- Storage/projects: phân bổ thư mục, ứng viên trùng lặp, artifact dựng lại được trong thư mục gốc đã chọn, developer workspace và mốc tăng trưởng.
+- Applications: hồ sơ ứng dụng và phần còn sót có bằng chứng; bằng chứng không phải quyền xóa. Đổi priority CPU cần duyệt rõ ràng.
+- Changes/recovery: bằng chứng installer, so sánh, duyệt trước khi chuyển file đủ điều kiện vào Trash và khôi phục khi đường dẫn gốc còn trống.
 
 ### Privacy và giới hạn
 
-Không account/telemetry/analytics/tự xóa/cloud sync. Probe explicit kết nối đích bạn nhập; checkupdate kết nối GitHub. History tùy chọn/bounded. Quyền mở coverage không cấp quyền xóa. Mapping sensor theo model; linkrate không Internet speed, snapshot không proofexclusivebytes, quan sát connection không firewall. [Privacy](PRIVACY.md), [Security](SECURITY.md), [release readiness](docs/production/RELEASE-READINESS.md) ghi checks đã chạy và giới hạn.
+Không account, telemetry, analytics, tự xóa hay cloud sync. Probe chủ động chỉ kết nối tới đích bạn nhập; kiểm tra cập nhật kết nối GitHub. Lịch sử là tùy chọn và có giới hạn. Quyền hệ thống mở rộng phạm vi quan sát, không cấp quyền xóa. Mapping cảm biến phụ thuộc model; link rate không phải tốc độ Internet, snapshot không chứng minh dung lượng độc quyền và quan sát kết nối không phải firewall. Xem [Privacy](PRIVACY.md), [Security](SECURITY.md) và [release readiness](docs/production/RELEASE-READINESS.md) về các kiểm tra đã chạy và giới hạn còn lại.
 
 ### Build, đóng góp và tài liệu
 
-Build bằng Swift 6 và bộ Xcode đầy đủ. Từ `apps/macinity`, chạy `swift test`, `./scripts/test_monitoring.sh`, `./scripts/lint_localizations.swift`, `./scripts/build_universal.sh`, `./scripts/build_dmg.sh`. App là `dist/Macinity.app`; executable/module trong source dùng `Macinity`. `./scripts/verify_release.sh --allow-adhoc` kiểm tra tính toàn vẹn của bộ cài, không chứng minh notarization.
+Cần Swift 6 trên macOS 13+. `swift test` cần full Xcode cho XCTest; Command Line Tools chạy được smoke script và release build. Từ `apps/macinity`, chạy `swift test`, các smoke script `./scripts/test_core.sh`, `./scripts/test_storage.sh`, `./scripts/test_changes.sh`, `./scripts/test_app.sh` và `./scripts/test_monitoring.sh`, rồi `./scripts/lint_localizations.swift`. Build bằng `./scripts/build_app.sh` (kiến trúc máy hiện tại) hoặc `./scripts/build_universal.sh` (ARM64 + x86_64), rồi `./scripts/build_dmg.sh`. App nằm ở `apps/macinity/dist/Macinity.app`; executable và module trong source dùng `Macinity`. `script/build_and_run.sh` build rồi mở app. `./scripts/verify_release.sh --allow-adhoc` kiểm tra tính toàn vẹn cấu trúc, không chứng minh Apple notarization. Từ thư mục gốc repository, `bash tests/documentation_contract.sh` kiểm tra tài liệu.
 
-Xem [User guide](docs/USER-GUIDE.md), [Architecture](docs/ARCHITECTURE.md), [Operations](docs/OPERATIONS.md), [Release operations](docs/OPERATIONS-RELEASE.md), [Contributing](CONTRIBUTING.md), [Changelog](CHANGELOG.md). Release Macinity trước đó giữ trong tag/release history trên GitHub. [Apache-2.0](LICENSE).
+Xem [User guide](docs/USER-GUIDE.md), [Architecture](docs/ARCHITECTURE.md), [Operations](docs/OPERATIONS.md), [Release operations](docs/OPERATIONS-RELEASE.md), [Contributing](CONTRIBUTING.md) và [Changelog](CHANGELOG.md). Các release Macinity trước đó vẫn nằm trong lịch sử tag/release bất biến trên GitHub. [Apache License 2.0](LICENSE).
 
 ## 日本語
 
-Macinity 3.2.0は監視と各ツールをMac管理用のnative workspaceに統合します。[thangldw](https://thangldw.github.io/) & Codexが開発しました。
+Macinity 3.2.0 は、監視と各種ツールを Mac 管理用の native workspace に統合します。[thangldw](https://thangldw.github.io/) & Codex が開発しました。
 
-- Action Centerはお気に入りと最近の操作、Smart DiagnosticsはCPU・メモリ・容量・ネットワークの観測結果を表示します。Work Profilesはworkspace・音声・Keep Awake操作を事前確認します。
-- 起動項目、Keep Awake、外部ドライブとファイルロック、ポート、一括名称変更と取り消し、SHA-256、フォルダ比較、package/runtime、デバイスとworkspace管理を追加しました。
-- バッテリー詳細と充放電履歴、整理したセンサー、独立したDisk/Network画面、アプリの自動一覧、Wi-Fiツールを提供します。
-- 英語・ベトナム語・日本語・簡体字に対応し、言語と外観はSettingsで変更できます。
+- Action Center はお気に入りと最近の操作をまとめ、Smart Diagnostics は観測した CPU・メモリ・容量・ネットワークの状態を説明します。Work Profiles は workspace・音声・Keep Awake の操作を事前に確認できます。
+- 起動項目・バックグラウンド項目、Keep Awake、外部ドライブとファイルロック、ポート、プレビューと取り消し付きの一括名称変更、SHA-256、フォルダ比較、package/runtime の確認、デバイスと workspace の管理を提供します。
+- バッテリー詳細と充放電履歴、整理したセンサーグループ、独立した Disk/Network 画面、アプリの自動一覧、Wi-Fi ツールで監視を拡張します。
+- 英語・ベトナム語・日本語・簡体字中国語に対応し、言語と外観は Settings で変更できます。
 
-### 3.2の新機能
+### 3.2 の新機能
 
-メニューバーのクイックパネル、`macinity://`リンク、任意のクリップボード履歴とローカルスニペット、ヘルス通知の開く/スヌーズ、週次Macレポート、⌘Kツール検索、類似写真レビュー（似た写真をグループ化し残す/削除の候補を提示。削除は確認後にTrashへ移動）を追加。[ユーザーガイド](docs/USER-GUIDE.md)を参照。
+メニューバーのクイックパネル、`macinity://` リンク、任意のクリップボード履歴とローカルスニペット、ヘルス通知の開く/スヌーズ、週次 Mac レポート、⌘K ツール検索、類似写真レビュー（似た写真をグループ化し残す/削除の候補を提示。削除は確認後に Trash へ移動）を追加しました。[ユーザーガイド](docs/USER-GUIDE.md)を参照してください。
 
-### インストールとrelease状況
+### インストールと release 状況
 
-Macinity 3.2.0を公開しました。[Release page](https://github.com/thangldw/macinity/releases/tag/v3.2.0)に公開されたartifactを使用してください。Localbuildは公開downloadではありません。Ad-hoc署名で**notarize されていません**。初回起動がblockedの場合、**System Settings → Privacy & Security → Open Anyway**が必要なことがあります。Gatekeeper無効化/quarantine削除はしません。macOS 13+/ARM64/x86_64、physicalIntel/macOS 13検証は未完。Homebrewなし。
+Macinity 3.2.0 を公開しました。公開済みの artifact は [release page](https://github.com/thangldw/macinity/releases/tag/v3.2.0) から入手してください。ローカル build は公開版ではありません。Ad-hoc 署名で **notarize されていません**。初回起動がブロックされた場合、**System Settings → Privacy & Security → Open Anyway** が必要なことがあります。Gatekeeper の無効化や quarantine の削除はしないでください。macOS 13 以降、ARM64 または x86_64 が必要です。実機の Intel/macOS 13 での検証は未完了です。Homebrew ではインストールできません。`packaging/homebrew/macinity.rb` は未公開の cask 草案です。
 
-同versionのDMG/SHA-256をdownloadしてchecksum確認、diskimage内guideを読みMacinity.appをApplicationsへ。Upgrade時のデータを保持するためbundleID 既存bundle identifierと既存Application Supportディレクトリを意図的に維持します。
+同じ version の DMG と SHA-256 ファイルをダウンロードして checksum を確認し、disk image を開いて初回起動ガイドを読み、Macinity.app を Applications へドラッグします。アップグレード時にデータを保持するため、bundle identifier `com.thang.toolbox` と `~/Library/Application Support/Toolbox` ディレクトリは意図的に変更していません。
 
 ### 機能
 
-- ライブ監視：processidentity/trend、CPU/memory、disk/networkrate、battery/thermal、optionalmenu-bar。
-- Hardware：machineprofile、利用可能なmappedCPU/GPUtemp、fanRPM、batterytemp/観測systempower、freshness/missing表示。
-- Wi-Fi/LAN：interface/IP/gateway/DNS/media/carrier、signal/channel/linkrate、明示nearby scan。
-- Network測定：入力destinationのDNS/TCP443と20ICMPprobe latency/loss/jitter、cancel/以前のtimestamp保持。
-- Health：初期offのboundedlocalhistory、medianbaseline、sessionchart/JSON/CSV、opt-inin-appalert。
-- Networkchanges：opt-insessionconnection/path観測、packet capture/firewallなし。
-- Storage/projects：folderallocation/duplicatecandidate、選択root内rebuildableartifact、developerworkspace/growthcheckpoint。
-- Applications：dossier/evidence-linkedleftover。Evidenceは削除許可ではなく、CPUpriority変更は明示reviewが必要。
-- Changes/recovery：installerevidence/comparison、review後のeligibleTrash移動、元pathが空の場合のrestore。
+- ライブ監視：process の識別と推移、CPU/メモリ、disk/network の速度、バッテリー/温度、任意のメニューバー表示。
+- ハードウェア：マシン情報、利用可能な mapped CPU/GPU 温度、ファン RPM、バッテリー温度、観測したシステム電力。鮮度と欠測を表示します。
+- Wi-Fi/LAN：interface/IP/gateway/DNS/media/carrier、Wi-Fi の信号・チャネル・link rate、ボタン操作による周辺スキャン。
+- ネットワーク測定：入力した宛先への DNS/TCP443 チェックと 20 回の ICMP probe による latency/loss/jitter。キャンセルと以前の timestamp を保持します。
+- Health：初期状態でオフの上限付きローカル履歴、中央値ベースライン、セッションのセンサーグラフと JSON/CSV、任意のアプリ内アラート。
+- ネットワーク変化：任意で有効にするセッション中の接続/経路の観測。パケットキャプチャやファイアウォールではありません。
+- Storage/projects：フォルダ容量、重複候補、選択したルート内の再生成可能な artifact、developer workspace と増加チェックポイント。
+- Applications：アプリの詳細と証拠付きの残存ファイル。証拠は削除許可ではありません。CPU priority の変更には明示的な確認が必要です。
+- Changes/recovery：インストーラーの証拠と比較、確認後の対象ファイルの Trash への移動、元のパスが空いている場合の復元。
 
-### Privacyと制限
+### Privacy と制限
 
-Account/telemetry/analytics/自動削除/cloud syncなし。明示probeは入力先へ、updatecheckはGitHubへ接続。Historyはoptional/bounded。権限はcoverageを広げますが削除許可ではありません。Sensorはmodel依存、linkrateはInternet速度ではなくsnapshotのexclusivebytesやfirewallを証明しません。[Privacy](PRIVACY.md)、[Security](SECURITY.md)、[release readiness](docs/production/RELEASE-READINESS.md)に検証と制限を記載。
+アカウント、テレメトリ、アナリティクス、自動削除、クラウド同期はありません。明示的な probe は入力した宛先にのみ接続し、アップデート確認は GitHub に接続します。履歴は任意で上限付きです。権限は観測範囲を広げますが、削除を許可するものではありません。センサーの mapping は機種に依存します。link rate はインターネット速度ではなく、snapshot は専有容量を、接続の観測はファイアウォール機能を証明しません。実行した検証と残る制限は [Privacy](PRIVACY.md)、[Security](SECURITY.md)、[release readiness](docs/production/RELEASE-READINESS.md) に記載しています。
 
 ### Build・貢献・資料
 
-Swift 6 và bộ Xcode đầy đủでbuild。`apps/macinity`から`swift test`、`./scripts/test_monitoring.sh`、`./scripts/lint_localizations.swift`、`./scripts/build_universal.sh`、`./scripts/build_dmg.sh`。Appは`dist/Macinity.app`、source実行ファイル/moduleは`Macinity`です。`./scripts/verify_release.sh --allow-adhoc`はstructuralintegrityでApple notarization証明ではありません。
+macOS 13 以降で Swift 6 が必要です。`swift test` には XCTest のため完全な Xcode が必要で、smoke script と release build は Command Line Tools でも実行できます。`apps/macinity` で `swift test`、smoke script `./scripts/test_core.sh`、`./scripts/test_storage.sh`、`./scripts/test_changes.sh`、`./scripts/test_app.sh`、`./scripts/test_monitoring.sh`、続いて `./scripts/lint_localizations.swift` を実行します。`./scripts/build_app.sh`（現在のアーキテクチャ）または `./scripts/build_universal.sh`（ARM64 + x86_64）で build し、`./scripts/build_dmg.sh` を実行します。App は `apps/macinity/dist/Macinity.app`、source の実行ファイルと module は `Macinity` です。`script/build_and_run.sh` で build と起動ができます。`./scripts/verify_release.sh --allow-adhoc` は構造の整合性を確認するもので、Apple notarization を証明しません。リポジトリのルートで `bash tests/documentation_contract.sh` を実行するとドキュメントを検証できます。
 
-[User guide](docs/USER-GUIDE.md)、[Architecture](docs/ARCHITECTURE.md)、[Operations](docs/OPERATIONS.md)、[Release operations](docs/OPERATIONS-RELEASE.md)、[Contributing](CONTRIBUTING.md)、[Changelog](CHANGELOG.md)を参照。以前のMacinity releaseはGitHubtag/release historyで保持。[Apache-2.0](LICENSE)。
+[User guide](docs/USER-GUIDE.md)、[Architecture](docs/ARCHITECTURE.md)、[Operations](docs/OPERATIONS.md)、[Release operations](docs/OPERATIONS-RELEASE.md)、[Contributing](CONTRIBUTING.md)、[Changelog](CHANGELOG.md) を参照してください。以前の Macinity release は GitHub の変更不可な tag/release 履歴に残っています。[Apache License 2.0](LICENSE)。
