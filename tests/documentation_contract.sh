@@ -25,5 +25,6 @@ done
 
 if [[ "$repo_dir" == "$default_repo_dir" ]]; then
   python3 "$script_dir/checker_regressions.py"
+  python3 "$repo_dir/scripts/sync_cask.py" --check
 fi
 echo "PASS: Macinity documentation contract"
