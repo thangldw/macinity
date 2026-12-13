@@ -44,7 +44,7 @@ The current Macinity identity uses graphite canvas #151A23, surface #172335, sid
 | --- | --- | --- |
 | Area-only sidebar | Twenty-one direct routes under six headings | MacinityNavigation / MacinityCoordinator |
 | Hardware profile and sensors in one page | Separate My Mac and Thermals destinations | HardwareInspectorView.Mode |
-| Blue-grey dark canvas | Approved graphite observatory palette | MacinityTheme → sync_brand_tokens.py → website adapter |
+| Blue-grey dark canvas | Approved graphite observatory palette | MacinityTheme |
 | Native controls and one sampler | Retained | UX-CONTRACT / MonitoringCoordinator |
 
 
@@ -118,13 +118,13 @@ Mở rộng cho lập trình viên: Software có trang Công cụ lập trình k
 
 ### Workspace thống nhất — 15/10/2026
 
-Dùng hướng quan sát tối đã duyệt: canvas #0F1928, surface #172335, sidebar #131F30, chữ #EAF0FA, chữ phụ #ABBBD1, viền #2B3C54. Giữ Light/System và lựa chọn hiện tại. Lựa chọn giao diện và ngôn ngữ nằm trong Settings, không nằm ở sidebar, và vẫn chọn trực tiếp. Sidebar hiển thị trực tiếp 21 trang trong sáu nhóm. Bỏ ô tìm kiếm sidebar và hàng chọn trang trùng lặp. Danh sách cuộn khi cửa sổ thấp, Settings và Giới thiệu cố định phía dưới. Logo, mục điều hướng và footer dùng lề thống nhất cùng cột icon cố định; không dùng dropdown. Công cụ lưu trữ và mạng dùng toàn bộ chiều rộng; nút làm mới nằm trên hàng riêng. Ô tìm lựa chọn chỉ hiện khi có hơn tám mục hoặc đang lọc, kèm nút xóa nhanh. Hoạt động ổ đĩa nằm trong Tệp, gồm APFS, snapshots và I/O; Hoạt động mạng nằm trong Mạng, gồm kết nối, thay đổi kết nối và lưu lượng. Route cũ diskNetwork mở Hoạt động mạng. Tách hồ sơ phần cứng khỏi cảm biến. Trang nhiệt độ đưa số đo CPU/GPU cao nhất lên đầu, tiếp theo là năm nút nhóm trực tiếp; chỉ nhóm đang chọn có bảng bốn cột và biểu đồ cảm biến. Giữ mã tra cứu; bỏ bảng CPU/RAM/I/O không liên quan. Biểu đồ dùng mẫu cũ, giữ gap/generation của MonitoringChart. Ứng dụng tự quét chỉ đọc khi mở lần đầu cho mỗi model màn hình, giữ kết quả trong vòng đời model và có nút quét lại. Không chạy nhiều lượt đồng thời; phân biệt đang tải và kết quả rỗng. Ứng dụng dùng AppDossierView ở inspector340 point khi có ít nhất900 point; cửa sổ hẹp vẫn dùng sheet. Tổng quan dùng thông tin OS/RAM/CPU thật. Phạm vi tiện ích và giới hạn kiểm chứng hiện tại được ghi tại docs/product/SUPER-APP-EXPANSION.md. Theme vẫn có một owner, adapter website được sinh lại; control và sampler cũ được giữ.
+Dùng hướng quan sát tối đã duyệt: canvas #0F1928, surface #172335, sidebar #131F30, chữ #EAF0FA, chữ phụ #ABBBD1, viền #2B3C54. Giữ Light/System và lựa chọn hiện tại. Lựa chọn giao diện và ngôn ngữ nằm trong Settings, không nằm ở sidebar, và vẫn chọn trực tiếp. Sidebar hiển thị trực tiếp 21 trang trong sáu nhóm. Bỏ ô tìm kiếm sidebar và hàng chọn trang trùng lặp. Danh sách cuộn khi cửa sổ thấp, Settings và Giới thiệu cố định phía dưới. Logo, mục điều hướng và footer dùng lề thống nhất cùng cột icon cố định; không dùng dropdown. Công cụ lưu trữ và mạng dùng toàn bộ chiều rộng; nút làm mới nằm trên hàng riêng. Ô tìm lựa chọn chỉ hiện khi có hơn tám mục hoặc đang lọc, kèm nút xóa nhanh. Hoạt động ổ đĩa nằm trong Tệp, gồm APFS, snapshots và I/O; Hoạt động mạng nằm trong Mạng, gồm kết nối, thay đổi kết nối và lưu lượng. Route cũ diskNetwork mở Hoạt động mạng. Tách hồ sơ phần cứng khỏi cảm biến. Trang nhiệt độ đưa số đo CPU/GPU cao nhất lên đầu, tiếp theo là năm nút nhóm trực tiếp; chỉ nhóm đang chọn có bảng bốn cột và biểu đồ cảm biến. Giữ mã tra cứu; bỏ bảng CPU/RAM/I/O không liên quan. Biểu đồ dùng mẫu cũ, giữ gap/generation của MonitoringChart. Ứng dụng tự quét chỉ đọc khi mở lần đầu cho mỗi model màn hình, giữ kết quả trong vòng đời model và có nút quét lại. Không chạy nhiều lượt đồng thời; phân biệt đang tải và kết quả rỗng. Ứng dụng dùng AppDossierView ở inspector340 point khi có ít nhất900 point; cửa sổ hẹp vẫn dùng sheet. Tổng quan dùng thông tin OS/RAM/CPU thật. Phạm vi tiện ích và giới hạn kiểm chứng hiện tại được ghi tại docs/product/SUPER-APP-EXPANSION.md. Theme vẫn có một owner; control và sampler cũ được giữ.
 
 | Quy tắc trước | Quyết định | Runtime owner |
 | --- | --- | --- |
 | Sidebar chỉ có nhóm | Mười sáu trang trực tiếp trong sáu nhóm | MacinityNavigation / MacinityCoordinator |
 | Hồ sơ và cảm biến chung trang | Tách Máy Mac và Nhiệt độ | HardwareInspectorView.Mode |
-| Canvas tối xanh xám | Palette graphite đã duyệt | MacinityTheme → sync_brand_tokens.py → website adapter |
+| Canvas tối xanh xám | Palette graphite đã duyệt | MacinityTheme |
 | Control native và một sampler | Giữ nguyên | UX-CONTRACT / MonitoringCoordinator |
 
 
@@ -203,7 +203,7 @@ Ghi timestamp, CPU normalization, memory gồm cache, capacity khác rate, unsup
 | --- | --- | --- |
 | エリアだけのサイドバー | 六つの見出しに21ページを直接表示 | MacinityNavigation / MacinityCoordinator |
 | 構成情報とセンサーが同じページ | My MacとThermalsに分離 | HardwareInspectorView.Mode |
-| 青灰色の暗色canvas | 承認済みgraphite palette | MacinityTheme → sync_brand_tokens.py → website adapter |
+| 青灰色の暗色canvas | 承認済みgraphite palette | MacinityTheme |
 | Native controlと一つのsampler | 維持 | UX-CONTRACT / MonitoringCoordinator |
 
 
