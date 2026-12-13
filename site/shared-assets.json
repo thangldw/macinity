@@ -7,8 +7,8 @@
     },
     "product-support.js": {
       "source": "https://thangldw.github.io/js/support-dialog.js",
-      "sha256": "3216e02d0609c7e230bec3ccf0aa256e7cd80b7a4cae98affe6ffffa3f2dc887",
-      "canonicalCommit": "41a062d964acb4d7b439940388ef72301235ed13"
+      "sha256": "71aac8dfefc9bbd1705037afed66630e65f7920c615deb1e372c8d979b730b56",
+      "canonicalCommit": "f4e7797149114ddc6c9f1f2f63c4f5fda998a581"
     }
   }
 }
