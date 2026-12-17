@@ -26,3 +26,4 @@ hdiutil create \
 (cd "$(dirname "$dmg")" && shasum -a 256 "$(basename "$dmg")" > "$(basename "$checksum")")
 echo "Created: $dmg"
 echo "Checksum: $checksum"
+echo "After publishing, record this checksum as publishedDMGSHA256 in release.json and run scripts/sync_cask.py."
