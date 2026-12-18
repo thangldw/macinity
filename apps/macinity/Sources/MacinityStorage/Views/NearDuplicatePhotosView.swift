@@ -75,7 +75,7 @@ struct NearDuplicatePhotosView: View {
         ).font(.caption2).foregroundStyle(.secondary)
         if photo.id == group.recommendedID {
           Text(keepReasonText(group.keepReason)).font(.caption2.weight(.semibold))
-            .foregroundStyle(.green)
+            .foregroundStyle(MacinityTheme.positive)
         } else if let similarity = model.similarityToKeeper(photo, in: group) {
           Text(
             String(
@@ -84,7 +84,7 @@ struct NearDuplicatePhotosView: View {
           ).font(.caption2).foregroundStyle(.secondary)
         } else {
           Text(L10n.text("Chưa so sánh trực tiếp với ảnh giữ lại")).font(.caption2)
-            .foregroundStyle(.orange)
+            .foregroundStyle(MacinityTheme.caution)
         }
       }
       Spacer()
@@ -120,13 +120,13 @@ struct NearDuplicatePhotosView: View {
         Text(model.status).fixedSize(horizontal: false, vertical: true)
       }
       if let hint = model.hint {
-        Text(hint).font(.caption).foregroundStyle(.orange)
+        Text(hint).font(.caption).foregroundStyle(MacinityTheme.caution)
       }
       if let error = model.errorMessage {
-        Text(error).font(.caption).foregroundStyle(.red)
+        Text(error).font(.caption).foregroundStyle(MacinityTheme.critical)
       }
       ForEach(model.trashErrors, id: \.self) { message in
-        Text(message).font(.caption).foregroundStyle(.red)
+        Text(message).font(.caption).foregroundStyle(MacinityTheme.critical)
       }
       if model.skippedPhotos > 0 {
         Text(
@@ -134,7 +134,7 @@ struct NearDuplicatePhotosView: View {
             format: L10n.text(
               "Bỏ qua %lld ảnh có dấu vân tay giống hệt nhau (ảnh phẳng hoặc trống)"),
             model.skippedPhotos)
-        ).font(.caption).foregroundStyle(.orange)
+        ).font(.caption).foregroundStyle(MacinityTheme.caution)
       }
       if model.skippedFiles > 0 {
         Text(String(format: L10n.text("%lld ảnh không đọc được đã bị bỏ qua"), model.skippedFiles))

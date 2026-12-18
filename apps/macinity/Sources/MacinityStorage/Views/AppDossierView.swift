@@ -69,7 +69,7 @@ struct AppDossierView: View {
               Text(L10n.text(item.evidence)).font(.caption).foregroundStyle(.secondary)
               Label(L10n.text(item.confidence.title), systemImage: item.confidence.symbol)
                 .font(.caption)
-            }.padding(12).background(MacinityTheme.canvas, in: RoundedRectangle(cornerRadius: 8))
+            }.padding(12).background(MacinityTheme.canvas, in: RoundedRectangle(cornerRadius: MacinityTheme.compactRadius))
           }
           if app.leftovers.isEmpty {
             Text(L10n.text("No related data found within scan coverage."))

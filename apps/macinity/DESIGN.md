@@ -3,20 +3,20 @@ version: alpha
 name: Macinity
 description: Native macOS resource and storage workspace
 colors:
-  primary: "#2464DF"
-  background: "#F5F7FA"
+  primary: "#3F57D1"
+  background: "#FAF8F5"
   surface: "#FFFFFF"
-  text: "#17263C"
-  secondary: "#586D8A"
-  accent: "#2464DF"
+  text: "#1D2233"
+  secondary: "#4B5162"
+  accent: "#3F57D1"
 typography:
   sans:
     fontFamily: system-ui
   numeric:
     fontFamily: system-ui
 rounded:
-  surface: 16px
-  compact: 9px
+  surface: 20px
+  compact: 12px
 spacing:
   page: 28px
   section: 20px
@@ -27,6 +27,19 @@ omitted:
 # Macinity native design context
 
 ## English
+
+### Blue restyle — December 18, 2026
+
+The user picked brand blue #3F57D1 on a warm cream canvas for thangldw.github.io and their apps (option A of their mock-up, replacing an earlier sage proposal). MacinityTheme now uses that palette: warm off-white canvas, white surfaces with 20-point radii, thin warm borders and a 1-point shadow on the surface shape only, blue #3F57D1 for accent and prominent buttons, and pastel status tones (positive mint, caution mustard, critical rose, info sky), each with a fill and line. The Action Center identity strip is a blue hero banner with white text and translucent stat tiles; its content and button are unchanged. Choice chips use 12-point radii with a soft blue selection. Storage treemap tiles use fixed deep tones that keep white labels above 5:1. Dark mode is a matching blue-tinted variant. This supersedes the graphite and cobalt values below; the app icon and brand mark are unchanged.
+
+| Role | Light | Dark |
+| --- | --- | --- |
+| Canvas / surface / sidebar | #FAF8F5 / #FFFFFF / #F4F2EE | #12141C / #1A1D28 / #171A23 |
+| Ink / secondary / border | #1D2233 / #4B5162 / #E4E0D8 | #E6E8F0 / #B3B8C8 / #2C3142 |
+| Accent / accent soft | #3F57D1 / #EEF0FC | #9AA8F2 / #232A4A |
+| Prominent button fill (white text) | #3F57D1 | #3F57D1 |
+| Hero banner | #3F57D1 | #3F57D1 |
+| Positive / caution / critical / info ink | #2E7D46 / #8F6512 / #B04A4A / #2F6AA3 | #8FDCA1 / #ECC970 / #F0A8A8 / #9CC7F0 |
 
 Battery Health additionally reads macOS System Information on page entry or explicit refresh through a bounded, cancellable process. It reports system condition and maximum capacity independently of the raw full/design ratio, without retaining serial numbers or scheduled power events. Battery level and charging/power-source flags share the existing one-minute local Health History store and retention. The battery chart offers 1-hour, 24-hour and 7-day ranges; the latest 20 observed charging/discharging/external-power intervals break at missing, stale, paused, sleep or restarted sampling. No historical macOS battery records are imported and observation times are not exact plug/unplug times.
 
@@ -82,7 +95,7 @@ The user approved the Macinity observation-ring identity and the light diagnosti
 
 ### Colors
 
-MacinityCore/MacinityTheme.swift owns native adaptive tokens. Light values mirror this frontmatter. Dark canvas/surface/ink/secondary/border are #0F1928/#172335/#EAF0FA/#ABBBD1/#2B3C54. Chart/icon accent brightens to #73A8FF; primary actions keep #2464DF. System/light/dark is an app-local preference, default system, toolbox.appearance. Native selection, focus, pickers, tables and scrollbar rendering remain system owned. Status always includes text.
+MacinityCore/MacinityTheme.swift owns native adaptive tokens. Light values mirror this frontmatter. Dark canvas/surface/ink/secondary/border are #12141C/#1A1D28/#E6E8F0/#B3B8C8/#2C3142. Chart/icon accent brightens to #9AA8F2; prominent buttons keep #3F57D1 with white text. Status colors come from the positive/caution/critical/info tones, never raw system colors. System/light/dark is an app-local preference, default system, toolbox.appearance. Native selection, focus, pickers, tables and scrollbar rendering remain system owned. Status always includes text.
 
 ### Typography
 
@@ -94,11 +107,11 @@ Default1320×900, minimum960×640, sidebar220–280 with ideal240, main inset28 
 
 ### Elevation & Depth
 
-Grouped flat adaptive surfaces with1-point borders. No ornamental shadows/gradients or entrance animations. macOS owns sheet/menu depth and focus. Charts retain generation/missing-sample gaps and linear interpolation; a subtle area fill is data context.
+Grouped adaptive surfaces with 1-point borders and a 1-point, 4% shadow on the surface shape. No gradients or entrance animations. macOS owns sheet/menu depth and focus. Charts retain generation/missing-sample gaps and linear interpolation; a subtle area fill is data context.
 
 ### Shapes
 
-Surface radius16, compact control radius9; native controls retain OS geometry. The observation-Macinity icon comes from AppIcon.icns, the supplied MacinityLogo.png is bundled and displayed on a white contrast plate in Help. Existing file/driver identities are not inferred from branding.
+Surface radius 20, compact control radius 12, tone cards 18, hero banner 28; native controls retain OS geometry. The observation-Macinity icon comes from AppIcon.icns, the supplied MacinityLogo.png is bundled and displayed on a white contrast plate in Help. Existing file/driver identities are not inferred from branding.
 
 ### Components
 
@@ -109,6 +122,19 @@ MacinityTheme/macinitySurface are shared across app/Core/Storage. MacinityPageHe
 Display live timestamps, CPU normalization, occupied-memory cache semantics, capacity versus rates, unsupported and stale states. Only processes with measured CPU values are ranked in Overview; explicit sample coverage leads to the complete process view, where restricted processes remain visible. Never interpret app correlation as deletion permission. Native cleanup/recovery confirmations and exact target checks remain unchanged. Keep com.thang.toolbox, the existing data directory and preference keys stable; source modules and executable use Macinity.
 
 ## Tiếng Việt
+
+### Đổi sang tông xanh dương — 18/12/2026
+
+Người dùng chọn màu thương hiệu xanh dương #3F57D1 trên nền kem ấm cho thangldw.github.io và các app (phương án A trong bản mẫu, thay cho đề xuất sage trước đó). MacinityTheme dùng bảng màu này: nền trắng ngà ấm, surface trắng bo góc 20 point, viền mảnh tông ấm và bóng 1 point chỉ trên hình nền, xanh dương #3F57D1 cho màu nhấn và nút chính, cùng các tông pastel cho trạng thái (positive xanh bạc hà, caution vàng mù tạt, critical hồng, info xanh trời), mỗi tông có màu nền và viền. Dải thông tin máy ở Action Center thành banner xanh dương với chữ trắng và ô số liệu trong mờ; nội dung và nút giữ nguyên. Chip lựa chọn bo 12 point, mục đang chọn nền xanh dương nhạt. Ô treemap dung lượng dùng tông đậm cố định để chữ trắng trên 5:1. Chế độ tối là biến thể ánh xanh dương tương ứng. Thay thế các giá trị graphite và cobalt bên dưới; icon và brand mark giữ nguyên.
+
+| Vai trò | Sáng | Tối |
+| --- | --- | --- |
+| Nền / surface / sidebar | #FAF8F5 / #FFFFFF / #F4F2EE | #12141C / #1A1D28 / #171A23 |
+| Chữ / chữ phụ / viền | #1D2233 / #4B5162 / #E4E0D8 | #E6E8F0 / #B3B8C8 / #2C3142 |
+| Màu nhấn / nhấn nhạt | #3F57D1 / #EEF0FC | #9AA8F2 / #232A4A |
+| Nền nút chính (chữ trắng) | #3F57D1 | #3F57D1 |
+| Banner | #3F57D1 | #3F57D1 |
+| Chữ positive / caution / critical / info | #2E7D46 / #8F6512 / #B04A4A / #2F6AA3 | #8FDCA1 / #ECC970 / #F0A8A8 / #9CC7F0 |
 
 Sức khỏe pin đọc Thông tin hệ thống macOS khi mở trang hoặc bấm làm mới, qua tiến trình có giới hạn và có thể hủy. Tình trạng và dung lượng tối đa tách biệt với tỷ lệ dung lượng thô; không lưu số sê-ri hoặc lịch bật/tắt máy. Mức pin và trạng thái sạc/nguồn điện dùng kho Health History hiện có, ghi mỗi phút theo thời hạn lưu chung. Biểu đồ có khoảng 1 giờ, 24 giờ và 7 ngày; 20 khoảng sạc/xả/cắm nguồn gần nhất ngắt khi thiếu mẫu, dữ liệu cũ, tạm dừng, ngủ hoặc khởi động lại. Không nhập lịch sử pin cũ của macOS; thời gian quan sát không phải thời điểm cắm/rút sạc chính xác.
 
@@ -161,7 +187,7 @@ Người dùng chốt identity Macinity vòng quan sát và workspace diagnostic
 
 ### Colors
 
-MacinityCore/MacinityTheme.swift sở hữu token adaptive. Giá trị sáng theo frontmatter. Dark canvas/surface/ink/secondary/border: #0F1928/#172335/#EAF0FA/#ABBBD1/#2B3C54. Chart/icon accent #73A8FF; primary action #2464DF. Theme riêng app với key toolbox.appearance, mặc định system. macOS sở hữu selection/focus/picker/table/scrollbar. Trạng thái luôn có chữ.
+MacinityCore/MacinityTheme.swift sở hữu token adaptive. Giá trị sáng theo frontmatter. Dark canvas/surface/ink/secondary/border: #12141C/#1A1D28/#E6E8F0/#B3B8C8/#2C3142. Chart/icon accent #9AA8F2; nút chính #3F57D1 chữ trắng. Màu trạng thái lấy từ tông positive/caution/critical/info, không dùng màu hệ thống thô. Theme riêng app với key toolbox.appearance, mặc định system. macOS sở hữu selection/focus/picker/table/scrollbar. Trạng thái luôn có chữ.
 
 ### Typography
 
@@ -173,11 +199,11 @@ Mặc định1320×900, minimum960×640, sidebar220–280/ideal240, main inset28
 
 ### Elevation & Depth
 
-Surface adaptive phẳng, viền1 point; không shadow/gradient trang trí hoặc entrance animation. macOS sở hữu depth/focus sheet/menu. Chart giữ gap theo missing/generation, interpolation linear và area fill nhẹ có ý nghĩa dữ liệu.
+Surface adaptive, viền 1 point và bóng 1 point 4% chỉ trên hình nền; không gradient hoặc entrance animation. macOS sở hữu depth/focus sheet/menu. Chart giữ gap theo missing/generation, interpolation linear và area fill nhẹ có ý nghĩa dữ liệu.
 
 ### Shapes
 
-Surface16, control compact9; geometry control native. Icon từ AppIcon.icns; MacinityLogo.png được bundle và đặt trên nền trắng tương phản ở Help. Không suy diễn file/driver identity từ branding.
+Surface 20, control compact 12, tone card 18, banner 28; geometry control native. Icon từ AppIcon.icns; MacinityLogo.png được bundle và đặt trên nền trắng tương phản ở Help. Không suy diễn file/driver identity từ branding.
 
 ### Components
 
@@ -188,6 +214,19 @@ MacinityTheme/macinitySurface dùng chung app/Core/Storage. Header/status/Metric
 Ghi timestamp, CPU normalization, memory gồm cache, capacity khác rate, unsupported/stale. Overview chỉ xếp hạng CPU đã đo và hiển thị coverage; màn hình đầy đủ vẫn giữ process bị hạn chế quyền. App correlation không phải quyền xóa. Giữ confirmation/target checks cleanup-recovery, com.thang.toolbox, thư mục dữ liệu và preference keys cũ; source module/executable dùng Macinity.
 
 ## 日本語
+
+### ブルー配色への変更 — 2026年12月18日
+
+ユーザーは thangldw.github.io とアプリのブランドカラーとして、温かみのあるクリーム背景にブルー #3F57D1 を選びました（モックアップのA案。先に提案したセージ案を置き換えます）。MacinityTheme はこのパレットを使用します。温かみのあるオフホワイトの背景、角丸20ポイントの白いサーフェス、細く温かい境界線と図形のみに付ける1ポイントの影、アクセントと主要ボタンにはブルー #3F57D1、状態表示にはパステル調のトーン（positive ミント、caution マスタード、critical ローズ、info スカイ）を使い、それぞれ塗りと線を持ちます。Action Center のMac情報はブルーのヒーローバナーになり、白文字と半透明の数値タイルで表示します。内容とボタンは変更していません。選択チップは角丸12ポイントで、選択中は淡いブルー。ストレージのツリーマップは白文字が5:1以上になる濃い固定トーンを使います。ダークモードは青みを帯びた対応する配色です。下記のgraphite・cobaltの値を置き換えます。アイコンとブランドマークは変更しません。
+
+| 役割 | ライト | ダーク |
+| --- | --- | --- |
+| 背景 / サーフェス / サイドバー | #FAF8F5 / #FFFFFF / #F4F2EE | #12141C / #1A1D28 / #171A23 |
+| 文字 / 補助文字 / 境界線 | #1D2233 / #4B5162 / #E4E0D8 | #E6E8F0 / #B3B8C8 / #2C3142 |
+| アクセント / 淡いアクセント | #3F57D1 / #EEF0FC | #9AA8F2 / #232A4A |
+| 主要ボタンの塗り（白文字） | #3F57D1 | #3F57D1 |
+| ヒーローバナー | #3F57D1 | #3F57D1 |
+| positive / caution / critical / info の文字 | #2E7D46 / #8F6512 / #B04A4A / #2F6AA3 | #8FDCA1 / #ECC970 / #F0A8A8 / #9CC7F0 |
 
 バッテリー状態はページ表示時または手動更新時に、時間制限とキャンセル対応のプロセスでmacOSのシステム情報から取得します。状態と最大容量は生の容量比と分け、シリアル番号や電源イベントは保存しません。残量と充電・電源状態は既存のヘルス履歴に毎分記録し、共通の保存期間を使用します。グラフは1時間・24時間・7日間に対応し、直近20件の充電・放電・外部電源の観測区間は欠測、古い値、一時停止、スリープ、再起動で区切ります。過去のmacOS履歴は取り込まず、観測時刻を正確な接続・切断時刻とは扱いません。
 
@@ -240,7 +279,7 @@ Sleep Inspectorは既存surface/native refresh/process routeでBattery & Thermal
 
 ### Colors
 
-MacinityCore/MacinityTheme.swiftがadaptive tokenを所有。Lightはfrontmatter、darkは#0F1928/#172335/#EAF0FA/#ABBBD1/#2B3C54。Chart/icon accentは#73A8FF、actionは#2464DF。App-local toolbox.appearanceはsystem default。Native selection/focus/picker/table/scrollbarはOS管理、statusは文字付き。
+MacinityCore/MacinityTheme.swiftがadaptive tokenを所有。Lightはfrontmatter、darkは#12141C/#1A1D28/#E6E8F0/#B3B8C8/#2C3142。Chart/icon accentは#9AA8F2、主要ボタンは#3F57D1に白文字。状態色はpositive/caution/critical/infoトーンを使い、システム色を直接使いません。App-local toolbox.appearanceはsystem default。Native selection/focus/picker/table/scrollbarはOS管理、statusは文字付き。
 
 ### Typography
 
@@ -252,11 +291,11 @@ Default1320×900/min960×640、sidebar220–280/ideal240、main inset28/gap18–
 
 ### Elevation & Depth
 
-Flat adaptive surface/1pt border、装飾shadow/gradient/entrance animationなし。Sheet/menu depth/focusはOS。Chartはgeneration/missing gapとlinear interpolation、控えめなdata area fill。
+Adaptive surface/1pt border、図形のみに1pt・4%の影、gradient/entrance animationなし。Sheet/menu depth/focusはOS。Chartはgeneration/missing gapとlinear interpolation、控えめなdata area fill。
 
 ### Shapes
 
-Surface16/control9、native control geometry。AppIcon.icnsとbundled MacinityLogo.pngを使用し、Helpはwhite contrast plate。Brandからfile/driver identityを推測しません。
+Surface 20/control 12/tone card 18/banner 28、native control geometry。AppIcon.icnsとbundled MacinityLogo.pngを使用し、Helpはwhite contrast plate。Brandからfile/driver identityを推測しません。
 
 ### Components
 

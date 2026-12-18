@@ -27,7 +27,7 @@ struct DeveloperStorageView: View {
             ForEach(snapshot.developerData) { item in
               VStack(alignment: .leading, spacing: 8) {
                 HStack {
-                  Image(systemName: "terminal").foregroundStyle(.purple).frame(width: 24)
+                  Image(systemName: "terminal").foregroundStyle(MacinityTheme.accent).frame(width: 24)
                   VStack(alignment: .leading, spacing: 2) {
                     Text(item.name).fontWeight(.semibold)
                     Text(L10n.text(item.detail)).font(.caption).foregroundStyle(.secondary)
@@ -37,7 +37,7 @@ struct DeveloperStorageView: View {
                   Button("Finder") { model.reveal(item.url) }
                 }
                 Label(L10n.text(item.safetyNote), systemImage: "exclamationmark.shield")
-                  .font(.caption).foregroundStyle(.orange)
+                  .font(.caption).foregroundStyle(MacinityTheme.caution)
               }
               .padding(.vertical, 8)
             }
@@ -50,7 +50,7 @@ struct DeveloperStorageView: View {
                     systemName: runtime.isReferenced
                       ? "checkmark.shield.fill" : "questionmark.folder"
                   )
-                  .foregroundStyle(runtime.isReferenced ? .green : .orange)
+                  .foregroundStyle(runtime.isReferenced ? MacinityTheme.positive : MacinityTheme.caution)
                   VStack(alignment: .leading) {
                     Text("\(runtime.tool) \(runtime.version)").fontWeight(.medium)
                     Text(
@@ -75,7 +75,7 @@ struct DeveloperStorageView: View {
                 HStack {
                   Image(systemName: action.confidence.symbol).foregroundStyle(
                     action.confidence == .safe
-                      ? .green : action.confidence == .review ? .orange : .red)
+                      ? MacinityTheme.positive : action.confidence == .review ? MacinityTheme.caution : MacinityTheme.critical)
                   VStack(alignment: .leading, spacing: 3) {
                     Text(action.tool.rawValue).fontWeight(.medium)
                     Text(L10n.text(action.detail)).font(.caption).foregroundStyle(.secondary)

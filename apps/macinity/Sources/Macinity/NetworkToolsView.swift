@@ -344,7 +344,7 @@ struct NetworkToolsView: View {
                   "Weak or unencrypted network. Configure your router for WPA3 or WPA2-AES; avoid WEP and legacy WPA."
                 )
               )
-              .font(.caption).foregroundStyle(.orange)
+              .font(.caption).foregroundStyle(MacinityTheme.caution)
             }
             row("BSSID", network.bssid ?? L10n.text("Unavailable or permission restricted"))
             row(
@@ -363,7 +363,7 @@ struct NetworkToolsView: View {
                   "Weak signal: move closer to the access point before retrying authentication or connection tests."
                 )
               )
-              .font(.caption).foregroundStyle(.orange)
+              .font(.caption).foregroundStyle(MacinityTheme.caution)
             }
             if network.band == "2.4 GHz", let channel = network.channel {
               let overlapping = scan.networks.filter {

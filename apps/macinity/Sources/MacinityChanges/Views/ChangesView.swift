@@ -85,7 +85,7 @@ private struct ChangeRow: View {
   var body: some View {
     HStack(alignment: .top, spacing: 12) {
       Image(systemName: change.item.category.symbol)
-        .font(.title2).foregroundStyle(change.risk == .important ? .red : .purple)
+        .font(.title2).foregroundStyle(change.risk == .important ? MacinityTheme.critical : MacinityTheme.accent)
         .frame(width: 28)
       VStack(alignment: .leading, spacing: 5) {
         HStack(spacing: 8) {
@@ -112,7 +112,7 @@ private struct ChangeRow: View {
         .font(.caption).foregroundStyle(.secondary)
         if let reason = change.riskReason {
           Label(L10n.text(reason), systemImage: "lightbulb")
-            .font(.caption).foregroundStyle(change.risk == .important ? .red : .secondary)
+            .font(.caption).foregroundStyle(change.risk == .important ? MacinityTheme.critical : .secondary)
         }
       }
       Spacer()

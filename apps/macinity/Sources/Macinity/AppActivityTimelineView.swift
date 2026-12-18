@@ -98,6 +98,6 @@ struct AppActivityTimelineView: View {
             .font(.caption)
         }
       }
-    }.padding(16).background(MacinityTheme.canvas, in: RoundedRectangle(cornerRadius: 12))
+    }.padding(16).background(MacinityTheme.canvas, in: RoundedRectangle(cornerRadius: 16))
   }
 }

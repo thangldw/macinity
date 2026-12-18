@@ -21,7 +21,7 @@ struct DeepCleanView: View {
                 Toggle("", isOn: $row.selected).toggleStyle(.checkbox).labelsHidden().disabled(
                   confidence == .dangerous || model.isWorking)
                 Image(systemName: confidence.symbol).foregroundStyle(
-                  confidence == .safe ? .green : confidence == .review ? .orange : .red)
+                  confidence == .safe ? MacinityTheme.positive : confidence == .review ? MacinityTheme.caution : MacinityTheme.critical)
                 VStack(alignment: .leading) {
                   Text(L10n.text(row.definition.name)).fontWeight(.medium)
                   Text(L10n.text(row.definition.detail)).font(.caption).foregroundStyle(.secondary)

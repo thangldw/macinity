@@ -80,7 +80,7 @@ struct StorageAnalyzerView: View {
       ForEach(model.folderDeltas.prefix(10)) { delta in
         HStack {
           Image(systemName: delta.bytes > 0 ? "arrow.up.right" : "arrow.down.right")
-            .foregroundStyle(delta.bytes > 0 ? .orange : .green)
+            .foregroundStyle(delta.bytes > 0 ? MacinityTheme.caution : MacinityTheme.positive)
           Text(delta.path).lineLimit(1).help(delta.path)
           Spacer()
           Text((delta.bytes > 0 ? "+" : "−") + ByteCount.string(abs(delta.bytes))).monospacedDigit()
@@ -105,7 +105,7 @@ struct StorageAnalyzerView: View {
       Text("Phân loại dữ liệu").font(.title2).fontWeight(.semibold)
       ForEach(snapshot.categories) { usage in
         HStack(spacing: 10) {
-          Image(systemName: usage.category.symbol).frame(width: 22).foregroundStyle(.blue)
+          Image(systemName: usage.category.symbol).frame(width: 22).foregroundStyle(MacinityTheme.info)
           Text(L10n.text(usage.category.rawValue)).frame(width: 100, alignment: .leading)
           ProgressView(value: Double(usage.bytes), total: Double(max(snapshot.scannedBytes, 1)))
           Text(ByteCount.string(usage.bytes)).frame(width: 90, alignment: .trailing)
@@ -123,7 +123,7 @@ struct StorageAnalyzerView: View {
       } else {
         ForEach(entries.prefix(30)) { entry in
           HStack(spacing: 10) {
-            Image(systemName: entry.url.hasDirectoryPath ? "folder" : "doc").foregroundStyle(.blue)
+            Image(systemName: entry.url.hasDirectoryPath ? "folder" : "doc").foregroundStyle(MacinityTheme.info)
               .frame(width: 22)
             VStack(alignment: .leading, spacing: 2) {
               Text(entry.name).lineLimit(1)

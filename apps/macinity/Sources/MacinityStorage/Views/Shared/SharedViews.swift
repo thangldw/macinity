@@ -3,7 +3,7 @@ import SwiftUI
 
 struct TreemapView: View {
   let entries: [StorageEntry]
-  private let colors: [Color] = [.blue, .cyan, .purple, .orange, .green, .pink, .indigo]
+  private let colors: [Color] = MacinityTheme.tileSeries
   var body: some View {
     VStack(alignment: .leading, spacing: 8) {
       Text("Bản đồ dung lượng").font(.title2).fontWeight(.semibold)
@@ -22,7 +22,7 @@ struct TreemapView: View {
             }.frame(width: width)
           }
         }
-      }.clipShape(RoundedRectangle(cornerRadius: 8))
+      }.clipShape(RoundedRectangle(cornerRadius: MacinityTheme.compactRadius))
     }
   }
 }
@@ -67,7 +67,7 @@ struct MetricCard: View {
 
   var body: some View {
     HStack(spacing: 12) {
-      Image(systemName: symbol).font(.title2).foregroundStyle(.blue)
+      Image(systemName: symbol).font(.title2).foregroundStyle(MacinityTheme.info)
       VStack(alignment: .leading, spacing: 2) {
         Text(value).font(.title3).fontWeight(.semibold)
         Text(L10n.text(title)).font(.caption).foregroundStyle(.secondary)
@@ -76,7 +76,7 @@ struct MetricCard: View {
     }
     .padding(14)
     .frame(maxWidth: .infinity)
-    .background(MacinityTheme.surface, in: RoundedRectangle(cornerRadius: 10))
+    .background(MacinityTheme.surface, in: RoundedRectangle(cornerRadius: 14))
   }
 }
 

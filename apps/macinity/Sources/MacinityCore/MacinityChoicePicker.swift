@@ -68,18 +68,19 @@ public struct MacinityChoicePicker<Value: Hashable>: View {
             Text(label).fixedSize(horizontal: false, vertical: true)
           }
           .frame(maxWidth: .infinity, minHeight: 22)
-          .padding(.horizontal, 8).padding(.vertical, 5)
-          .foregroundStyle(selection == value ? MacinityTheme.action : MacinityTheme.ink)
+          .padding(.horizontal, 10).padding(.vertical, 6)
+          .foregroundStyle(selection == value ? MacinityTheme.accent : MacinityTheme.ink)
+          .fontWeight(selection == value ? .semibold : .regular)
           .background(
-            selection == value ? MacinityTheme.action.opacity(0.12) : MacinityTheme.surface,
-            in: RoundedRectangle(cornerRadius: 8)
+            selection == value ? MacinityTheme.accentSoft : MacinityTheme.surface,
+            in: RoundedRectangle(cornerRadius: MacinityTheme.compactRadius)
           )
           .overlay {
-            RoundedRectangle(cornerRadius: 8)
+            RoundedRectangle(cornerRadius: MacinityTheme.compactRadius)
               .stroke(
-                selection == value ? MacinityTheme.action : MacinityTheme.border, lineWidth: 1)
+                selection == value ? MacinityTheme.accent : MacinityTheme.border, lineWidth: 1)
           }
-          .contentShape(RoundedRectangle(cornerRadius: 8))
+          .contentShape(RoundedRectangle(cornerRadius: MacinityTheme.compactRadius))
         }
         .buttonStyle(.plain)
         .opacity(isEnabled ? 1 : 0.5)

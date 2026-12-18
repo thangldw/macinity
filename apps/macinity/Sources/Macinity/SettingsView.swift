@@ -114,13 +114,13 @@ struct SettingsView: View {
         switch model.coverage {
         case .full:
           Label(L10n.text("Sentinel folders are readable."), systemImage: "checkmark.circle.fill")
-            .foregroundStyle(.green)
+            .foregroundStyle(MacinityTheme.positive)
         case .reduced(let paths):
           Label(
             L10n.text("Coverage is reduced until protected folders are readable."),
             systemImage: "exclamationmark.triangle.fill"
           )
-          .foregroundStyle(.orange)
+          .foregroundStyle(MacinityTheme.caution)
           Text(paths.joined(separator: "\n"))
             .font(.caption.monospaced())
             .textSelection(.enabled)

@@ -24,7 +24,7 @@ struct ExternalDrivesView: View {
           )
         )
         .font(.caption).foregroundStyle(.secondary)
-        if !status.isEmpty { Text(status).foregroundStyle(.orange) }
+        if !status.isEmpty { Text(status).foregroundStyle(MacinityTheme.caution) }
         if drives.isEmpty && !busy { Text(L10n.text("No external disks in this observation")) }
         ForEach(drives) { drive in
           VStack(alignment: .leading, spacing: 10) {

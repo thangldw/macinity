@@ -273,9 +273,9 @@ struct ProjectsView: View {
 
   private func safetyColor(_ safety: SafetyLevel) -> Color {
     switch safety {
-    case .safe: .green
-    case .review: .orange
-    case .protected: .red
+    case .safe: MacinityTheme.positive
+    case .review: MacinityTheme.caution
+    case .protected: MacinityTheme.critical
     }
   }
 

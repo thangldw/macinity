@@ -74,7 +74,7 @@ struct PhysicalSensorPanel: View {
                       )
                       .foregroundStyle(
                         selected?.key == reading.key
-                          ? MacinityTheme.action : MacinityTheme.secondary)
+                          ? MacinityTheme.accent : MacinityTheme.secondary)
                       Text(reading.key).font(.callout.monospaced())
                     }.frame(maxWidth: .infinity, alignment: .leading)
                   }.buttonStyle(.plain)

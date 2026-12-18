@@ -1,22 +1,22 @@
 /* Generated from MacinityTheme.swift by scripts/sync_brand_tokens.py. */
 :root[data-theme="light"]{
-  --color-canvas: #F5F7FB;
-  --color-background: #F5F7FB;
+  --color-canvas: #FAF8F5;
+  --color-background: #FAF8F5;
   --color-surface: #FFFFFF;
-  --color-accent: #4169F5;
-  --color-text-strong: #17263C;
-  --color-text-body: #586D8A;
-  --color-border: #E2E8F1;
+  --color-accent: #3F57D1;
+  --color-text-strong: #1D2233;
+  --color-text-body: #4B5162;
+  --color-border: #E4E0D8;
   --color-on-accent: #FFFFFF;
 }
 :root[data-theme="dark"]{
-  --color-canvas: #151A23;
-  --color-background: #151A23;
-  --color-surface: #172335;
-  --color-accent: #8FB1FF;
-  --color-text-strong: #EAF0FA;
-  --color-text-body: #ABBBD1;
-  --color-border: #2B3C54;
-  --color-on-accent: #151A23;
+  --color-canvas: #12141C;
+  --color-background: #12141C;
+  --color-surface: #1A1D28;
+  --color-accent: #9AA8F2;
+  --color-text-strong: #E6E8F0;
+  --color-text-body: #B3B8C8;
+  --color-border: #2C3142;
+  --color-on-accent: #12141C;
 }
 body.macinity-page{background:var(--color-canvas);color:var(--color-text-strong)}

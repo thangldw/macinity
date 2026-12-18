@@ -97,7 +97,7 @@ struct MenuBarDiagnosticsView: View {
     }.controlSize(.small)
     if let battery = model.snapshot?.hardware.reading.battery.value {
       Text(L10n.text(battery.onBattery ? "On battery" : "AC Power") + " · \(Int(battery.percent))%")
-        .font(.caption).foregroundStyle(battery.onBattery ? Color.orange : .secondary)
+        .font(.caption).foregroundStyle(battery.onBattery ? MacinityTheme.caution : .secondary)
     }
     LazyVGrid(columns: [GridItem(.adaptive(minimum: 150), alignment: .leading)], spacing: 6) {
       ForEach(favorites.sections.prefix(6)) { section in

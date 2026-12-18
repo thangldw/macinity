@@ -104,13 +104,13 @@ private struct SessionDetailView: View {
         HStack(spacing: 12) {
           MetricCard(
             title: "Đã thêm", value: "\(session.comparison.addedCount)", symbol: "plus.circle",
-            color: .green)
+            color: MacinityTheme.positive)
           MetricCard(
             title: "Đã gỡ", value: "\(session.comparison.removedCount)", symbol: "minus.circle",
-            color: .red)
+            color: MacinityTheme.critical)
           MetricCard(
             title: "Đã đổi", value: "\(session.comparison.modifiedCount)",
-            symbol: "arrow.triangle.2.circlepath", color: .orange)
+            symbol: "arrow.triangle.2.circlepath", color: MacinityTheme.caution)
         }
         if session.comparison.changes.isEmpty {
           Label("Không phát hiện thay đổi trong phạm vi theo dõi.", systemImage: "checkmark.shield")
@@ -118,7 +118,7 @@ private struct SessionDetailView: View {
         } else {
           ForEach(session.comparison.changes.prefix(12)) { change in
             HStack {
-              Image(systemName: change.item.category.symbol).foregroundStyle(.purple)
+              Image(systemName: change.item.category.symbol).foregroundStyle(MacinityTheme.accent)
               VStack(alignment: .leading) {
                 Text(change.item.name).fontWeight(.medium)
                 Text(

@@ -3,14 +3,43 @@ import SwiftUI
 
 /// Shared native appearance for monitoring and legacy management workspaces.
 public enum MacinityTheme {
-  public static let canvas: Color = adaptive(light: 0xF5F7FB, dark: 0x151A23)
-  public static let surface: Color = adaptive(light: 0xFFFFFF, dark: 0x172335)
-  public static let sidebar: Color = adaptive(light: 0xF0F4F9, dark: 0x131F30)
-  public static let accent: Color = adaptive(light: 0x4169F5, dark: 0x8FB1FF)
-  public static var action: Color { Color(red: 49.0 / 255, green: 86.0 / 255, blue: 207.0 / 255) }
-  public static let ink: Color = adaptive(light: 0x17263C, dark: 0xEAF0FA)
-  public static let secondary: Color = adaptive(light: 0x586D8A, dark: 0xABBBD1)
-  public static let border: Color = adaptive(light: 0xE2E8F1, dark: 0x2B3C54)
+  // Blue palette shared with thangldw.github.io: brand #3F57D1 on a warm cream canvas.
+  public static let canvas: Color = adaptive(light: 0xFAF8F5, dark: 0x12141C)
+  public static let surface: Color = adaptive(light: 0xFFFFFF, dark: 0x1A1D28)
+  public static let sidebar: Color = adaptive(light: 0xF4F2EE, dark: 0x171A23)
+  public static let accent: Color = adaptive(light: 0x3F57D1, dark: 0x9AA8F2)
+  public static let accentSoft: Color = adaptive(light: 0xEEF0FC, dark: 0x232A4A)
+  /// Fill for prominent buttons; white text stays above 5:1 in both modes.
+  public static var action: Color { Color(red: 63.0 / 255, green: 87.0 / 255, blue: 209.0 / 255) }
+  public static let hero: Color = adaptive(light: 0x3F57D1, dark: 0x3F57D1)
+  public static let ink: Color = adaptive(light: 0x1D2233, dark: 0xE6E8F0)
+  public static let secondary: Color = adaptive(light: 0x4B5162, dark: 0xB3B8C8)
+  public static let border: Color = adaptive(light: 0xE4E0D8, dark: 0x2C3142)
+
+  // Pastel status tones. Each ink meets WCAG AA on its own fill and on the surface.
+  public static let positive: Color = adaptive(light: 0x2E7D46, dark: 0x8FDCA1)
+  public static let positiveFill: Color = adaptive(light: 0xF0FAF3, dark: 0x16271B)
+  public static let positiveLine: Color = adaptive(light: 0xCDEBD6, dark: 0x284631)
+  public static let caution: Color = adaptive(light: 0x8F6512, dark: 0xECC970)
+  public static let cautionFill: Color = adaptive(light: 0xFEFAEA, dark: 0x29240F)
+  public static let cautionLine: Color = adaptive(light: 0xF3E5B5, dark: 0x4A3F17)
+  public static let critical: Color = adaptive(light: 0xB04A4A, dark: 0xF0A8A8)
+  public static let criticalFill: Color = adaptive(light: 0xFCF2F2, dark: 0x2A1D1D)
+  public static let criticalLine: Color = adaptive(light: 0xF4DADA, dark: 0x4A2E2E)
+  public static let info: Color = adaptive(light: 0x2F6AA3, dark: 0x9CC7F0)
+  public static let infoFill: Color = adaptive(light: 0xF4F9FF, dark: 0x172331)
+  public static let infoLine: Color = adaptive(light: 0xD6E6F7, dark: 0x2A3E55)
+
+  /// Fixed deep tones for filled tiles that carry white text (each above 5:1 with white).
+  public static let tileSeries: [Color] = [
+    0x3F57D1, 0x2F6AA3, 0x8F6512, 0xB04A4A, 0x2E7D46, 0x0F766E, 0x6A5A8C,
+  ].map { hex in
+    Color(red: Double((hex >> 16) & 255) / 255, green: Double((hex >> 8) & 255) / 255,
+      blue: Double(hex & 255) / 255)
+  }
+
+  public static let surfaceRadius: CGFloat = 20
+  public static let compactRadius: CGFloat = 12
 
   private static func adaptive(light: UInt32, dark: UInt32) -> Color {
     Color(
@@ -27,10 +56,25 @@ public enum MacinityTheme {
 extension View {
   public func macinitySurface(padding: CGFloat = 20) -> some View {
     self.padding(padding)
-      .background(MacinityTheme.surface, in: RoundedRectangle(cornerRadius: 16))
+      .background {
+        // Shadow sits on the shape only so text inside the surface stays crisp.
+        RoundedRectangle(cornerRadius: MacinityTheme.surfaceRadius)
+          .fill(MacinityTheme.surface)
+          .shadow(color: Color.black.opacity(0.04), radius: 1, y: 1)
+      }
       .overlay {
-        RoundedRectangle(cornerRadius: 16).stroke(MacinityTheme.border, lineWidth: 1)
+        RoundedRectangle(cornerRadius: MacinityTheme.surfaceRadius)
+          .stroke(MacinityTheme.border, lineWidth: 1)
           .allowsHitTesting(false)
+      }
+  }
+
+  /// Soft pastel card used for grouped status content (fill, matching line, rounded 18pt).
+  public func macinityToneCard(fill: Color, line: Color, padding: CGFloat = 16) -> some View {
+    self.padding(padding)
+      .background(fill, in: RoundedRectangle(cornerRadius: 18))
+      .overlay {
+        RoundedRectangle(cornerRadius: 18).stroke(line, lineWidth: 1).allowsHitTesting(false)
       }
   }
 }

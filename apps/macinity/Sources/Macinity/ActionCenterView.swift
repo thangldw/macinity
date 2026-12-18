@@ -220,6 +220,6 @@ struct ActionSummaryButton: View {
       .fixedSize(horizontal: false, vertical: true)
       .frame(maxWidth: .infinity, alignment: .leading)
       .contentShape(Rectangle())
-    }.buttonStyle(.plain).foregroundStyle(MacinityTheme.action)
+    }.buttonStyle(.plain).foregroundStyle(MacinityTheme.accent)
   }
 }

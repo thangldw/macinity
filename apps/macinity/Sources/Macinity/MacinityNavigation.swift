@@ -91,7 +91,7 @@ struct MacinityToolSearch: View {
           .accessibilityLabel(L10n.text("Clear search"))
           .buttonStyle(.borderless)
         }
-      }.padding(12).background(MacinityTheme.canvas, in: RoundedRectangle(cornerRadius: 9))
+      }.padding(12).background(MacinityTheme.canvas, in: RoundedRectangle(cornerRadius: MacinityTheme.compactRadius))
       Text(L10n.text("Find tools and pages. File and application contents are not searched."))
         .font(.callout).foregroundStyle(MacinityTheme.secondary)
         .fixedSize(horizontal: false, vertical: true)

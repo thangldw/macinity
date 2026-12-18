@@ -128,8 +128,14 @@ struct MacinityShellView: View {
             Spacer()
             Text("⌘K").foregroundStyle(MacinityTheme.secondary)
           }
-          .font(.system(size: 13)).padding(8)
-          .background(MacinityTheme.canvas, in: RoundedRectangle(cornerRadius: 8))
+          .font(.system(size: 13)).padding(.horizontal, 10).padding(.vertical, 8)
+          .background(
+            MacinityTheme.surface, in: RoundedRectangle(cornerRadius: MacinityTheme.compactRadius)
+          )
+          .overlay {
+            RoundedRectangle(cornerRadius: MacinityTheme.compactRadius)
+              .stroke(MacinityTheme.border, lineWidth: 1).allowsHitTesting(false)
+          }
         }
         .buttonStyle(.plain).keyboardShortcut("k", modifiers: .command)
         .padding(.horizontal, 20).padding(.bottom, 10)
