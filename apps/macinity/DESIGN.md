@@ -6,8 +6,8 @@ colors:
   primary: "#3F57D1"
   background: "#FAF8F5"
   surface: "#FFFFFF"
-  text: "#1F2330"
-  secondary: "#50566A"
+  text: "#1D2233"
+  secondary: "#4B5162"
   accent: "#3F57D1"
 typography:
   sans:
@@ -34,11 +34,11 @@ The user picked brand blue #3F57D1 on a warm cream canvas for thangldw.github.io
 
 | Role | Light | Dark |
 | --- | --- | --- |
-| Canvas / surface / sidebar | #FAF8F5 / #FFFFFF / #F4F2EE | #141720 / #1B1E28 / #171A23 |
-| Ink / secondary / border | #1F2330 / #50566A / #E4E0D8 | #E8EAF2 / #B4B9C8 / #2B3040 |
-| Accent / accent soft | #3F57D1 / #ECEFFB | #9DAEF5 / #222842 |
+| Canvas / surface / sidebar | #FAF8F5 / #FFFFFF / #F4F2EE | #12141C / #1A1D28 / #171A23 |
+| Ink / secondary / border | #1D2233 / #4B5162 / #E4E0D8 | #E6E8F0 / #B3B8C8 / #2C3142 |
+| Accent / accent soft | #3F57D1 / #EEF0FC | #9AA8F2 / #232A4A |
 | Prominent button fill (white text) | #3F57D1 | #3F57D1 |
-| Hero banner | #3F57D1 | #2C3E9E |
+| Hero banner | #3F57D1 | #3F57D1 |
 | Positive / caution / critical / info ink | #2E7D46 / #8F6512 / #B04A4A / #2F6AA3 | #8FDCA1 / #ECC970 / #F0A8A8 / #9CC7F0 |
 
 Battery Health additionally reads macOS System Information on page entry or explicit refresh through a bounded, cancellable process. It reports system condition and maximum capacity independently of the raw full/design ratio, without retaining serial numbers or scheduled power events. Battery level and charging/power-source flags share the existing one-minute local Health History store and retention. The battery chart offers 1-hour, 24-hour and 7-day ranges; the latest 20 observed charging/discharging/external-power intervals break at missing, stale, paused, sleep or restarted sampling. No historical macOS battery records are imported and observation times are not exact plug/unplug times.
@@ -95,7 +95,7 @@ The user approved the Macinity observation-ring identity and the light diagnosti
 
 ### Colors
 
-MacinityCore/MacinityTheme.swift owns native adaptive tokens. Light values mirror this frontmatter. Dark canvas/surface/ink/secondary/border are #141720/#1B1E28/#E8EAF2/#B4B9C8/#2B3040. Chart/icon accent brightens to #9DAEF5; prominent buttons keep #3F57D1 with white text. Status colors come from the positive/caution/critical/info tones, never raw system colors. System/light/dark is an app-local preference, default system, toolbox.appearance. Native selection, focus, pickers, tables and scrollbar rendering remain system owned. Status always includes text.
+MacinityCore/MacinityTheme.swift owns native adaptive tokens. Light values mirror this frontmatter. Dark canvas/surface/ink/secondary/border are #12141C/#1A1D28/#E6E8F0/#B3B8C8/#2C3142. Chart/icon accent brightens to #9AA8F2; prominent buttons keep #3F57D1 with white text. Status colors come from the positive/caution/critical/info tones, never raw system colors. System/light/dark is an app-local preference, default system, toolbox.appearance. Native selection, focus, pickers, tables and scrollbar rendering remain system owned. Status always includes text.
 
 ### Typography
 
@@ -129,11 +129,11 @@ Người dùng chọn màu thương hiệu xanh dương #3F57D1 trên nền kem 
 
 | Vai trò | Sáng | Tối |
 | --- | --- | --- |
-| Nền / surface / sidebar | #FAF8F5 / #FFFFFF / #F4F2EE | #141720 / #1B1E28 / #171A23 |
-| Chữ / chữ phụ / viền | #1F2330 / #50566A / #E4E0D8 | #E8EAF2 / #B4B9C8 / #2B3040 |
-| Màu nhấn / nhấn nhạt | #3F57D1 / #ECEFFB | #9DAEF5 / #222842 |
+| Nền / surface / sidebar | #FAF8F5 / #FFFFFF / #F4F2EE | #12141C / #1A1D28 / #171A23 |
+| Chữ / chữ phụ / viền | #1D2233 / #4B5162 / #E4E0D8 | #E6E8F0 / #B3B8C8 / #2C3142 |
+| Màu nhấn / nhấn nhạt | #3F57D1 / #EEF0FC | #9AA8F2 / #232A4A |
 | Nền nút chính (chữ trắng) | #3F57D1 | #3F57D1 |
-| Banner | #3F57D1 | #2C3E9E |
+| Banner | #3F57D1 | #3F57D1 |
 | Chữ positive / caution / critical / info | #2E7D46 / #8F6512 / #B04A4A / #2F6AA3 | #8FDCA1 / #ECC970 / #F0A8A8 / #9CC7F0 |
 
 Sức khỏe pin đọc Thông tin hệ thống macOS khi mở trang hoặc bấm làm mới, qua tiến trình có giới hạn và có thể hủy. Tình trạng và dung lượng tối đa tách biệt với tỷ lệ dung lượng thô; không lưu số sê-ri hoặc lịch bật/tắt máy. Mức pin và trạng thái sạc/nguồn điện dùng kho Health History hiện có, ghi mỗi phút theo thời hạn lưu chung. Biểu đồ có khoảng 1 giờ, 24 giờ và 7 ngày; 20 khoảng sạc/xả/cắm nguồn gần nhất ngắt khi thiếu mẫu, dữ liệu cũ, tạm dừng, ngủ hoặc khởi động lại. Không nhập lịch sử pin cũ của macOS; thời gian quan sát không phải thời điểm cắm/rút sạc chính xác.
@@ -187,7 +187,7 @@ Người dùng chốt identity Macinity vòng quan sát và workspace diagnostic
 
 ### Colors
 
-MacinityCore/MacinityTheme.swift sở hữu token adaptive. Giá trị sáng theo frontmatter. Dark canvas/surface/ink/secondary/border: #141720/#1B1E28/#E8EAF2/#B4B9C8/#2B3040. Chart/icon accent #9DAEF5; nút chính #3F57D1 chữ trắng. Màu trạng thái lấy từ tông positive/caution/critical/info, không dùng màu hệ thống thô. Theme riêng app với key toolbox.appearance, mặc định system. macOS sở hữu selection/focus/picker/table/scrollbar. Trạng thái luôn có chữ.
+MacinityCore/MacinityTheme.swift sở hữu token adaptive. Giá trị sáng theo frontmatter. Dark canvas/surface/ink/secondary/border: #12141C/#1A1D28/#E6E8F0/#B3B8C8/#2C3142. Chart/icon accent #9AA8F2; nút chính #3F57D1 chữ trắng. Màu trạng thái lấy từ tông positive/caution/critical/info, không dùng màu hệ thống thô. Theme riêng app với key toolbox.appearance, mặc định system. macOS sở hữu selection/focus/picker/table/scrollbar. Trạng thái luôn có chữ.
 
 ### Typography
 
@@ -221,11 +221,11 @@ Ghi timestamp, CPU normalization, memory gồm cache, capacity khác rate, unsup
 
 | 役割 | ライト | ダーク |
 | --- | --- | --- |
-| 背景 / サーフェス / サイドバー | #FAF8F5 / #FFFFFF / #F4F2EE | #141720 / #1B1E28 / #171A23 |
-| 文字 / 補助文字 / 境界線 | #1F2330 / #50566A / #E4E0D8 | #E8EAF2 / #B4B9C8 / #2B3040 |
-| アクセント / 淡いアクセント | #3F57D1 / #ECEFFB | #9DAEF5 / #222842 |
+| 背景 / サーフェス / サイドバー | #FAF8F5 / #FFFFFF / #F4F2EE | #12141C / #1A1D28 / #171A23 |
+| 文字 / 補助文字 / 境界線 | #1D2233 / #4B5162 / #E4E0D8 | #E6E8F0 / #B3B8C8 / #2C3142 |
+| アクセント / 淡いアクセント | #3F57D1 / #EEF0FC | #9AA8F2 / #232A4A |
 | 主要ボタンの塗り（白文字） | #3F57D1 | #3F57D1 |
-| ヒーローバナー | #3F57D1 | #2C3E9E |
+| ヒーローバナー | #3F57D1 | #3F57D1 |
 | positive / caution / critical / info の文字 | #2E7D46 / #8F6512 / #B04A4A / #2F6AA3 | #8FDCA1 / #ECC970 / #F0A8A8 / #9CC7F0 |
 
 バッテリー状態はページ表示時または手動更新時に、時間制限とキャンセル対応のプロセスでmacOSのシステム情報から取得します。状態と最大容量は生の容量比と分け、シリアル番号や電源イベントは保存しません。残量と充電・電源状態は既存のヘルス履歴に毎分記録し、共通の保存期間を使用します。グラフは1時間・24時間・7日間に対応し、直近20件の充電・放電・外部電源の観測区間は欠測、古い値、一時停止、スリープ、再起動で区切ります。過去のmacOS履歴は取り込まず、観測時刻を正確な接続・切断時刻とは扱いません。
@@ -279,7 +279,7 @@ Sleep Inspectorは既存surface/native refresh/process routeでBattery & Thermal
 
 ### Colors
 
-MacinityCore/MacinityTheme.swiftがadaptive tokenを所有。Lightはfrontmatter、darkは#141720/#1B1E28/#E8EAF2/#B4B9C8/#2B3040。Chart/icon accentは#9DAEF5、主要ボタンは#3F57D1に白文字。状態色はpositive/caution/critical/infoトーンを使い、システム色を直接使いません。App-local toolbox.appearanceはsystem default。Native selection/focus/picker/table/scrollbarはOS管理、statusは文字付き。
+MacinityCore/MacinityTheme.swiftがadaptive tokenを所有。Lightはfrontmatter、darkは#12141C/#1A1D28/#E6E8F0/#B3B8C8/#2C3142。Chart/icon accentは#9AA8F2、主要ボタンは#3F57D1に白文字。状態色はpositive/caution/critical/infoトーンを使い、システム色を直接使いません。App-local toolbox.appearanceはsystem default。Native selection/focus/picker/table/scrollbarはOS管理、statusは文字付き。
 
 ### Typography
 

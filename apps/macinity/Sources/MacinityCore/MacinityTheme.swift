@@ -4,17 +4,17 @@ import SwiftUI
 /// Shared native appearance for monitoring and legacy management workspaces.
 public enum MacinityTheme {
   // Blue palette shared with thangldw.github.io: brand #3F57D1 on a warm cream canvas.
-  public static let canvas: Color = adaptive(light: 0xFAF8F5, dark: 0x141720)
-  public static let surface: Color = adaptive(light: 0xFFFFFF, dark: 0x1B1E28)
+  public static let canvas: Color = adaptive(light: 0xFAF8F5, dark: 0x12141C)
+  public static let surface: Color = adaptive(light: 0xFFFFFF, dark: 0x1A1D28)
   public static let sidebar: Color = adaptive(light: 0xF4F2EE, dark: 0x171A23)
-  public static let accent: Color = adaptive(light: 0x3F57D1, dark: 0x9DAEF5)
-  public static let accentSoft: Color = adaptive(light: 0xECEFFB, dark: 0x222842)
+  public static let accent: Color = adaptive(light: 0x3F57D1, dark: 0x9AA8F2)
+  public static let accentSoft: Color = adaptive(light: 0xEEF0FC, dark: 0x232A4A)
   /// Fill for prominent buttons; white text stays above 5:1 in both modes.
   public static var action: Color { Color(red: 63.0 / 255, green: 87.0 / 255, blue: 209.0 / 255) }
-  public static let hero: Color = adaptive(light: 0x3F57D1, dark: 0x2C3E9E)
-  public static let ink: Color = adaptive(light: 0x1F2330, dark: 0xE8EAF2)
-  public static let secondary: Color = adaptive(light: 0x50566A, dark: 0xB4B9C8)
-  public static let border: Color = adaptive(light: 0xE4E0D8, dark: 0x2B3040)
+  public static let hero: Color = adaptive(light: 0x3F57D1, dark: 0x3F57D1)
+  public static let ink: Color = adaptive(light: 0x1D2233, dark: 0xE6E8F0)
+  public static let secondary: Color = adaptive(light: 0x4B5162, dark: 0xB3B8C8)
+  public static let border: Color = adaptive(light: 0xE4E0D8, dark: 0x2C3142)
 
   // Pastel status tones. Each ink meets WCAG AA on its own fill and on the surface.
   public static let positive: Color = adaptive(light: 0x2E7D46, dark: 0x8FDCA1)
