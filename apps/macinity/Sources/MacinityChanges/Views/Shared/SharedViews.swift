@@ -13,10 +13,7 @@ struct PageHeader: View {
   var body: some View {
     HStack(spacing: 16) {
       ZStack {
-        RoundedRectangle(cornerRadius: 14)
-          .fill(
-            LinearGradient(
-              colors: [.purple, .pink], startPoint: .topLeading, endPoint: .bottomTrailing))
+        RoundedRectangle(cornerRadius: 16).fill(MacinityTheme.action)
         Image(systemName: symbol).font(.system(size: 28, weight: .semibold)).foregroundStyle(.white)
       }
       .frame(width: 60, height: 60)
@@ -40,7 +37,7 @@ struct MetricCard: View {
   let title: String
   let value: String
   let symbol: String
-  var color: Color = .purple
+  var color: Color = MacinityTheme.accent
 
   var body: some View {
     HStack(spacing: 12) {
@@ -53,7 +50,7 @@ struct MetricCard: View {
     }
     .padding(14)
     .frame(maxWidth: .infinity)
-    .background(Color(nsColor: .controlBackgroundColor), in: RoundedRectangle(cornerRadius: 10))
+    .background(MacinityTheme.canvas, in: RoundedRectangle(cornerRadius: 14))
   }
 }
 
@@ -63,8 +60,8 @@ struct RiskBadge: View {
   private var color: Color {
     switch risk {
     case .informational: .secondary
-    case .review: .orange
-    case .important: .red
+    case .review: MacinityTheme.caution
+    case .important: MacinityTheme.critical
     }
   }
 

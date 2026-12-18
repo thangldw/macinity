@@ -76,7 +76,7 @@ struct InstallTraceDropView: View {
     VStack(spacing: 14) {
       Image(systemName: isDropTargeted ? "arrow.down.doc.fill" : "shippingbox")
         .font(.system(size: 42, weight: .medium))
-        .foregroundStyle(isDropTargeted ? Color.accentColor : Color.secondary)
+        .foregroundStyle(isDropTargeted ? MacinityTheme.accent : Color.secondary)
       Text("Thả .dmg, .pkg hoặc .app vào đây")
         .font(.title2.weight(.semibold))
       Text("Macinity chỉ đọc loại file và đường dẫn; installer chỉ mở sau khi baseline đã lưu.")
@@ -89,13 +89,13 @@ struct InstallTraceDropView: View {
     .padding(34)
     .frame(maxWidth: .infinity, minHeight: 230)
     .background(
-      isDropTargeted ? Color.accentColor.opacity(0.12) : Color(nsColor: .controlBackgroundColor),
-      in: RoundedRectangle(cornerRadius: 16)
+      isDropTargeted ? MacinityTheme.accentSoft : MacinityTheme.canvas,
+      in: RoundedRectangle(cornerRadius: MacinityTheme.surfaceRadius)
     )
     .overlay {
-      RoundedRectangle(cornerRadius: 16)
+      RoundedRectangle(cornerRadius: MacinityTheme.surfaceRadius)
         .strokeBorder(
-          isDropTargeted ? Color.accentColor : Color.secondary.opacity(0.3),
+          isDropTargeted ? MacinityTheme.accent : Color.secondary.opacity(0.3),
           style: StrokeStyle(lineWidth: 2, dash: [7]))
     }
     .dropDestination(for: URL.self) { urls, _ in
@@ -111,7 +111,7 @@ struct InstallTraceDropView: View {
       HStack(spacing: 12) {
         Image(systemName: "doc.badge.gearshape")
           .font(.title2)
-          .foregroundStyle(.purple)
+          .foregroundStyle(MacinityTheme.accent)
         VStack(alignment: .leading, spacing: 3) {
           Text(metadata.displayName).font(.title3.weight(.semibold))
           Text("\(metadata.kind.displayName) • \(metadata.sourceURL.path)")
@@ -137,7 +137,7 @@ struct InstallTraceDropView: View {
       .disabled(coordinator.isWorking)
     }
     .padding(20)
-    .background(Color.purple.opacity(0.08), in: RoundedRectangle(cornerRadius: 14))
+    .background(MacinityTheme.accentSoft, in: RoundedRectangle(cornerRadius: 14))
   }
 
   private var activeTraceCard: some View {
@@ -145,7 +145,7 @@ struct InstallTraceDropView: View {
       HStack {
         Label("Đang theo dõi installer", systemImage: "dot.radiowaves.left.and.right")
           .font(.title2.weight(.semibold))
-          .foregroundStyle(.purple)
+          .foregroundStyle(MacinityTheme.accent)
         Spacer()
         if let startedAt = coordinator.startedAt {
           TimelineView(.periodic(from: .now, by: 1)) { _ in
@@ -166,7 +166,7 @@ struct InstallTraceDropView: View {
           "Coverage giảm vì Macinity không chạy trong một phần của phiên.",
           systemImage: "exclamationmark.triangle"
         )
-        .foregroundStyle(.orange)
+        .foregroundStyle(MacinityTheme.caution)
       }
       TextField("Tên phiên", text: $sessionTitle)
         .textFieldStyle(.roundedBorder)
@@ -185,14 +185,14 @@ struct InstallTraceDropView: View {
       .disabled(coordinator.isWorking)
     }
     .padding(20)
-    .background(Color.purple.opacity(0.08), in: RoundedRectangle(cornerRadius: 14))
+    .background(MacinityTheme.accentSoft, in: RoundedRectangle(cornerRadius: 14))
   }
 
   private var interruptedCard: some View {
     VStack(alignment: .leading, spacing: 12) {
       Label("Install Trace bị gián đoạn", systemImage: "exclamationmark.triangle.fill")
         .font(.title2.weight(.semibold))
-        .foregroundStyle(.orange)
+        .foregroundStyle(MacinityTheme.caution)
       Text("Baseline vẫn còn nguyên. Có thể tiếp tục với coverage giảm hoặc bỏ phiên này.")
         .foregroundStyle(.secondary)
       HStack {
@@ -211,7 +211,7 @@ struct InstallTraceDropView: View {
     }
     .padding(20)
     .frame(maxWidth: .infinity, alignment: .leading)
-    .background(Color.orange.opacity(0.1), in: RoundedRectangle(cornerRadius: 14))
+    .background(MacinityTheme.cautionFill, in: RoundedRectangle(cornerRadius: 14))
   }
 
   private func resultCard(_ session: WatchSession) -> some View {
@@ -221,10 +221,10 @@ struct InstallTraceDropView: View {
         symbol: "arrow.left.arrow.right")
       MetricCard(
         title: "Quan trọng", value: "\(session.comparison.importantCount)",
-        symbol: "exclamationmark.shield", color: .red)
+        symbol: "exclamationmark.shield", color: MacinityTheme.critical)
       MetricCard(
         title: "Nên xem", value: "\(session.comparison.reviewCount)", symbol: "eye",
-        color: .orange)
+        color: MacinityTheme.caution)
     }
   }
 
@@ -236,7 +236,7 @@ struct InstallTraceDropView: View {
     .foregroundStyle(.secondary)
     .padding(16)
     .frame(maxWidth: .infinity, alignment: .leading)
-    .background(Color(nsColor: .controlBackgroundColor), in: RoundedRectangle(cornerRadius: 12))
+    .background(MacinityTheme.canvas, in: RoundedRectangle(cornerRadius: 14))
   }
 
   private func chooseInstaller() {

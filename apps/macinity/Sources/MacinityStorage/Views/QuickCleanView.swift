@@ -22,7 +22,7 @@ struct QuickCleanView: View {
             HStack(spacing: 14) {
               Toggle("", isOn: $row.isSelected).toggleStyle(.checkbox).labelsHidden().disabled(
                 model.isWorking)
-              Image(systemName: row.target.symbol).frame(width: 24).foregroundStyle(.blue)
+              Image(systemName: row.target.symbol).frame(width: 24).foregroundStyle(MacinityTheme.info)
               VStack(alignment: .leading, spacing: 3) {
                 HStack(spacing: 7) {
                   Text(L10n.text(row.target.name)).fontWeight(.medium)
@@ -33,11 +33,11 @@ struct QuickCleanView: View {
                   .font(.caption2)
                   .foregroundStyle(
                     row.target.confidence == .safe
-                      ? .green : row.target.confidence == .review ? .orange : .red)
+                      ? MacinityTheme.positive : row.target.confidence == .review ? MacinityTheme.caution : MacinityTheme.critical)
                 }
                 Text(L10n.text(row.issue ?? row.target.detail))
                   .font(.caption)
-                  .foregroundStyle(row.issue == nil ? Color.secondary : Color.red)
+                  .foregroundStyle(row.issue == nil ? Color.secondary : MacinityTheme.critical)
                 Text(L10n.text(row.target.confidenceReason))
                   .font(.caption2)
                   .foregroundStyle(.secondary)
@@ -57,7 +57,7 @@ struct QuickCleanView: View {
         VStack(alignment: .leading, spacing: 2) {
           Text(L10n.text(model.status)).font(.callout)
           if let summary = model.cleanupSummary {
-            Text(L10n.text(summary)).font(.caption).foregroundStyle(.green)
+            Text(L10n.text(summary)).font(.caption).foregroundStyle(MacinityTheme.positive)
           }
         }
         Spacer()

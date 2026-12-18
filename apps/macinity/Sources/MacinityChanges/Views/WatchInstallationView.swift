@@ -67,14 +67,14 @@ struct WatchInstallationView: View {
     }
     .padding(20)
     .frame(maxWidth: .infinity, alignment: .leading)
-    .background(Color.purple.opacity(0.08), in: RoundedRectangle(cornerRadius: 14))
+    .background(MacinityTheme.accentSoft, in: RoundedRectangle(cornerRadius: 14))
   }
 
   private func activeSessionCard(_ snapshot: SystemSnapshot) -> some View {
     VStack(alignment: .leading, spacing: 14) {
       HStack {
         Label("Đang theo dõi", systemImage: "dot.radiowaves.left.and.right")
-          .font(.title2).fontWeight(.semibold).foregroundStyle(.purple)
+          .font(.title2).fontWeight(.semibold).foregroundStyle(MacinityTheme.accent)
         Spacer()
         Text(ChangeoraFormat.duration(from: snapshot.createdAt))
           .font(.system(.body, design: .monospaced)).foregroundStyle(.secondary)
@@ -99,7 +99,7 @@ struct WatchInstallationView: View {
     }
     .padding(20)
     .frame(maxWidth: .infinity, alignment: .leading)
-    .background(Color.purple.opacity(0.08), in: RoundedRectangle(cornerRadius: 14))
+    .background(MacinityTheme.accentSoft, in: RoundedRectangle(cornerRadius: 14))
   }
 
   private func lastResult(_ session: WatchSession) -> some View {
@@ -119,9 +119,9 @@ struct WatchInstallationView: View {
           symbol: "arrow.left.arrow.right")
         MetricCard(
           title: "Quan trọng", value: "\(comparison.importantCount)",
-          symbol: "exclamationmark.shield", color: .red)
+          symbol: "exclamationmark.shield", color: MacinityTheme.critical)
         MetricCard(
-          title: "Nên xem", value: "\(comparison.reviewCount)", symbol: "eye", color: .orange)
+          title: "Nên xem", value: "\(comparison.reviewCount)", symbol: "eye", color: MacinityTheme.caution)
       }
     }
   }
@@ -137,6 +137,6 @@ struct WatchInstallationView: View {
     .foregroundStyle(.secondary)
     .padding(16)
     .frame(maxWidth: .infinity, alignment: .leading)
-    .background(Color(nsColor: .controlBackgroundColor), in: RoundedRectangle(cornerRadius: 12))
+    .background(MacinityTheme.canvas, in: RoundedRectangle(cornerRadius: 14))
   }
 }

@@ -17,7 +17,7 @@ struct BatteryHistoryView: View {
           Button(L10n.text(range == 1 ? "1 hour" : range == 24 ? "24 hours" : "7 days")) {
             hours = range
           }
-          .buttonStyle(.bordered).tint(hours == range ? .accentColor : .secondary)
+          .buttonStyle(.bordered).tint(hours == range ? MacinityTheme.accent : .secondary)
         }
       }
       MonitoringChart(
@@ -30,7 +30,7 @@ struct BatteryHistoryView: View {
         )
       )
       .font(.caption).foregroundStyle(.secondary).fixedSize(horizontal: false, vertical: true)
-      if let status = model.status { Text(L10n.text(status)).foregroundStyle(.orange) }
+      if let status = model.status { Text(L10n.text(status)).foregroundStyle(MacinityTheme.caution) }
       let intervals = Array(BatteryHistoryAnalysis.intervals(records).suffix(20).reversed())
       if intervals.isEmpty {
         Text(L10n.text("No battery history yet. Enable recording and keep monitoring active."))

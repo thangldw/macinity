@@ -40,7 +40,7 @@ struct HistoryView: View {
         VStack(alignment: .leading, spacing: 2) {
           Text("Undo Center không ghi đè dữ liệu đang tồn tại ở vị trí gốc.").font(.caption)
           if let statusMessage = model.statusMessage {
-            Text(L10n.text(statusMessage)).font(.caption).foregroundStyle(.green)
+            Text(L10n.text(statusMessage)).font(.caption).foregroundStyle(MacinityTheme.positive)
           }
         }
         .foregroundStyle(.secondary)
@@ -89,7 +89,7 @@ struct HistoryView: View {
     } label: {
       HStack {
         Image(systemName: entry.recoverable ? "trash" : "eraser").foregroundStyle(
-          entry.recoverable ? .blue : .orange)
+          entry.recoverable ? MacinityTheme.info : MacinityTheme.caution)
         VStack(alignment: .leading) {
           Text(L10n.text(entry.action)).fontWeight(.medium)
           Text(entry.date.formatted()).font(.caption).foregroundStyle(.secondary)
@@ -122,7 +122,7 @@ struct HistoryView: View {
       ForEach(activity.errors, id: \.self) { message in
         Text(message)
           .font(.caption)
-          .foregroundStyle(Color.red)
+          .foregroundStyle(MacinityTheme.critical)
       }
     } label: {
       HStack {
@@ -132,7 +132,7 @@ struct HistoryView: View {
           activityStatus(activity.status),
           systemImage: succeeded ? "checkmark.circle" : "exclamationmark.triangle"
         )
-        .foregroundStyle(succeeded ? Color.secondary : Color.orange)
+        .foregroundStyle(succeeded ? Color.secondary : MacinityTheme.caution)
         Text(activity.occurredAt.formatted())
           .font(.caption)
           .foregroundStyle(.secondary)

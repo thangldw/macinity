@@ -156,14 +156,14 @@ struct OnboardingView: View {
       switch model.coverage {
       case .full:
         Label(L10n.text("Sentinel folders are readable."), systemImage: "checkmark.circle.fill")
-          .foregroundStyle(.green)
+          .foregroundStyle(MacinityTheme.positive)
       case .reduced(let paths):
         VStack(alignment: .leading, spacing: 9) {
           Label(
             L10n.text("Coverage is reduced until protected folders are readable."),
             systemImage: "exclamationmark.triangle.fill"
           )
-          .foregroundStyle(.orange)
+          .foregroundStyle(MacinityTheme.caution)
           Text(paths.joined(separator: "\n"))
             .font(.caption.monospaced())
             .foregroundStyle(.secondary)
@@ -183,7 +183,7 @@ struct OnboardingView: View {
         Label(
           L10n.text("Legacy data was copied and verified."), systemImage: "checkmark.circle.fill"
         )
-        .foregroundStyle(.green)
+        .foregroundStyle(MacinityTheme.positive)
       } else if model.migration.hasLegacyData {
         VStack(alignment: .leading, spacing: 9) {
           Text(
@@ -229,7 +229,7 @@ struct OnboardingView: View {
       Spacer(minLength: 0)
     }
     .padding(17)
-    .background(Color(nsColor: .controlBackgroundColor), in: RoundedRectangle(cornerRadius: 13))
+    .background(MacinityTheme.canvas, in: RoundedRectangle(cornerRadius: 14))
   }
 
   private func openFullDiskAccessSettings() {

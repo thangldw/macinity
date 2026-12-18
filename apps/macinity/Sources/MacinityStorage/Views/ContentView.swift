@@ -85,7 +85,7 @@ public struct StorageModuleView: View {
           }
           .padding(.horizontal, 18)
           .padding(.vertical, 10)
-          .background(Color.orange.opacity(0.08))
+          .background(MacinityTheme.cautionFill)
         }
         MacinityChoicePicker(
           L10n.text("Công cụ lưu trữ"), selection: $workspaceSection,

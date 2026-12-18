@@ -24,7 +24,7 @@ struct SimilarPhotosView: View {
                         Image(nsImage: NSImage(contentsOf: photo.url) ?? NSImage()).resizable()
                           .scaledToFill().frame(width: 150, height: 105).clipped().cornerRadius(8)
                         if photo.id == group.recommendedID {
-                          Text("GIỮ").font(.caption2).bold().padding(4).background(.green)
+                          Text("GIỮ").font(.caption2).bold().padding(4).background(MacinityTheme.action)
                             .foregroundStyle(.white).cornerRadius(4).padding(5)
                         }
                       }

@@ -43,9 +43,9 @@ struct ProcessesView: View {
             }
             .buttonStyle(.plain).accessibilityLabel(L10n.text("Clear search"))
             .disabled(query.isEmpty).opacity(query.isEmpty ? 0 : 1)
-          }.padding(10).background(MacinityTheme.surface, in: RoundedRectangle(cornerRadius: 9))
+          }.padding(10).background(MacinityTheme.surface, in: RoundedRectangle(cornerRadius: MacinityTheme.compactRadius))
             .overlay {
-              RoundedRectangle(cornerRadius: 9).stroke(MacinityTheme.border, lineWidth: 1)
+              RoundedRectangle(cornerRadius: MacinityTheme.compactRadius).stroke(MacinityTheme.border, lineWidth: 1)
                 .allowsHitTesting(false)
             }
           Picker(L10n.text("Sort by"), selection: $order) {

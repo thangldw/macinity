@@ -37,7 +37,7 @@ struct DeviceInspectorView: View {
         if let report {
           Text(report.observedAt, style: .time).font(.caption)
           if report.truncated {
-            Text(L10n.text("Partial inventory: display limit reached")).foregroundStyle(.orange)
+            Text(L10n.text("Partial inventory: display limit reached")).foregroundStyle(MacinityTheme.caution)
           }
           let rows = report.entries.filter { $0.category == category }
           if rows.isEmpty { Text(L10n.text("No readable devices in this category")) }

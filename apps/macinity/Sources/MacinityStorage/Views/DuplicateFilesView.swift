@@ -45,14 +45,14 @@ struct DuplicateFilesView: View {
               Section {
                 ForEach(snapshot.nameWarnings.prefix(40)) { warning in
                   HStack(spacing: 10) {
-                    Image(systemName: "exclamationmark.triangle.fill").foregroundStyle(.orange)
+                    Image(systemName: "exclamationmark.triangle.fill").foregroundStyle(MacinityTheme.caution)
                     VStack(alignment: .leading, spacing: 3) {
                       Text(warning.first.url.lastPathComponent)
                       Text(warning.second.url.lastPathComponent)
                       Text(
                         "Tên giống \(Int(warning.similarity * 100))% • Nội dung khác nhau, không phải duplicate"
                       )
-                      .font(.caption).foregroundStyle(.orange)
+                      .font(.caption).foregroundStyle(MacinityTheme.caution)
                     }
                     Spacer()
                     Button {
@@ -79,7 +79,7 @@ struct DuplicateFilesView: View {
                 ForEach(Array(group.files.enumerated()), id: \.element.id) { index, file in
                   HStack(spacing: 10) {
                     if index == 0 {
-                      Image(systemName: "checkmark.shield.fill").foregroundStyle(.green).frame(
+                      Image(systemName: "checkmark.shield.fill").foregroundStyle(MacinityTheme.positive).frame(
                         width: 18)
                     } else {
                       Toggle("", isOn: model.isSelected(file)).toggleStyle(.checkbox).labelsHidden()
@@ -89,7 +89,7 @@ struct DuplicateFilesView: View {
                       HStack {
                         Text(file.url.lastPathComponent).lineLimit(1)
                         if index == 0 {
-                          Text("GIỮ LẠI").font(.caption2).fontWeight(.bold).foregroundStyle(.green)
+                          Text("GIỮ LẠI").font(.caption2).fontWeight(.bold).foregroundStyle(MacinityTheme.positive)
                         }
                       }
                       Text(file.url.deletingLastPathComponent().path).font(.caption)
@@ -114,7 +114,7 @@ struct DuplicateFilesView: View {
                     "\(group.files.count) bản giống nhau • \(ByteCount.string(group.bytesPerFile))/tệp"
                   )
                   if group.hasDifferentNames {
-                    Text("TÊN KHÁC • NỘI DUNG GIỐNG HỆT").foregroundStyle(.blue)
+                    Text("TÊN KHÁC • NỘI DUNG GIỐNG HỆT").foregroundStyle(MacinityTheme.info)
                   }
                 }
               }
@@ -134,7 +134,7 @@ struct DuplicateFilesView: View {
       VStack(spacing: 8) {
         if let summary = model.summary {
           HStack {
-            Text(L10n.text(summary)).font(.caption).foregroundStyle(.green)
+            Text(L10n.text(summary)).font(.caption).foregroundStyle(MacinityTheme.positive)
             if let report = model.lastReportURL {
               Button("Mở báo cáo") { model.reveal(report) }.buttonStyle(.link)
             }

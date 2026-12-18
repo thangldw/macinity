@@ -89,11 +89,11 @@ struct MonitoringChart: View {
     .padding(embedded ? 0 : 20)
     .frame(maxWidth: .infinity, alignment: .leading)
     .background(
-      embedded ? Color.clear : MacinityTheme.surface, in: RoundedRectangle(cornerRadius: 16)
+      embedded ? Color.clear : MacinityTheme.surface, in: RoundedRectangle(cornerRadius: MacinityTheme.surfaceRadius)
     )
     .overlay {
       if !embedded {
-        RoundedRectangle(cornerRadius: 16).stroke(MacinityTheme.border, lineWidth: 1)
+        RoundedRectangle(cornerRadius: MacinityTheme.surfaceRadius).stroke(MacinityTheme.border, lineWidth: 1)
           .allowsHitTesting(
             false)
       }

@@ -40,38 +40,60 @@ private struct MacIdentityStrip: View {
   private let system = ProcessInfo.processInfo
 
   var body: some View {
+    // Sage hero banner. Tile opacity is capped so white captions keep 4.5:1 on the hero fill.
     ViewThatFits(in: .horizontal) {
       HStack(spacing: 24) {
         identity
         Spacer(minLength: 8)
-        Button(L10n.text("Inspect this Mac"), action: inspect).buttonStyle(.borderedProminent)
+        stats
+        inspectButton
       }
       VStack(alignment: .leading, spacing: 16) {
         identity
-        Button(L10n.text("Inspect this Mac"), action: inspect).buttonStyle(.borderedProminent)
+        HStack(spacing: 12) { stats }
+        inspectButton
       }
-    }.padding(.vertical, 12)
+    }
+    .padding(.horizontal, 28).padding(.vertical, 24)
+    .background(MacinityTheme.hero, in: RoundedRectangle(cornerRadius: 28))
+    .foregroundStyle(.white)
   }
 
   private var identity: some View {
     HStack(spacing: 20) {
       Image(systemName: "desktopcomputer").font(.system(size: 44, weight: .light))
-        .foregroundStyle(MacinityTheme.accent).accessibilityHidden(true)
-      VStack(alignment: .leading, spacing: 8) {
-        let version = system.operatingSystemVersion
-        Text("macOS \(version.majorVersion).\(version.minorVersion).\(version.patchVersion)")
-          .font(.title2.weight(.semibold)).foregroundStyle(MacinityTheme.ink)
-        HStack(spacing: 20) {
-          VStack(alignment: .leading, spacing: 4) {
-            Text(L10n.text("Installed memory")).font(.caption)
-            Text(monitoringBytes(system.physicalMemory)).font(.body.weight(.medium))
-          }
-          VStack(alignment: .leading, spacing: 4) {
-            Text(L10n.text("Logical processors")).font(.caption)
-            Text(system.processorCount, format: .number).font(.body.weight(.medium))
-          }
-        }.foregroundStyle(MacinityTheme.secondary)
-      }
+        .accessibilityHidden(true)
+      let version = system.operatingSystemVersion
+      Text("macOS \(version.majorVersion).\(version.minorVersion).\(version.patchVersion)")
+        .font(.title.weight(.bold))
     }
+  }
+
+  @ViewBuilder
+  private var stats: some View {
+    statTile(L10n.text("Installed memory"), value: Text(monitoringBytes(system.physicalMemory)))
+    statTile(
+      L10n.text("Logical processors"), value: Text(system.processorCount, format: .number))
+  }
+
+  private func statTile(_ title: String, value: Text) -> some View {
+    VStack(alignment: .leading, spacing: 4) {
+      Text(title).font(.caption.weight(.medium))
+      value.font(.title3.weight(.bold))
+    }
+    .padding(.horizontal, 16).padding(.vertical, 10)
+    .background(Color.white.opacity(0.10), in: RoundedRectangle(cornerRadius: 16))
+    .accessibilityElement(children: .combine)
+  }
+
+  private var inspectButton: some View {
+    Button(action: inspect) {
+      Text(L10n.text("Inspect this Mac")).fontWeight(.semibold)
+        .padding(.horizontal, 16).padding(.vertical, 9)
+        .foregroundStyle(MacinityTheme.action)
+        .background(Color.white, in: RoundedRectangle(cornerRadius: MacinityTheme.compactRadius))
+        .contentShape(RoundedRectangle(cornerRadius: MacinityTheme.compactRadius))
+    }
+    .buttonStyle(.plain)
   }
 }

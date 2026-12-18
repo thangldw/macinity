@@ -109,7 +109,7 @@ struct KeepAwakeView: View {
         Text(
           L10n.text(battery.onBattery ? "On battery" : "AC Power") + " · \(Int(battery.percent))%"
         )
-        .foregroundStyle(battery.onBattery ? Color.orange : .secondary)
+        .foregroundStyle(battery.onBattery ? MacinityTheme.caution : .secondary)
       }
     }.macinitySurface()
   }

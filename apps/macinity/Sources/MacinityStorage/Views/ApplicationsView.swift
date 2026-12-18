@@ -117,7 +117,7 @@ struct ApplicationsView: View {
           ForEach(app.leftovers) { item in
             HStack {
               Image(systemName: item.confidence.symbol).foregroundStyle(
-                item.confidence == .safe ? .green : item.confidence == .review ? .orange : .red)
+                item.confidence == .safe ? MacinityTheme.positive : item.confidence == .review ? MacinityTheme.caution : MacinityTheme.critical)
               VStack(alignment: .leading, spacing: 2) {
                 Text(item.entry.url.path).lineLimit(1)
                 Text("\(L10n.text(item.kind.rawValue)) • \(L10n.text(item.evidence))")

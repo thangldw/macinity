@@ -1,3 +1,4 @@
+import MacinityCore
 import SwiftUI
 
 struct CoverageView: View {
@@ -70,7 +71,7 @@ struct CoverageView: View {
     .foregroundStyle(.secondary)
     .padding(18)
     .frame(maxWidth: .infinity, alignment: .leading)
-    .background(Color(nsColor: .controlBackgroundColor), in: RoundedRectangle(cornerRadius: 12))
+    .background(MacinityTheme.canvas, in: RoundedRectangle(cornerRadius: 14))
   }
 
   private func inaccessible(_ snapshot: SystemSnapshot) -> some View {
