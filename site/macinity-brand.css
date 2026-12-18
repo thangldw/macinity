@@ -3,20 +3,20 @@
   --color-canvas: #FAF8F5;
   --color-background: #FAF8F5;
   --color-surface: #FFFFFF;
-  --color-accent: #4D735B;
-  --color-text-strong: #1F2A23;
-  --color-text-body: #4D5750;
+  --color-accent: #3F57D1;
+  --color-text-strong: #1F2330;
+  --color-text-body: #50566A;
   --color-border: #E4E0D8;
   --color-on-accent: #FFFFFF;
 }
 :root[data-theme="dark"]{
-  --color-canvas: #121713;
-  --color-background: #121713;
-  --color-surface: #1A211C;
-  --color-accent: #8CC0A0;
-  --color-text-strong: #E7ECE8;
-  --color-text-body: #B4BFB7;
-  --color-border: #2C3730;
-  --color-on-accent: #121713;
+  --color-canvas: #141720;
+  --color-background: #141720;
+  --color-surface: #1B1E28;
+  --color-accent: #9DAEF5;
+  --color-text-strong: #E8EAF2;
+  --color-text-body: #B4B9C8;
+  --color-border: #2B3040;
+  --color-on-accent: #141720;
 }
 body.macinity-page{background:var(--color-canvas);color:var(--color-text-strong)}

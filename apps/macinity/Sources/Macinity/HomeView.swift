@@ -40,7 +40,7 @@ private struct MacIdentityStrip: View {
   private let system = ProcessInfo.processInfo
 
   var body: some View {
-    // Sage hero banner. Tile opacity is capped so white captions keep 4.5:1 on the hero fill.
+    // Blue hero banner. Tile opacity is capped so white captions keep 4.5:1 on the hero fill.
     ViewThatFits(in: .horizontal) {
       HStack(spacing: 24) {
         identity
