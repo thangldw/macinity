@@ -95,6 +95,36 @@ struct CleanerService: Sendable {
     return total
   }
 
+  /// Permanently deletes items that a previous cleanup moved to the Trash.
+  ///
+  /// Moving to the Trash does not free disk space, so this lets the user finish the job for
+  /// exactly the items Macinity just moved, without touching anything else already in the Trash.
+  /// Every path is validated to be inside `~/.Trash` before it is removed.
+  func purge(moves: [TrashMoveRecord]) -> (freedBytes: Int64, purged: [TrashMoveRecord], errors: [String]) {
+    let manager = FileManager()
+    let trashRoot = homeURL.appendingPathComponent(".Trash", isDirectory: true)
+    var freed: Int64 = 0
+    var purged: [TrashMoveRecord] = []
+    var errors: [String] = []
+    for move in moves {
+      let url = URL(fileURLWithPath: move.trashPath)
+      do {
+        let validated = try PathSafetyPolicy.validate(candidate: url, allowedRoots: [trashRoot])
+        guard manager.fileExists(atPath: validated.path) else {
+          purged.append(move)  // Already gone (e.g. the user emptied the Trash).
+          continue
+        }
+        let bytes = (try? size(of: validated)) ?? move.bytes
+        try manager.removeItem(at: validated)
+        freed += bytes
+        purged.append(move)
+      } catch {
+        errors.append("\(url.lastPathComponent): \(error.localizedDescription)")
+      }
+    }
+    return (freed, purged, errors)
+  }
+
   func clean(target: CleaningTarget) -> CleanupResult {
     do {
       let root = try url(for: target)

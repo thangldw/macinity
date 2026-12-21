@@ -95,7 +95,35 @@ struct CleaningTarget: Identifiable, Hashable, Sendable {
       id: "pip-cache", name: "Pip Cache", detail: "Bộ nhớ đệm gói Python",
       relativePath: "Library/Caches/pip", symbol: "chevron.left.forwardslash.chevron.right",
       isSelectedByDefault: true),
+    .init(
+      id: "uv-cache", name: "uv Cache", detail: "Bộ nhớ đệm gói Python của uv",
+      relativePath: ".cache/uv", symbol: "chevron.left.forwardslash.chevron.right",
+      isSelectedByDefault: true),
+    .init(
+      id: "puppeteer-cache", name: "Puppeteer Browsers", detail: "Chromium do Puppeteer tải về",
+      relativePath: ".cache/puppeteer", symbol: "globe", isSelectedByDefault: true),
+    .init(
+      id: "cargo-registry", name: "Cargo Registry", detail: "Crate đã tải về và mã nguồn đã giải nén",
+      relativePath: ".cargo/registry", symbol: "shippingbox", isSelectedByDefault: true),
+    .init(
+      id: "huggingface-cache", name: "Hugging Face Models",
+      detail: "Model và dataset đã tải về; có thể rất lớn",
+      relativePath: ".cache/huggingface", symbol: "brain", isSelectedByDefault: false,
+      confidence: .review,
+      confidenceReason: "Có thể tải lại, nhưng model lớn sẽ mất thời gian và băng thông."),
   ]
+}
+
+extension CleaningTarget {
+  /// Drops targets whose folder lives inside another target in the list, so sizes of nested
+  /// folders (for example `Library/Caches/pip` inside `Library/Caches`) are not counted twice.
+  static func withoutNested(_ targets: [CleaningTarget]) -> [CleaningTarget] {
+    targets.filter { candidate in
+      !targets.contains { other in
+        other.id != candidate.id && candidate.relativePath.hasPrefix(other.relativePath + "/")
+      }
+    }
+  }
 }
 
 struct ScanResult: Identifiable, Sendable {

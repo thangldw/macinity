@@ -21,6 +21,8 @@ final class CleanerViewModel: ObservableObject {
   @Published var status = "Sẵn sàng quét các tệp có thể dọn dẹp"
   @Published var cleanupSummary: String?
   @Published var errorDetails: String?
+  /// Items moved to the Trash by this session that still occupy disk space.
+  @Published var pendingTrashMoves: [TrashMoveRecord] = []
 
   private let service: CleanerService
   private let history = HistoryStore()
@@ -31,10 +33,15 @@ final class CleanerViewModel: ObservableObject {
   }
 
   var selectedBytes: Int64 {
-    rows.filter(\.isSelected).reduce(0) { $0 + $1.bytes }
+    let selected = rows.filter(\.isSelected)
+    let counted = Set(CleaningTarget.withoutNested(selected.map(\.target)).map(\.id))
+    return selected.filter { counted.contains($0.id) }.reduce(0) { $0 + $1.bytes }
   }
 
   var selectedCount: Int { rows.filter(\.isSelected).count }
+
+  /// Bytes still held in the Trash by items this app moved there.
+  var pendingTrashBytes: Int64 { pendingTrashMoves.reduce(0) { $0 + $1.bytes } }
 
   func scan(resetSummary: Bool = true) {
     guard !isWorking else { return }
@@ -82,10 +89,11 @@ final class CleanerViewModel: ObservableObject {
       }
       let moves = results.flatMap(\.moves)
       let fullyRecoverable = results.allSatisfy(\.recoverable)
+      pendingTrashMoves += moves
       let canonicalPaths = selected.compactMap { try? service.validatedURL(for: $0).path }
       cleanupSummary =
         fullyRecoverable
-        ? "Đã chuyển \(ByteCount.string(affected)) từ \(removed) mục vào Trash."
+        ? "Đã chuyển \(ByteCount.string(affected)) từ \(removed) mục vào Trash. Dung lượng chỉ được giải phóng sau khi xóa hẳn."
         : "Đã xử lý \(ByteCount.string(affected)) từ \(removed) mục."
       if !errors.isEmpty {
         errorDetails = errors.joined(separator: "\n")
@@ -102,6 +110,36 @@ final class CleanerViewModel: ObservableObject {
           kind: .cleanup, status: errors.isEmpty ? .succeeded : .failed,
           paths: canonicalPaths, affectedBytes: affected, recoverable: fullyRecoverable,
           errors: errors))
+      isWorking = false
+      scan(resetSummary: false)
+    }
+  }
+  /// Permanently deletes the items this session moved to the Trash so the space is freed now.
+  func purgePendingTrash() {
+    guard !isWorking, !pendingTrashMoves.isEmpty else { return }
+    isWorking = true
+    errorDetails = nil
+    status = "Đang xóa hẳn…"
+    let service = self.service
+    let moves = pendingTrashMoves
+    let history = self.history
+    let activityLedger = self.activityLedger
+
+    Task {
+      let outcome = await Task.detached { service.purge(moves: moves) }.value
+      let purgedIDs = Set(outcome.purged.map(\.id))
+      pendingTrashMoves.removeAll { purgedIDs.contains($0.id) }
+      cleanupSummary = "Đã xóa hẳn \(ByteCount.string(outcome.freedBytes)) và giải phóng dung lượng."
+      if !outcome.errors.isEmpty { errorDetails = outcome.errors.joined(separator: "\n") }
+      let paths = outcome.purged.map(\.trashPath)
+      history.record(
+        action: "Xóa hẳn", paths: paths, bytes: outcome.freedBytes, recoverable: false,
+        note: "Đã xóa vĩnh viễn các mục do Macinity chuyển vào Trash; không thể khôi phục")
+      try? activityLedger.append(
+        ActivityEntry(
+          kind: .cleanup, status: outcome.errors.isEmpty ? .succeeded : .failed,
+          paths: paths, affectedBytes: outcome.freedBytes, recoverable: false,
+          errors: outcome.errors))
       isWorking = false
       scan(resetSummary: false)
     }

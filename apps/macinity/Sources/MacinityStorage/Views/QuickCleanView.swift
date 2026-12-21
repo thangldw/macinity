@@ -5,6 +5,7 @@ struct QuickCleanView: View {
   @ObservedObject var model: CleanerViewModel
   @State private var showsConfirmation = false
   @State private var showsErrors = false
+  @State private var showsPurgeConfirmation = false
 
   var body: some View {
     VStack(spacing: 0) {
@@ -62,6 +63,12 @@ struct QuickCleanView: View {
         }
         Spacer()
         Button("Quét lại") { model.scan() }.disabled(model.isWorking)
+        if !model.pendingTrashMoves.isEmpty {
+          Button("Xóa hẳn \(ByteCount.string(model.pendingTrashBytes)) để giải phóng ngay") {
+            showsPurgeConfirmation = true
+          }
+          .disabled(model.isWorking)
+        }
         Button("Dọn dẹp…") { showsConfirmation = true }
           .buttonStyle(.borderedProminent)
           .disabled(
@@ -76,6 +83,14 @@ struct QuickCleanView: View {
     } message: {
       Text(
         "Chuyển khoảng \(ByteCount.string(model.selectedBytes)) từ \(model.selectedCount) hạng mục vào Trash. Dọn chính Trash sẽ xóa vĩnh viễn nội dung và thực sự giải phóng dung lượng."
+      )
+    }
+    .alert("Xóa hẳn các mục vừa dọn?", isPresented: $showsPurgeConfirmation) {
+      Button("Hủy", role: .cancel) {}
+      Button("Xóa hẳn", role: .destructive) { model.purgePendingTrash() }
+    } message: {
+      Text(
+        "Xóa vĩnh viễn \(ByteCount.string(model.pendingTrashBytes)) mà Macinity vừa chuyển vào Trash. Các mục khác trong Trash không bị ảnh hưởng. Sau bước này không thể khôi phục."
       )
     }
     .alert("Một số mục không thể xóa", isPresented: $showsErrors) {
