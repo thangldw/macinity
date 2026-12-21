@@ -139,6 +139,15 @@ struct DiskGuardianView: View {
       }
     case .quickClean:
       Button(L10n.text("Mở Dọn nhanh"), action: openQuickClean)
+    case .devVM(let vm):
+      Button(L10n.text("Sao chép lệnh dọn")) {
+        NSPasteboard.general.clearContents()
+        NSPasteboard.general.setString(vm.command, forType: .string)
+      }
+      .help(L10n.text("Dán vào Terminal. Macinity không tự chạy lệnh này."))
+      Button(L10n.text("Hiện trong Finder")) {
+        NSWorkspace.shared.activateFileViewerSelecting([vm.url])
+      }
     case .localSnapshots:
       Button(L10n.text("Sao chép lệnh dọn")) {
         NSPasteboard.general.clearContents()

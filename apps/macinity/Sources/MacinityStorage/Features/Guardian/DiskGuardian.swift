@@ -178,6 +178,7 @@ struct GuardianReport: Sendable {
   /// snapshots). It is not free yet: `freeBytes` already includes it.
   var purgeableBytes: Int64 = 0
   var localSnapshots: [LocalSnapshot] = []
+  var devVMs: [DevVMFinding] = []
 
   var pressure: DiskPressure { DiskPressure.evaluate(freeBytes: freeBytes, totalBytes: totalBytes) }
   var usedBytes: Int64 { max(0, totalBytes - freeBytes) }
@@ -188,6 +189,7 @@ enum GuardianAction: Sendable, Equatable {
   case quickClean
   case emptyTrash
   case localSnapshots([LocalSnapshot])
+  case devVM(DevVMFinding)
 }
 
 struct GuardianRecommendation: Identifiable, Sendable, Equatable {
@@ -223,6 +225,12 @@ enum GuardianAdvisor {
           id: "trash", title: "Thùng rác vẫn đang chiếm dung lượng",
           detail: "Tệp trong Thùng rác chỉ được giải phóng sau khi bạn dọn Thùng rác trong Finder.",
           bytes: report.trashBytes, action: .emptyTrash))
+    }
+    for vm in report.devVMs {
+      items.append(
+        GuardianRecommendation(
+          id: "devvm:\(vm.name)", title: "Đĩa ảo \(vm.name) đang chiếm dung lượng",
+          detail: vm.note, bytes: vm.bytes, action: .devVM(vm)))
     }
     if !report.localSnapshots.isEmpty {
       let count = report.localSnapshots.count
@@ -281,9 +289,11 @@ struct DiskGuardian: Sendable {
     let reclaimable = await cleaner.scan(targets: safeTargets).reduce(Int64(0)) { $0 + $1.bytes }
     let trash =
       (try? cleaner.size(of: home.appendingPathComponent(".Trash", isDirectory: true))) ?? 0
+    let vms = await Task.detached(priority: .utility) { DevVMDetector(homeURL: home).scan() }.value
     let snapshots = await LocalSnapshotReader.list()
     return GuardianReport(
       freeBytes: free, totalBytes: total, cloudMirrors: mirrors, reclaimableBytes: reclaimable,
-      trashBytes: trash, generatedAt: Date(), purgeableBytes: purgeable, localSnapshots: snapshots)
+      trashBytes: trash, generatedAt: Date(), purgeableBytes: purgeable, localSnapshots: snapshots,
+      devVMs: vms)
   }
 }

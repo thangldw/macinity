@@ -111,6 +111,34 @@ struct CleaningTarget: Identifiable, Hashable, Sendable {
       relativePath: ".cache/huggingface", symbol: "brain", isSelectedByDefault: false,
       confidence: .review,
       confidenceReason: "Có thể tải lại, nhưng model lớn sẽ mất thời gian và băng thông."),
+    .init(
+      id: "ollama-models", name: "Ollama Models",
+      detail: "Model ngôn ngữ chạy cục bộ; thường vài GB mỗi model",
+      relativePath: ".ollama/models", symbol: "brain", isSelectedByDefault: false,
+      confidence: .review,
+      confidenceReason: "Tải lại được bằng ollama pull, nhưng mất thời gian và băng thông."),
+    .init(
+      id: "lmstudio-models", name: "LM Studio Models",
+      detail: "Model đã tải về trong LM Studio; có thể rất lớn",
+      relativePath: ".lmstudio/models", symbol: "brain", isSelectedByDefault: false,
+      confidence: .review,
+      confidenceReason: "Tải lại được, nhưng model lớn mất thời gian và băng thông."),
+    .init(
+      id: "gradle-caches", name: "Gradle Caches", detail: "Thư viện và bản build đã tải về",
+      relativePath: ".gradle/caches", symbol: "hammer", isSelectedByDefault: false,
+      confidence: .review,
+      confidenceReason: "Tạo lại được, nhưng lần build kế tiếp sẽ tải lại và chậm hơn."),
+    .init(
+      id: "go-mod-cache", name: "Go Module Cache", detail: "Module Go đã tải về",
+      relativePath: "go/pkg/mod/cache", symbol: "shippingbox", isSelectedByDefault: true),
+    .init(
+      id: "pnpm-store", name: "pnpm Store", detail: "Kho gói dùng chung của pnpm",
+      relativePath: "Library/pnpm/store", symbol: "cube.box", isSelectedByDefault: false,
+      confidence: .review,
+      confidenceReason: "Dự án hiện có vẫn chạy được, nhưng lần cài kế tiếp phải tải lại gói."),
+    .init(
+      id: "bun-cache", name: "Bun Cache", detail: "Bộ nhớ đệm gói của Bun",
+      relativePath: ".bun/install/cache", symbol: "cube.box", isSelectedByDefault: true),
   ]
 }
 
