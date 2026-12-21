@@ -115,7 +115,7 @@ struct SecurityStatusView: View {
         )
       ).font(.caption).foregroundStyle(MacinityTheme.secondary)
         .fixedSize(horizontal: false, vertical: true)
-      HStack {
+      LazyVGrid(columns: [GridItem(.adaptive(minimum: 130), alignment: .leading)], alignment: .leading) {
         ForEach(privacyPanes, id: \.title) { pane in
           Button(L10n.text(pane.title)) {
             if let url = URL(string: pane.url) { NSWorkspace.shared.open(url) }
