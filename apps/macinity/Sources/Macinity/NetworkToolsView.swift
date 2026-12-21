@@ -251,6 +251,7 @@ struct NetworkToolsView: View {
             }
           }.macinitySurface()
         }
+        if !model.checks.isEmpty { insights }
         Text(
           L10n.text(
             "ICMP may be blocked while Internet access works. DNS results may be cached. A successful TCP connection does not verify HTTP, TLS, captive portals or every application."
@@ -288,6 +289,35 @@ struct NetworkToolsView: View {
       }
     }
   }
+  private var insights: some View {
+    let primary = model.overview.flatMap { overview in
+      overview.wifi.first { $0.interface == overview.primary }
+    }
+    let findings = WiFiAdvisor.analyze(
+      WiFiAdvisorInput(
+        reading: primary, nearby: model.scan?.networks ?? [], checks: model.checks))
+    return VStack(alignment: .leading, spacing: 10) {
+      Text(L10n.text("What this means")).font(.headline)
+      ForEach(findings) { finding in
+        VStack(alignment: .leading, spacing: 2) {
+          Label(
+            L10n.text(finding.title),
+            systemImage: finding.severity == .warning
+              ? "exclamationmark.triangle"
+              : finding.severity == .notice ? "info.circle" : "checkmark.circle"
+          ).fontWeight(.semibold)
+          Text(L10n.text(finding.detail)).font(.caption)
+            .fixedSize(horizontal: false, vertical: true)
+        }
+      }
+      if findings.isEmpty { Text(L10n.text("Nothing notable found.")) }
+      if model.scan == nil {
+        Text(L10n.text("Scan nearby Wi-Fi first to include channel congestion and band advice."))
+          .font(.caption).foregroundStyle(.secondary)
+      }
+    }.macinitySurface()
+  }
+
   private var nearby: some View {
     VStack(alignment: .leading, spacing: 16) {
       wifiIdentityPermission
