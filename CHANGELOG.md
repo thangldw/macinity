@@ -2,6 +2,10 @@
 
 ## English
 
+### Unreleased
+
+Unreleased: not built, signed or published. Quick Clean can now free space immediately (permanently delete only what Macinity itself moved to the Trash, after confirmation) and covers more developer caches. New Disk Guardian explains what fills the disk, including cloud-mirror folders, purgeable space, local Time Machine snapshots and container VM disks, can make iCloud Drive files online-only, and shows a menu-bar badge when space runs low. Wi-Fi gets plain-language findings, failing-layer diagnosis and an opt-in quality history. Smart Diagnostics gains an opt-in "slowness over time" log. A read-only Security screen reports FileVault, Gatekeeper, SIP, firewall and pending updates. Cleanup has a dry run, and Disk Guardian and the dry run can export Markdown reports with personal paths and cloud account names removed. Recording features are off until enabled, local only, and bounded to 7 days.
+
 ### Macinity 3.2.0 — 2026-11-17
 
 Adds a menu-bar quick panel, `macinity://` links, opt-in clipboard history with local snippets, Open/Snooze on health notifications, a weekly Mac report, ⌘K tool search and near-duplicate photo review (similar photos are grouped with a keep/remove suggestion; removals go to the Trash only after confirmation). See the [user guide](docs/USER-GUIDE.md).
@@ -24,6 +28,10 @@ Tests, source/locale checks, universal packaging and exact release artifact veri
 
 ## Tiếng Việt
 
+### Chưa phát hành
+
+Chưa phát hành: chưa được build, ký hay công bố. Dọn nhanh giờ có thể giải phóng dung lượng ngay (chỉ xóa hẳn những gì chính Macinity đã chuyển vào Trash, sau khi xác nhận) và bao phủ thêm cache lập trình. Disk Guardian mới giải thích thứ đang chiếm ổ đĩa — thư mục đồng bộ cloud, dung lượng purgeable, bản chụp Time Machine cục bộ, đĩa ảo container — có thể chuyển tệp iCloud Drive sang chỉ-trên-iCloud và hiện huy hiệu trên menu bar khi sắp hết chỗ. Wi-Fi có diễn giải dễ hiểu, xác định tầng mạng bị lỗi và lịch sử chất lượng tùy chọn. Smart Diagnostics thêm nhật ký "máy chậm theo thời gian" tùy chọn. Màn hình Bảo mật chỉ-đọc báo FileVault, Gatekeeper, SIP, tường lửa và bản cập nhật đang chờ. Dọn dẹp có chạy thử, và Disk Guardian cùng chạy thử có thể xuất báo cáo Markdown đã ẩn đường dẫn cá nhân và tên tài khoản cloud. Các tính năng ghi nhật ký mặc định tắt, chỉ lưu cục bộ, giữ tối đa 7 ngày.
+
 ### Macinity 3.2.0 — 2026-11-17
 
 Thêm bảng nhanh trên menu bar, liên kết `macinity://`, lịch sử clipboard tùy chọn kèm snippet cục bộ, Mở/Tạm hoãn trên thông báo sức khỏe, báo cáo Mac hàng tuần, tìm công cụ bằng ⌘K và duyệt ảnh gần trùng (nhóm ảnh giống nhau, gợi ý giữ/loại; chỉ chuyển vào Trash sau khi xác nhận). Xem [hướng dẫn](docs/USER-GUIDE.md).
@@ -45,6 +53,10 @@ Bundle ID/executable/module/thư mục dữ liệu hiện có giữ tương thí
 [Readiness](docs/production/RELEASE-READINESS.md) ghi tests/source/locale/universal/artifact checks. Foreground profiling/IntelmacOS 13Ethernet vật lý/full VoiceOver/Japanese copy/OS notification chưa proof. Resource deviations cũ không proofpackage mới. Release Macinity cũ giữ trong [GitHubhistory](https://github.com/thangldw/macinity/releases).
 
 ## 日本語
+
+### 未リリース
+
+未リリース：ビルド、署名、公開はされていません。クイック清掃は、確認後にMacinityがTrashへ移したものだけを完全削除して即座に空きを作れるようになり、開発者向けキャッシュの対象も拡大。新しいDisk Guardianは、クラウド同期フォルダ、purgeable領域、ローカルTime Machineスナップショット、コンテナVMディスクなど容量を占めるものを説明し、iCloud Driveのファイルをオンライン専用にでき、空きが少ないときはメニューバーにバッジを表示します。Wi-Fiには平易な診断、障害レイヤーの特定、任意の品質履歴が加わります。Smart Diagnosticsには任意の「時間経過での遅さ」ログを追加。読み取り専用のセキュリティ画面はFileVault、Gatekeeper、SIP、ファイアウォール、保留中のアップデートを表示します。清掃にはドライランがあり、Disk Guardianとドライランは個人のパスとクラウドアカウント名を除いたMarkdownレポートを出力できます。記録機能は既定でオフ、ローカルのみ、最長7日です。
 
 ### Macinity 3.2.0 — 2026-11-17
 
