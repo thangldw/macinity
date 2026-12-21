@@ -2,6 +2,7 @@ import AppKit
 import Foundation
 import MacinityCore
 import MacinityMonitoring
+import MacinityStorage
 
 @MainActor
 final class MonitoringViewModel: ObservableObject {
@@ -12,6 +13,8 @@ final class MonitoringViewModel: ObservableObject {
   private var detailIdentity: ProcessIdentity?
   let health = HealthHistoryViewModel()
   let alerts = SmartAlertsViewModel()
+  let wifiHistory = WiFiHistoryViewModel()
+  let slowness = SlownessHistoryViewModel()
   let engine: MonitoringCoordinator
   private var observation: Task<Void, Never>?
   private var lastPublishedTime: Double?
@@ -63,6 +66,8 @@ final class MonitoringViewModel: ObservableObject {
         guard !Task.isCancelled else { return }
         await health.consume(snapshot, active: samplingMode != .paused)
         alerts.consume(snapshot, active: samplingMode == .active)
+        await wifiHistory.consume(snapshot, active: samplingMode != .paused)
+        await slowness.consume(snapshot, active: samplingMode != .paused)
         // Keep one-second samples/history, while limiting scene updates to four seconds.
         if let lastPublishedTime, snapshot.time.monotonic - lastPublishedTime < 4 { continue }
         lastPublishedTime = snapshot.time.monotonic
@@ -129,6 +134,17 @@ final class MonitoringViewModel: ObservableObject {
       guard canOpenApplication, detailIdentity == identity else { return }
       MacinityRuntime.shared.navigation.open(.section(.applications))
     }
+  }
+
+  /// Free-space pressure from fresh startup-volume capacity; nil when it cannot be observed.
+  var diskPressure: DiskPressure? {
+    guard let snapshot else { return nil }
+    let capacity = snapshot.hardware.reading.capacity
+    let now = ProcessInfo.processInfo.systemUptime
+    guard capacity.freshness(at: now, maximumAge: 30) == .available,
+      let value = capacity.value, value.totalBytes > 0, value.availableBytes <= value.totalBytes
+    else { return nil }
+    return DiskPressure.evaluate(freeBytes: value.availableBytes, totalBytes: value.totalBytes)
   }
 
   var menuBarTitle: String {

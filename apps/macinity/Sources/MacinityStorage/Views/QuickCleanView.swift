@@ -69,6 +69,9 @@ struct QuickCleanView: View {
           }
           .disabled(model.isWorking)
         }
+        Button("Chạy thử") { model.previewSelected() }
+          .help("Xem chính xác những gì sẽ bị dọn mà không thay đổi gì")
+          .disabled(model.isWorking || !model.hasScanned || model.selectedCount == 0)
         Button("Dọn dẹp…") { showsConfirmation = true }
           .buttonStyle(.borderedProminent)
           .disabled(
@@ -76,6 +79,15 @@ struct QuickCleanView: View {
               || model.selectedBytes == 0)
       }
       .padding(18)
+    }
+    .sheet(
+      isPresented: Binding(
+        get: { model.dryRunReport != nil }, set: { if !$0 { model.dryRunReport = nil } })
+    ) {
+      ReportSheet(
+        title: "Chạy thử — chưa có gì bị thay đổi", text: model.dryRunReport ?? "",
+        fileName: "macinity-cleanup-preview.md"
+      ) { model.dryRunReport = nil }
     }
     .alert("Xác nhận dọn dẹp", isPresented: $showsConfirmation) {
       Button("Hủy", role: .cancel) {}
