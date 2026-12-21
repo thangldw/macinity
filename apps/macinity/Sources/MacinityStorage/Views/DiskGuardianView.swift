@@ -96,6 +96,11 @@ struct DiskGuardianView: View {
           + "\(L10n.text("còn trống")) \(ByteCount.string(report.freeBytes))"
       )
       .font(.caption).foregroundStyle(.secondary).monospacedDigit()
+      if report.purgeableBytes >= guardianGibibyte {
+        Text(
+          "\(L10n.text("Trong đó macOS có thể tự giải phóng")) \(ByteCount.string(report.purgeableBytes)) \(L10n.text("(cache hệ thống, bản chụp cũ). Con số này vẫn nằm trên ổ cho đến khi macOS cần chỗ — đây là lý do \"Dữ liệu hệ thống\" có thể rất lớn."))"
+        ).font(.caption).foregroundStyle(.secondary).fixedSize(horizontal: false, vertical: true)
+      }
       if model.potentialBytes > 0 {
         Text(
           "\(L10n.text("Có thể lấy lại tới")) \(ByteCount.string(model.potentialBytes))"
@@ -134,6 +139,12 @@ struct DiskGuardianView: View {
       }
     case .quickClean:
       Button(L10n.text("Mở Dọn nhanh"), action: openQuickClean)
+    case .localSnapshots:
+      Button(L10n.text("Sao chép lệnh dọn")) {
+        NSPasteboard.general.clearContents()
+        NSPasteboard.general.setString(LocalSnapshotReader.thinCommand, forType: .string)
+      }
+      .help(L10n.text("Dán vào Terminal. Cần mật khẩu quản trị; Macinity không tự chạy lệnh này."))
     case .emptyTrash:
       Button(L10n.text("Mở Thùng rác")) {
         NSWorkspace.shared.open(

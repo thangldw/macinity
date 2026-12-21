@@ -1,7 +1,7 @@
 import Foundation
 import MacinityCore
 
-private let gibibyte: Int64 = 1_073_741_824
+let guardianGibibyte: Int64 = 1_073_741_824
 
 /// How urgently the startup volume needs attention.
 public enum DiskPressure: Int, Comparable, Sendable {
@@ -16,8 +16,8 @@ public enum DiskPressure: Int, Comparable, Sendable {
     guard totalBytes > 0 else { return .healthy }
     let free = max(freeBytes, 0)
     let fraction = Double(free) / Double(totalBytes)
-    if free < 5 * gibibyte || fraction < 0.02 { return .critical }
-    if free < 20 * gibibyte || fraction < 0.05 { return .low }
+    if free < 5 * guardianGibibyte || fraction < 0.02 { return .critical }
+    if free < 20 * guardianGibibyte || fraction < 0.05 { return .low }
     return .healthy
   }
 
@@ -157,7 +157,7 @@ struct CloudMirrorDetector: Sendable {
     return total
   }
 
-  func scan(minimumBytes: Int64 = 2 * gibibyte) -> [CloudMirrorFinding] {
+  func scan(minimumBytes: Int64 = 2 * guardianGibibyte) -> [CloudMirrorFinding] {
     roots()
       .map { CloudMirrorFinding(provider: $0.provider, url: $0.url, localBytes: materializedBytes(at: $0.url)) }
       .filter { $0.localBytes >= minimumBytes }
@@ -174,6 +174,10 @@ struct GuardianReport: Sendable {
   /// Everything currently in the Trash (already removed, but still using space).
   let trashBytes: Int64
   let generatedAt: Date
+  /// Space macOS counts as available because it can reclaim it itself (caches, old local
+  /// snapshots). It is not free yet: `freeBytes` already includes it.
+  var purgeableBytes: Int64 = 0
+  var localSnapshots: [LocalSnapshot] = []
 
   var pressure: DiskPressure { DiskPressure.evaluate(freeBytes: freeBytes, totalBytes: totalBytes) }
   var usedBytes: Int64 { max(0, totalBytes - freeBytes) }
@@ -183,6 +187,7 @@ enum GuardianAction: Sendable, Equatable {
   case cloudMirror(CloudMirrorFinding)
   case quickClean
   case emptyTrash
+  case localSnapshots([LocalSnapshot])
 }
 
 struct GuardianRecommendation: Identifiable, Sendable, Equatable {
@@ -219,6 +224,16 @@ enum GuardianAdvisor {
           detail: "Tệp trong Thùng rác chỉ được giải phóng sau khi bạn dọn Thùng rác trong Finder.",
           bytes: report.trashBytes, action: .emptyTrash))
     }
+    if !report.localSnapshots.isEmpty {
+      let count = report.localSnapshots.count
+      items.append(
+        GuardianRecommendation(
+          id: "local-snapshots",
+          title: "\(count) bản chụp Time Machine cục bộ trên máy",
+          detail:
+            "macOS tự xóa chúng khi cần chỗ và sau khoảng 24 giờ. Dung lượng của từng bản không được macOS cung cấp. Nếu bạn không có ổ sao lưu Time Machine, đây có thể là điểm khôi phục duy nhất — cân nhắc trước khi dọn.",
+          bytes: 0, action: .localSnapshots(report.localSnapshots)))
+    }
     return items.sorted { $0.bytes > $1.bytes }
   }
 }
@@ -231,23 +246,33 @@ struct DiskGuardian: Sendable {
   }
 
   /// Free space as macOS reports it for user data: includes purgeable space it can reclaim.
-  func capacity() -> (free: Int64, total: Int64) {
+  func capacityDetail() -> (free: Int64, purgeable: Int64, total: Int64) {
     let keys: Set<URLResourceKey> = [
       .volumeAvailableCapacityForImportantUsageKey, .volumeAvailableCapacityKey,
       .volumeTotalCapacityKey,
     ]
     let values = try? homeURL.resourceValues(forKeys: keys)
-    let free =
-      values?.volumeAvailableCapacityForImportantUsage
-      ?? values?.volumeAvailableCapacity.map(Int64.init) ?? 0
+    let available = values?.volumeAvailableCapacity.map(Int64.init)
+    let free = values?.volumeAvailableCapacityForImportantUsage ?? available ?? 0
     let total = values?.volumeTotalCapacity.map(Int64.init) ?? 0
-    return (free, total)
+    return (free, DiskGuardian.purgeable(important: free, available: available), total)
+  }
+
+  func capacity() -> (free: Int64, total: Int64) {
+    let detail = capacityDetail()
+    return (detail.free, detail.total)
+  }
+
+  /// "Available for important usage" minus plain "available" is what macOS can reclaim itself.
+  static func purgeable(important: Int64, available: Int64?) -> Int64 {
+    guard let available else { return 0 }
+    return max(0, important - available)
   }
 
   func report() async -> GuardianReport {
     let home = homeURL
     let cleaner = CleanerService(homeURL: home)
-    let (free, total) = capacity()
+    let (free, purgeable, total) = capacityDetail()
     let mirrors = await Task.detached(priority: .utility) {
       CloudMirrorDetector(homeURL: home).scan()
     }.value
@@ -256,8 +281,9 @@ struct DiskGuardian: Sendable {
     let reclaimable = await cleaner.scan(targets: safeTargets).reduce(Int64(0)) { $0 + $1.bytes }
     let trash =
       (try? cleaner.size(of: home.appendingPathComponent(".Trash", isDirectory: true))) ?? 0
+    let snapshots = await LocalSnapshotReader.list()
     return GuardianReport(
       freeBytes: free, totalBytes: total, cloudMirrors: mirrors, reclaimableBytes: reclaimable,
-      trashBytes: trash, generatedAt: Date())
+      trashBytes: trash, generatedAt: Date(), purgeableBytes: purgeable, localSnapshots: snapshots)
   }
 }
