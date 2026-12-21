@@ -47,6 +47,10 @@ struct MacinityApp: App {
     } label: {
       HStack(spacing: 4) {
         Image(nsImage: AppBrand.menuIcon).accessibilityLabel(AppMetadata.displayName)
+        if let pressure = monitoring.diskPressure, pressure != .healthy {
+          Image(systemName: pressure == .critical ? "exclamationmark.octagon.fill" : "externaldrive.badge.exclamationmark")
+            .accessibilityLabel(L10n.text(pressure.title))
+        }
         Text(monitoring.menuBarTitle).monospacedDigit()
       }
     }

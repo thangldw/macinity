@@ -10,6 +10,7 @@ public enum StorageDestination: String, CaseIterable, Sendable {
 }
 
 private enum StorageWorkspaceSection: String, CaseIterable, Identifiable {
+  case guardian = "Disk Guardian"
   case cleanup = "Dọn nhanh"
   case analyzer = "Phân tích dung lượng"
   case duplicates = "Tệp trùng lặp"
@@ -37,7 +38,8 @@ public struct StorageModuleView: View {
   private let destination: StorageDestination
   private let focusPath: String?
   private let applicationActivity: ((URL) -> AnyView)?
-  @State private var workspaceSection: StorageWorkspaceSection = .cleanup
+  @State private var workspaceSection: StorageWorkspaceSection = .guardian
+  @StateObject private var diskGuardian = DiskGuardianViewModel()
   @StateObject private var cleaner = CleanerViewModel()
   @StateObject private var analyzer = AnalyzerViewModel()
   @StateObject private var duplicates = DuplicateViewModel()
@@ -111,6 +113,8 @@ public struct StorageModuleView: View {
   @ViewBuilder
   private var storageWorkspace: some View {
     switch workspaceSection {
+    case .guardian:
+      DiskGuardianView(model: diskGuardian) { workspaceSection = .cleanup }
     case .cleanup:
       QuickCleanView(model: cleaner)
     case .analyzer:

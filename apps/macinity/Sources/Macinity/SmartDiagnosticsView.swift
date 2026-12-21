@@ -117,6 +117,7 @@ struct SmartDiagnosticsView: View {
               "Choose a symptom and analyze. Network analysis reads configuration only; it sends no probe traffic."
             ))
         }
+        SlownessHistoryCard(model: MacinityRuntime.shared.monitoring.slowness)
       }.padding(28).frame(maxWidth: 1400, alignment: .leading)
     }.background(MacinityTheme.canvas).onDisappear { model.cancel() }
   }

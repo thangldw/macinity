@@ -11,6 +11,11 @@ public enum UtilityCommand: Sendable {
   case diskInfo(String)
   case fileLocks(String)
   case processCommand(Int32)
+  case fileVaultStatus
+  case gatekeeperStatus
+  case sipStatus
+  case firewallState
+  case firewallStealth
 
   var specification: (path: String, arguments: [String], timeout: Double) {
     get throws {
@@ -54,6 +59,14 @@ public enum UtilityCommand: Sendable {
       case .processCommand(let pid):
         guard pid > 0 else { throw CocoaError(.validationMissingMandatoryProperty) }
         return ("/bin/ps", ["-ww", "-p", String(pid), "-o", "command="], 3)
+      // Read-only status queries. None needs administrator rights.
+      case .fileVaultStatus: return ("/usr/bin/fdesetup", ["status"], 5)
+      case .gatekeeperStatus: return ("/usr/sbin/spctl", ["--status"], 5)
+      case .sipStatus: return ("/usr/bin/csrutil", ["status"], 5)
+      case .firewallState:
+        return ("/usr/libexec/ApplicationFirewall/socketfilterfw", ["--getglobalstate"], 5)
+      case .firewallStealth:
+        return ("/usr/libexec/ApplicationFirewall/socketfilterfw", ["--getstealthmode"], 5)
       }
     }
   }

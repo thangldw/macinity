@@ -16,7 +16,7 @@ struct NetworkToolsView: View {
   }
   private let tabs = [
     "Network Overview", "Wi-Fi Inspector", "Ethernet Inspector", "Connection Diagnostics",
-    "Latency & Stability", "Nearby Wi-Fi", "Saved Wi-Fi & Sharing", "Port & Service Inspector",
+    "Latency & Stability", "Wi-Fi History", "Nearby Wi-Fi", "Saved Wi-Fi & Sharing", "Port & Service Inspector",
     "Network Change Timeline",
   ]
   var body: some View {
@@ -48,6 +48,7 @@ struct NetworkToolsView: View {
         case "Connection Diagnostics", "Latency & Stability": measurements
         case "Saved Wi-Fi & Sharing": WiFiAccessView()
         case "Port & Service Inspector": PortInspectorView()
+        case "Wi-Fi History": WiFiHistoryView(model: monitoring.wifiHistory)
         case "Nearby Wi-Fi": nearby
         case "Network Change Timeline": timeline
         default: overviewPanel
@@ -251,6 +252,7 @@ struct NetworkToolsView: View {
             }
           }.macinitySurface()
         }
+        if !model.checks.isEmpty { insights }
         Text(
           L10n.text(
             "ICMP may be blocked while Internet access works. DNS results may be cached. A successful TCP connection does not verify HTTP, TLS, captive portals or every application."
@@ -288,6 +290,35 @@ struct NetworkToolsView: View {
       }
     }
   }
+  private var insights: some View {
+    let primary = model.overview.flatMap { overview in
+      overview.wifi.first { $0.interface == overview.primary }
+    }
+    let findings = WiFiAdvisor.analyze(
+      WiFiAdvisorInput(
+        reading: primary, nearby: model.scan?.networks ?? [], checks: model.checks))
+    return VStack(alignment: .leading, spacing: 10) {
+      Text(L10n.text("What this means")).font(.headline)
+      ForEach(findings) { finding in
+        VStack(alignment: .leading, spacing: 2) {
+          Label(
+            L10n.text(finding.title),
+            systemImage: finding.severity == .warning
+              ? "exclamationmark.triangle"
+              : finding.severity == .notice ? "info.circle" : "checkmark.circle"
+          ).fontWeight(.semibold)
+          Text(L10n.text(finding.detail)).font(.caption)
+            .fixedSize(horizontal: false, vertical: true)
+        }
+      }
+      if findings.isEmpty { Text(L10n.text("Nothing notable found.")) }
+      if model.scan == nil {
+        Text(L10n.text("Scan nearby Wi-Fi first to include channel congestion and band advice."))
+          .font(.caption).foregroundStyle(.secondary)
+      }
+    }.macinitySurface()
+  }
+
   private var nearby: some View {
     VStack(alignment: .leading, spacing: 16) {
       wifiIdentityPermission
