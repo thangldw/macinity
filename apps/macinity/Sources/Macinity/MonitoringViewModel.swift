@@ -13,6 +13,7 @@ final class MonitoringViewModel: ObservableObject {
   private var detailIdentity: ProcessIdentity?
   let health = HealthHistoryViewModel()
   let alerts = SmartAlertsViewModel()
+  let wifiHistory = WiFiHistoryViewModel()
   let engine: MonitoringCoordinator
   private var observation: Task<Void, Never>?
   private var lastPublishedTime: Double?
@@ -64,6 +65,7 @@ final class MonitoringViewModel: ObservableObject {
         guard !Task.isCancelled else { return }
         await health.consume(snapshot, active: samplingMode != .paused)
         alerts.consume(snapshot, active: samplingMode == .active)
+        await wifiHistory.consume(snapshot, active: samplingMode != .paused)
         // Keep one-second samples/history, while limiting scene updates to four seconds.
         if let lastPublishedTime, snapshot.time.monotonic - lastPublishedTime < 4 { continue }
         lastPublishedTime = snapshot.time.monotonic

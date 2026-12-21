@@ -16,7 +16,7 @@ struct NetworkToolsView: View {
   }
   private let tabs = [
     "Network Overview", "Wi-Fi Inspector", "Ethernet Inspector", "Connection Diagnostics",
-    "Latency & Stability", "Nearby Wi-Fi", "Saved Wi-Fi & Sharing", "Port & Service Inspector",
+    "Latency & Stability", "Wi-Fi History", "Nearby Wi-Fi", "Saved Wi-Fi & Sharing", "Port & Service Inspector",
     "Network Change Timeline",
   ]
   var body: some View {
@@ -48,6 +48,7 @@ struct NetworkToolsView: View {
         case "Connection Diagnostics", "Latency & Stability": measurements
         case "Saved Wi-Fi & Sharing": WiFiAccessView()
         case "Port & Service Inspector": PortInspectorView()
+        case "Wi-Fi History": WiFiHistoryView(model: monitoring.wifiHistory)
         case "Nearby Wi-Fi": nearby
         case "Network Change Timeline": timeline
         default: overviewPanel
