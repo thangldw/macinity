@@ -2,6 +2,7 @@ import AppKit
 import Foundation
 import MacinityCore
 import MacinityMonitoring
+import MacinityStorage
 
 @MainActor
 final class MonitoringViewModel: ObservableObject {
@@ -129,6 +130,17 @@ final class MonitoringViewModel: ObservableObject {
       guard canOpenApplication, detailIdentity == identity else { return }
       MacinityRuntime.shared.navigation.open(.section(.applications))
     }
+  }
+
+  /// Free-space pressure from fresh startup-volume capacity; nil when it cannot be observed.
+  var diskPressure: DiskPressure? {
+    guard let snapshot else { return nil }
+    let capacity = snapshot.hardware.reading.capacity
+    let now = ProcessInfo.processInfo.systemUptime
+    guard capacity.freshness(at: now, maximumAge: 30) == .available,
+      let value = capacity.value, value.totalBytes > 0, value.availableBytes <= value.totalBytes
+    else { return nil }
+    return DiskPressure.evaluate(freeBytes: value.availableBytes, totalBytes: value.totalBytes)
   }
 
   var menuBarTitle: String {

@@ -4,15 +4,15 @@ import MacinityCore
 private let gibibyte: Int64 = 1_073_741_824
 
 /// How urgently the startup volume needs attention.
-enum DiskPressure: Int, Comparable, Sendable {
+public enum DiskPressure: Int, Comparable, Sendable {
   case healthy
   case low
   case critical
 
-  static func < (lhs: DiskPressure, rhs: DiskPressure) -> Bool { lhs.rawValue < rhs.rawValue }
+  public static func < (lhs: DiskPressure, rhs: DiskPressure) -> Bool { lhs.rawValue < rhs.rawValue }
 
   /// Free space below 5 GiB or 2% is critical; below 20 GiB or 5% is low.
-  static func evaluate(freeBytes: Int64, totalBytes: Int64) -> DiskPressure {
+  public static func evaluate(freeBytes: Int64, totalBytes: Int64) -> DiskPressure {
     guard totalBytes > 0 else { return .healthy }
     let free = max(freeBytes, 0)
     let fraction = Double(free) / Double(totalBytes)
@@ -21,7 +21,7 @@ enum DiskPressure: Int, Comparable, Sendable {
     return .healthy
   }
 
-  var title: String {
+  public var title: String {
     switch self {
     case .healthy: "Ổ đĩa ổn định"
     case .low: "Dung lượng trống đang thấp"
