@@ -7,6 +7,7 @@ import SwiftUI
 enum MacinitySection: String, CaseIterable, Identifiable {
   case home
   case diagnostics
+  case security
   case processes
   case cpuMemory
   case networkActivity = "diskNetwork"
@@ -35,6 +36,7 @@ enum MacinitySection: String, CaseIterable, Identifiable {
     switch self {
     case .home: L10n.text("Action Center")
     case .diagnostics: L10n.text("Smart Diagnostics")
+    case .security: L10n.text("Security")
     case .processes: L10n.text("Processes")
     case .cpuMemory: L10n.text("CPU & Memory")
     case .networkTools: L10n.text("Wi-Fi & LAN")
@@ -63,6 +65,7 @@ enum MacinitySection: String, CaseIterable, Identifiable {
     switch self {
     case .home: "house"
     case .diagnostics: "stethoscope"
+    case .security: "lock.shield"
     case .processes: "list.bullet.rectangle"
     case .cpuMemory: "cpu"
     case .networkTools: "wifi"
@@ -254,6 +257,8 @@ struct MacinityShellView: View {
       HomeView(coordinator: coordinator)
     case .diagnostics:
       SmartDiagnosticsView()
+    case .security:
+      SecurityStatusView()
     case .processes:
       ProcessesView(model: MacinityRuntime.shared.monitoring, focus: coordinator.processFocus)
     case .cpuMemory:

@@ -30,7 +30,7 @@ enum MacinityArea: String, CaseIterable, Identifiable {
 
   var sections: [MacinitySection] {
     switch self {
-    case .overview: [.home, .diagnostics, .healthHistory, .changes]
+    case .overview: [.home, .diagnostics, .security, .healthHistory, .changes]
     case .mac: [.hardware, .devices, .cpuMemory, .workspaces, .clipboard]
     case .thermals: [.sensors, .batteryThermal]
     case .software: [.applications, .developerTools, .startup, .processes, .projects]
@@ -43,7 +43,7 @@ enum MacinityArea: String, CaseIterable, Identifiable {
 extension MacinitySection {
   var area: MacinityArea {
     switch self {
-    case .home, .diagnostics, .healthHistory, .changes: .overview
+    case .home, .diagnostics, .security, .healthHistory, .changes: .overview
     case .hardware, .devices, .cpuMemory, .workspaces, .clipboard: .mac
     case .sensors, .batteryThermal: .thermals
     case .applications, .developerTools, .startup, .processes, .projects: .software
