@@ -6,6 +6,7 @@ struct DiskGuardianView: View {
   @ObservedObject var model: DiskGuardianViewModel
   let openQuickClean: () -> Void
   @State private var evictCandidate: CloudMirrorFinding?
+  @State private var reportText: String?
 
   var body: some View {
     VStack(spacing: 0) {
@@ -53,11 +54,24 @@ struct DiskGuardianView: View {
         )
         .font(.caption).foregroundStyle(.secondary)
         Spacer()
+        Button(L10n.text("Báo cáo")) {
+          if let report = model.report {
+            reportText = ReportText.guardianMarkdown(
+              report, home: FileManager.default.homeDirectoryForCurrentUser)
+          }
+        }.disabled(model.report == nil)
         Button(L10n.text("Kiểm tra lại")) { model.scan() }.disabled(model.isScanning)
       }
       .padding(18)
     }
     .onAppear { if model.report == nil { model.scan() } }
+    .sheet(
+      isPresented: Binding(get: { reportText != nil }, set: { if !$0 { reportText = nil } })
+    ) {
+      ReportSheet(
+        title: "Báo cáo ổ đĩa", text: reportText ?? "", fileName: "macinity-disk-report.md"
+      ) { reportText = nil }
+    }
     .alert(
       L10n.text("Chuyển iCloud Drive sang chỉ trên iCloud?"),
       isPresented: Binding(

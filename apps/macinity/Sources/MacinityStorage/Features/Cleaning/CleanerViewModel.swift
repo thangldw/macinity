@@ -23,6 +23,8 @@ final class CleanerViewModel: ObservableObject {
   @Published var errorDetails: String?
   /// Items moved to the Trash by this session that still occupy disk space.
   @Published var pendingTrashMoves: [TrashMoveRecord] = []
+  /// Markdown from the last dry run; nil when none has been made.
+  @Published var dryRunReport: String?
 
   private let service: CleanerService
   private let history = HistoryStore()
@@ -63,6 +65,26 @@ final class CleanerViewModel: ObservableObject {
       ScanActivityRegistry.shared.end()
       isWorking = false
       status = "Đã quét xong • Đã chọn \(ByteCount.string(selectedBytes))"
+    }
+  }
+
+  /// Dry run: shows exactly what Clean would touch for the selected categories, changes nothing.
+  func previewSelected() {
+    guard !isWorking else { return }
+    let selected = CleaningTarget.withoutNested(rows.filter(\.isSelected).map(\.target))
+    guard !selected.isEmpty else { return }
+    isWorking = true
+    status = "Đang chạy thử…"
+    let service = self.service
+    let home = service.homeURL
+    Task {
+      var previews: [CleanupPreview] = []
+      for target in selected {
+        previews.append(await Task.detached { service.preview(target: target) }.value)
+      }
+      dryRunReport = ReportText.cleanupMarkdown(previews, generatedAt: Date(), home: home)
+      status = "Chạy thử xong • Chưa có gì bị thay đổi"
+      isWorking = false
     }
   }
 
