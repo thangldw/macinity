@@ -4,7 +4,7 @@ import XCTest
 @testable import MacinityStorage
 
 final class CloudEvictionTests: XCTestCase {
-  private func item(
+  private static func item(
     _ name: String = "a.txt", file: Bool = true, cloud: Bool = true,
     download: CloudItemState.Download = .current, uploaded: Bool = true, uploading: Bool = false,
     failed: Bool = false, bytes: Int64 = 100
@@ -16,15 +16,15 @@ final class CloudEvictionTests: XCTestCase {
   }
 
   func testOnlyFullyUploadedDownloadedFilesAreEvicted() {
-    XCTAssertEqual(CloudEvictionPolicy.decide(item()), .evict)
-    XCTAssertEqual(CloudEvictionPolicy.decide(item(download: .downloaded)), .evict)
-    XCTAssertEqual(CloudEvictionPolicy.decide(item(uploaded: false)), .skip(.notUploadedYet))
-    XCTAssertEqual(CloudEvictionPolicy.decide(item(uploading: true)), .skip(.uploadInProgress))
-    XCTAssertEqual(CloudEvictionPolicy.decide(item(failed: true)), .skip(.uploadFailed))
-    XCTAssertEqual(CloudEvictionPolicy.decide(item(download: .notDownloaded)), .skip(.alreadyOnlineOnly))
-    XCTAssertEqual(CloudEvictionPolicy.decide(item(download: .unknown)), .skip(.stateUnknown))
-    XCTAssertEqual(CloudEvictionPolicy.decide(item(cloud: false)), .skip(.notInICloud))
-    XCTAssertEqual(CloudEvictionPolicy.decide(item(file: false)), .skip(.notAFile))
+    XCTAssertEqual(CloudEvictionPolicy.decide(Self.item()), .evict)
+    XCTAssertEqual(CloudEvictionPolicy.decide(Self.item(download: .downloaded)), .evict)
+    XCTAssertEqual(CloudEvictionPolicy.decide(Self.item(uploaded: false)), .skip(.notUploadedYet))
+    XCTAssertEqual(CloudEvictionPolicy.decide(Self.item(uploading: true)), .skip(.uploadInProgress))
+    XCTAssertEqual(CloudEvictionPolicy.decide(Self.item(failed: true)), .skip(.uploadFailed))
+    XCTAssertEqual(CloudEvictionPolicy.decide(Self.item(download: .notDownloaded)), .skip(.alreadyOnlineOnly))
+    XCTAssertEqual(CloudEvictionPolicy.decide(Self.item(download: .unknown)), .skip(.stateUnknown))
+    XCTAssertEqual(CloudEvictionPolicy.decide(Self.item(cloud: false)), .skip(.notInICloud))
+    XCTAssertEqual(CloudEvictionPolicy.decide(Self.item(file: false)), .skip(.notAFile))
   }
 
   func testEvictAllOnlyTouchesSafeFilesAndCountsBytes() throws {
@@ -37,14 +37,14 @@ final class CloudEvictionTests: XCTestCase {
       try Data("x".utf8).write(to: folder.appendingPathComponent(name))
     }
     let states: [String: CloudItemState] = [
-      "safe.txt": item("safe.txt", bytes: 500),
-      "pending.txt": item("pending.txt", uploaded: false),
-      "failed.txt": item("failed.txt", failed: true),
+      "safe.txt": Self.item("safe.txt", bytes: 500),
+      "pending.txt": Self.item("pending.txt", uploaded: false),
+      "failed.txt": Self.item("failed.txt", failed: true),
     ]
     let recorder = Recorder()
     let result = try CloudEvictor(iCloudRoot: root).evictAll(
       in: folder,
-      stateOf: { states[$0.lastPathComponent] ?? self.item("dir", file: false) },
+      stateOf: { states[$0.lastPathComponent] ?? Self.item("dir", file: false) },
       evict: { recorder.add($0.lastPathComponent) })
     XCTAssertEqual(recorder.names, ["safe.txt"])
     XCTAssertEqual(result.evicted, 1)
@@ -69,7 +69,7 @@ final class CloudEvictionTests: XCTestCase {
     defer { try? FileManager.default.removeItem(at: root) }
     try Data("x".utf8).write(to: root.appendingPathComponent("a.txt"))
     let result = try CloudEvictor(iCloudRoot: root).evictAll(
-      in: root, stateOf: { _ in self.item("a.txt") },
+      in: root, stateOf: { _ in Self.item("a.txt") },
       evict: { _ in throw CocoaError(.fileWriteUnknown) })
     XCTAssertEqual(result.evicted, 0)
     XCTAssertEqual(result.errors.count, 1)
