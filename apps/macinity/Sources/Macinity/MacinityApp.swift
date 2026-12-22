@@ -99,7 +99,8 @@ final class MacinityAppDelegate: NSObject, NSApplicationDelegate {
         self, selector: #selector(windowActivityChanged), name: name, object: nil)
     }
     MacinityRuntime.shared.monitoring.setActive(NSApp.isActive)
-    ensureMainWindow()
+    // Only the first launch waits for the SwiftUI window; reopen/URL paths act immediately.
+    ensureMainWindow(attempt: 0)
   }
 
   @objc private func windowActivityChanged(_ notification: Notification) {
@@ -109,7 +110,7 @@ final class MacinityAppDelegate: NSObject, NSApplicationDelegate {
   private func refreshWindowVisibility() {
     MacinityRuntime.shared.monitoring.setMainWindowVisible(
       NSApp.windows.contains {
-        $0.identifier?.rawValue == "macinity-main" && monitoringWindowInUse($0)
+        isMacinityMainWindow($0) && monitoringWindowInUse($0)
       })
   }
 
@@ -153,18 +154,38 @@ final class MacinityAppDelegate: NSObject, NSApplicationDelegate {
     return .terminateLater
   }
 
-  private func ensureMainWindow() {
+  private func mainWindows() -> [NSWindow] {
+    NSApp.windows.filter(isMacinityMainWindow)
+  }
+
+  /// Keeps exactly one main window. Restored or fallback duplicates are closed so a launch
+  /// never leaves two identical workspaces on screen.
+  private func collapseDuplicateMainWindows() -> NSWindow? {
+    let windows = mainWindows()
+    guard let keeper = windows.first(where: { $0 !== fallbackWindowController?.window }) ?? windows.first
+    else { return nil }
+    for extra in windows where extra !== keeper { extra.close() }
+    return keeper
+  }
+
+  private func ensureMainWindow(attempt: Int = 12) {
     DispatchQueue.main.asyncAfter(deadline: .now() + 0.25) { [weak self] in
-      if let window = NSApp.windows.first(where: {
-        $0.identifier?.rawValue == "macinity-main"
-      }) {
+      guard let self else { return }
+      if let window = self.collapseDuplicateMainWindows() {
         window.isRestorable = false
         window.makeKeyAndOrderFront(nil)
         NSApp.activate(ignoringOtherApps: true)
         return
       }
+      // The SwiftUI window can take longer than one tick to mount and be marked on a slow or
+      // first launch. Wait for it (up to ~3 s) before building the fallback, otherwise both
+      // windows would appear.
+      if attempt < 12 {
+        self.ensureMainWindow(attempt: attempt + 1)
+        return
+      }
 
-      if let controller = self?.fallbackWindowController {
+      if let controller = self.fallbackWindowController {
         controller.showWindow(nil)
         controller.window?.makeKeyAndOrderFront(nil)
         NSApp.activate(ignoringOtherApps: true)
@@ -182,7 +203,7 @@ final class MacinityAppDelegate: NSObject, NSApplicationDelegate {
       window.center()
 
       let controller = NSWindowController(window: window)
-      self?.fallbackWindowController = controller
+      self.fallbackWindowController = controller
       controller.showWindow(nil)
       window.makeKeyAndOrderFront(nil)
       NSApp.activate(ignoringOtherApps: true)

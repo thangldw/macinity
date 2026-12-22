@@ -1,16 +1,16 @@
 {
   "product": "Macinity",
-  "version": "3.2.0",
-  "tag": "v3.2.0",
+  "version": "3.3.0",
+  "tag": "v3.3.0",
   "channel": "stable",
-  "status": "published",
+  "status": "ready-to-publish",
   "minimumMacOS": "13.0",
   "architectures": [
     "arm64",
     "x86_64"
   ],
   "app": "Macinity.app",
-  "dmg": "Macinity-3.2.0.dmg",
+  "dmg": "Macinity-3.3.0.dmg",
   "notarized": false,
   "signing": "ad-hoc",
   "repository": "thangldw/macinity",
@@ -18,11 +18,11 @@
     "Current native foreground resource profile remains unverified; prior candidates exceeded the 2% CPU target.",
     "Physical Intel/macOS13 and active Ethernet hardware are unverified.",
     "Full VoiceOver, Japanese critical-copy review and native notification delivery remain unverified.",
-    "Mapped AppleSMC sensor availability varies by model; missing readings stay unavailable."
+    "Mapped AppleSMC sensor availability varies by model; missing readings stay unavailable.",
+    "3.3.0 features (iCloud online-only, Disk Guardian, Security, Wi-Fi/slowness history, dry run) are covered by unit tests and a build, but have not been exercised on real iCloud, Time Machine or Colima setups beyond one Mac."
   ],
-  "releaseURL": "https://github.com/thangldw/macinity/releases/tag/v3.2.0",
-  "downloadURL": "https://github.com/thangldw/macinity/releases/download/v3.2.0/Macinity-3.2.0.dmg",
-  "checksumURL": "https://github.com/thangldw/macinity/releases/download/v3.2.0/Macinity-3.2.0.dmg.sha256",
-  "publishedAt": "2026-11-17T04:59:44Z",
-  "publishedDMGSHA256": "77f691dc585ae52108ca11fad722a8c8225a418f1e65abbf9fae104b3408f819"
+  "releaseURL": "https://github.com/thangldw/macinity/releases/tag/v3.3.0",
+  "downloadURL": "https://github.com/thangldw/macinity/releases/download/v3.3.0/Macinity-3.3.0.dmg",
+  "checksumURL": "https://github.com/thangldw/macinity/releases/download/v3.3.0/Macinity-3.3.0.dmg.sha256",
+  "publishedDMGSHA256": "4a480e423f5932d4f2464de18ba15a016f3e80461a0b0a9140b7727e98fff884"
 }

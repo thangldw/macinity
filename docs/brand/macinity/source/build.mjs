@@ -1,3 +1,4 @@
+// NOTE (3.3.0): the app icon, logo and menu template now come from render-gauge.swift (Gauge M). Do not run this script for those assets; it only regenerates the legacy M mark files.
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';

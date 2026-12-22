@@ -18,6 +18,15 @@ private final class MarkedMainWindowView: NSView {
   }
 }
 
+/// True for Macinity's workspace window. SwiftUI replaces the identifier that
+/// `MainWindowMarker` sets with its own `...WindowGroup...-AppWindow-N` id, so both forms
+/// count. Matching only our own id missed the SwiftUI window and created a duplicate.
+@MainActor
+func isMacinityMainWindow(_ window: NSWindow) -> Bool {
+  guard let id = window.identifier?.rawValue else { return false }
+  return id == "macinity-main" || (id.contains("WindowGroup") && id.contains("AppWindow"))
+}
+
 @MainActor
 func monitoringWindowInUse(_ window: NSWindow) -> Bool {
   // An attached inspector/export sheet remains part of the monitoring workspace.

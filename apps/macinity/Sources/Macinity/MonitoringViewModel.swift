@@ -144,7 +144,8 @@ final class MonitoringViewModel: ObservableObject {
     guard capacity.freshness(at: now, maximumAge: 30) == .available,
       let value = capacity.value, value.totalBytes > 0, value.availableBytes <= value.totalBytes
     else { return nil }
-    return DiskPressure.evaluate(freeBytes: value.availableBytes, totalBytes: value.totalBytes)
+    return DiskPressure.evaluate(
+      freeBytes: Int64(clamping: value.availableBytes), totalBytes: Int64(clamping: value.totalBytes))
   }
 
   var menuBarTitle: String {
