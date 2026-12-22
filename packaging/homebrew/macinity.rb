@@ -4,7 +4,7 @@
 # `version` and `sha256` are written from release.json by scripts/sync_cask.py; do not edit them by hand.
 cask "macinity" do
   version "3.3.0"
-  sha256 "f741d2e3c9c3a4a7fa611d4459192c1bef9c2ab64a40f06ffb568df7253c4830"
+  sha256 "4a480e423f5932d4f2464de18ba15a016f3e80461a0b0a9140b7727e98fff884"
 
   url "https://github.com/thangldw/macinity/releases/download/v#{version}/Macinity-#{version}.dmg"
   name "Macinity"
