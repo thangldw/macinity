@@ -9,7 +9,7 @@ cask "macinity" do
   url "https://github.com/thangldw/macinity/releases/download/v#{version}/Macinity-#{version}.dmg"
   name "Macinity"
   desc "Native macOS monitoring and utilities workspace"
-  homepage "https://thangldw.github.io/macinity/"
+  homepage "https://github.com/thangldw/macinity"
 
   depends_on macos: ">= :ventura"
 

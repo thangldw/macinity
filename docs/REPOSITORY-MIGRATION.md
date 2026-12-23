@@ -2,7 +2,7 @@
 
 ## English
 
-The canonical repository is https://github.com/thangldw/macinity and the website is https://thangldw.github.io/macinity/. The repository was renamed in place, preserving repository ID 1307313498, Git history, tags, issues and releases. GitHub manages the old repository redirect; do not reuse the previous repository name.
+The canonical repository is https://github.com/thangldw/macinity. The former website (thangldw.github.io/macinity) is retired. The repository was renamed in place, preserving repository ID 1307313498, Git history, tags, issues and releases. GitHub manages the old repository redirect; do not reuse the previous repository name.
 
 The obsolete website compatibility directory and redirect handler have been removed at the owner's request. Use the canonical website. The superseded 2.0.0 and 3.0.0 DMGs, their checksums and the old documentation ZIP have been removed from GitHub after a verified private backup. Historical release pages point to the current release and guide. The published Macinity 3.1.0 DMG remains unchanged.
 
@@ -10,7 +10,7 @@ Current source uses `apps/macinity`, Macinity modules, types and executable. Exi
 
 ## Tiếng Việt
 
-Repo chính là https://github.com/thangldw/macinity và website là https://thangldw.github.io/macinity/. Repo đổi tên tại chỗ, giữ ID 1307313498, lịch sử Git, tag, issue và release. GitHub quản lý chuyển hướng repo cũ; không tái sử dụng tên repo trước đây.
+Repo chính là https://github.com/thangldw/macinity. Website cũ (thangldw.github.io/macinity) đã ngừng hoạt động. Repo đổi tên tại chỗ, giữ ID 1307313498, lịch sử Git, tag, issue và release. GitHub quản lý chuyển hướng repo cũ; không tái sử dụng tên repo trước đây.
 
 Đã bỏ thư mục website tương thích và handler chuyển hướng theo yêu cầu chủ sở hữu. Dùng website chính. Đã gỡ DMG 2.0.0 và 3.0.0, checksum và ZIP tài liệu cũ khỏi GitHub sau khi sao lưu riêng và xác minh. Trang release lịch sử dẫn tới bản hiện tại và hướng dẫn mới. DMG Macinity 3.1.0 đã phát hành giữ nguyên.
 
@@ -18,7 +18,7 @@ Source hiện dùng `apps/macinity`, module, type và executable Macinity. Các 
 
 ## 日本語
 
-正規repositoryは https://github.com/thangldw/macinity、websiteは https://thangldw.github.io/macinity/ です。名称変更は既存repositoryで行い、ID 1307313498、Git履歴、tag、issue、releaseを保持しました。旧repositoryへの転送はGitHubが管理します。旧名を別repositoryに再利用しないでください。
+正規repositoryは https://github.com/thangldw/macinityです。旧website（thangldw.github.io/macinity）は公開を終了しました。名称変更は既存repositoryで行い、ID 1307313498、Git履歴、tag、issue、releaseを保持しました。旧repositoryへの転送はGitHubが管理します。旧名を別repositoryに再利用しないでください。
 
 所有者の依頼により、旧websiteの互換ディレクトリと転送handlerを削除しました。正規websiteをご利用ください。2.0.0と3.0.0の旧DMG、checksum、旧資料ZIPは、検証済み非公開バックアップを保存してからGitHubより削除しました。過去のreleaseページは現行releaseとguideを案内します。公開済みMacinity 3.1.0 DMGは変更していません。
 

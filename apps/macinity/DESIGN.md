@@ -57,7 +57,7 @@ The current Macinity identity uses graphite canvas #151A23, surface #172335, sid
 | --- | --- | --- |
 | Area-only sidebar | Twenty-one direct routes under six headings | MacinityNavigation / MacinityCoordinator |
 | Hardware profile and sensors in one page | Separate My Mac and Thermals destinations | HardwareInspectorView.Mode |
-| Blue-grey dark canvas | Approved graphite observatory palette | MacinityTheme → sync_brand_tokens.py → website adapter |
+| Blue-grey dark canvas | Approved graphite observatory palette | MacinityTheme |
 | Native controls and one sampler | Retained | UX-CONTRACT / MonitoringCoordinator |
 
 
@@ -150,7 +150,7 @@ Dùng hướng quan sát tối đã duyệt: canvas #0F1928, surface #172335, si
 | --- | --- | --- |
 | Sidebar chỉ có nhóm | Mười sáu trang trực tiếp trong sáu nhóm | MacinityNavigation / MacinityCoordinator |
 | Hồ sơ và cảm biến chung trang | Tách Máy Mac và Nhiệt độ | HardwareInspectorView.Mode |
-| Canvas tối xanh xám | Palette graphite đã duyệt | MacinityTheme → sync_brand_tokens.py → website adapter |
+| Canvas tối xanh xám | Palette graphite đã duyệt | MacinityTheme |
 | Control native và một sampler | Giữ nguyên | UX-CONTRACT / MonitoringCoordinator |
 
 
@@ -242,7 +242,7 @@ Ghi timestamp, CPU normalization, memory gồm cache, capacity khác rate, unsup
 | --- | --- | --- |
 | エリアだけのサイドバー | 六つの見出しに21ページを直接表示 | MacinityNavigation / MacinityCoordinator |
 | 構成情報とセンサーが同じページ | My MacとThermalsに分離 | HardwareInspectorView.Mode |
-| 青灰色の暗色canvas | 承認済みgraphite palette | MacinityTheme → sync_brand_tokens.py → website adapter |
+| 青灰色の暗色canvas | 承認済みgraphite palette | MacinityTheme |
 | Native controlと一つのsampler | 維持 | UX-CONTRACT / MonitoringCoordinator |
 
 

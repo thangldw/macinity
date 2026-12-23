@@ -2,7 +2,7 @@
 
 ## English
 
-Macinity is a native macOS app that puts system monitoring and everyday utilities in one workspace. The current release is 3.3.2. Website: <https://thangldw.github.io/macinity/>.
+Macinity is a native macOS app that puts system monitoring and everyday utilities in one workspace. The current release is 3.3.2. GitHub: <https://github.com/thangldw/macinity>.
 
 ### Install
 
@@ -44,7 +44,7 @@ From the repository root, `bash tests/documentation_contract.sh` checks the tril
 
 ## Tiếng Việt
 
-Macinity là ứng dụng macOS native gom việc giám sát hệ thống và các tiện ích hằng ngày vào một chỗ. Phiên bản hiện tại là 3.3.2. Website: <https://thangldw.github.io/macinity/>.
+Macinity là ứng dụng macOS native gom việc giám sát hệ thống và các tiện ích hằng ngày vào một chỗ. Phiên bản hiện tại là 3.3.2. GitHub: <https://github.com/thangldw/macinity>.
 
 ### Cài đặt
 
@@ -86,7 +86,7 @@ Từ thư mục gốc, `bash tests/documentation_contract.sh` kiểm tra tài li
 
 ## 日本語
 
-Macinityは、システム監視と日常的なユーティリティを1つのワークスペースにまとめたネイティブmacOSアプリです。現在のリリースは3.3.2です。Webサイト: <https://thangldw.github.io/macinity/>。
+Macinityは、システム監視と日常的なユーティリティを1つのワークスペースにまとめたネイティブmacOSアプリです。現在のリリースは3.3.2です。GitHub: <https://github.com/thangldw/macinity>。
 
 ### インストール
 

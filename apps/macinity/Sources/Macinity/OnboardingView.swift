@@ -146,7 +146,7 @@ struct OnboardingView: View {
         .foregroundStyle(.secondary)
         Link(
           L10n.text("Open installation guide"),
-          destination: URL(string: "https://thangldw.github.io/macinity/#install")!)
+          destination: URL(string: "https://github.com/thangldw/macinity#install")!)
       }
     }
   }
