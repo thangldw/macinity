@@ -301,15 +301,15 @@ public enum SlownessAnalysis {
     for cause in report.causes.prefix(3) {
       let busy =
         cause.kind == .cpu
-        ? "using about \(Int(cause.averageCPU.rounded()))% CPU"
-        : "holding about \(cause.averageResidentMB) MB of memory"
+        ? "It was using about \(Int(cause.averageCPU.rounded()))% CPU when the Mac was slow."
+        : "It was holding about \(cause.averageResidentMB) MB of memory when the Mac was slow."
       let again = cause.recurring ? " It keeps coming back (\(cause.distinctHours) different hours)." : ""
       result.append(
         WiFiFinding(
           id: "slow.cause." + cause.id, severity: cause.recurring ? .warning : .notice,
           title: "\(cause.name) was busy during \(cause.slowSamples) slow minutes",
           detail:
-            "It was \(busy) when the Mac was slow.\(again) " + (cause.explanation ?? "")))
+            busy + again + (cause.explanation.map { " " + $0 } ?? "")))
     }
     return result
   }

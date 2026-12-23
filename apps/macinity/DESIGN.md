@@ -28,6 +28,10 @@ omitted:
 
 ## English
 
+### Health Check — December 23, 2026
+
+HealthCheckup turns readings into one sentence, one state and one next step per topic; HealthCheckView sorts them worst first under one overall answer. Unknown ranks above good, so an unread item is never reported as fine, and normal battery wear raises no alarm. The speed answer describes this moment only. Caveats and raw values on the health pages sit in MacinityDetails. Sentences built outside L10n.text belong in the file list of scripts/lint_localizations.swift; those carrying values also need an L10n.templates entry.
+
 ### Liquid Glass — December 23, 2026
 
 On macOS 26 and later, glass is limited to the layer that floats above content: the system sidebar, page tabs, search field and main buttons. Pages scroll beneath the tabs with a soft edge. Cards, tables and charts stay opaque. The selected tab is a solid #3F57D1 fill, because tinted glass turns grey in inactive windows and hides white text. Earlier macOS versions draw the flat look. Use the helpers in MacinityCore/MacinityGlass.swift instead of calling the glass APIs directly. Root tint is the accent, so secondary button text stays readable in dark mode; main buttons set the action fill themselves. scripts/stamp_sdk.sh records the build SDK in the binary; without it macOS keeps the old window style.
@@ -127,6 +131,10 @@ Display live timestamps, CPU normalization, occupied-memory cache semantics, cap
 
 ## Tiếng Việt
 
+### Khám tổng quát — 23/12/2026
+
+HealthCheckup biến số liệu thành một câu, một trạng thái và một việc nên làm cho mỗi mục; HealthCheckView xếp mục xấu nhất lên đầu, dưới một câu trả lời chung. Trạng thái chưa rõ xếp trên trạng thái tốt nên mục chưa đọc được không bao giờ bị coi là ổn; pin hao mòn bình thường không gây cảnh báo. Câu về tốc độ chỉ nói về thời điểm hiện tại. Lưu ý kỹ thuật và số liệu thô nằm trong MacinityDetails. Câu được tạo ngoài L10n.text phải có tệp nguồn trong danh sách của scripts/lint_localizations.swift; câu có số liệu cần thêm mục trong L10n.templates.
+
 ### Liquid Glass — 23/12/2026
 
 Từ macOS 26, chất liệu kính chỉ dùng cho lớp nổi trên nội dung: thanh bên của hệ thống, tab trang, ô tìm kiếm và nút chính. Nội dung cuộn bên dưới hàng tab với mép mờ. Thẻ, bảng và biểu đồ giữ nền đặc. Tab đang chọn tô đặc #3F57D1, vì kính nhuộm màu chuyển xám khi cửa sổ không hoạt động và làm mất chữ trắng. macOS cũ hơn dùng giao diện phẳng. Dùng các hàm trong MacinityCore/MacinityGlass.swift, không gọi thẳng API kính. Tint gốc là màu nhấn để chữ trên nút phụ dễ đọc ở chế độ tối; nút chính tự đặt màu nền. scripts/stamp_sdk.sh ghi SDK đã build vào file chạy; thiếu bước này macOS giữ kiểu cửa sổ cũ.
@@ -222,6 +230,10 @@ MacinityTheme/macinitySurface dùng chung app/Core/Storage. Header/status/Metric
 Ghi timestamp, CPU normalization, memory gồm cache, capacity khác rate, unsupported/stale. Overview chỉ xếp hạng CPU đã đo và hiển thị coverage; màn hình đầy đủ vẫn giữ process bị hạn chế quyền. App correlation không phải quyền xóa. Giữ confirmation/target checks cleanup-recovery, com.thang.toolbox, thư mục dữ liệu và preference keys cũ; source module/executable dùng Macinity.
 
 ## 日本語
+
+### 健康チェック — 2026年12月23日
+
+HealthCheckup は計測値を項目ごとに一文、状態、次の操作へ変換します。HealthCheckView は全体の答えの下に、悪い項目から順に並べます。「不明」は「良好」より上位のため、読み取れない項目を正常とは表示しません。通常のバッテリー劣化では警告しません。速度の答えは現時点だけを示します。技術的な注記と生の値は MacinityDetails にまとめます。L10n.text の外で作る文は scripts/lint_localizations.swift のファイル一覧に、値を含む文は L10n.templates にも追加してください。
 
 ### Liquid Glass — 2026年12月23日
 

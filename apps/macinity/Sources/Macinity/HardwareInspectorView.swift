@@ -22,6 +22,7 @@ struct HardwareInspectorView: View {
             ? L10n.text("Hardware Inspector") : L10n.text("Temperatures & Fans"))
         MacinitySamplingStatus(model: model)
         if mode == .sensors {
+          SensorVerdict(model: model)
           PhysicalSensorPanel(model: model, since: resetTime)
         }
         if mode == .profile {
@@ -44,6 +45,7 @@ struct HardwareInspectorView: View {
           .font(.caption).foregroundStyle(.secondary).fixedSize(horizontal: false, vertical: true)
         }
         if mode == .sensors {
+          MacinityDetails {
           HStack {
             Text(L10n.text("Recent sensor range")).font(.title2.bold())
             Spacer()
@@ -69,6 +71,7 @@ struct HardwareInspectorView: View {
             )
           )
           .font(.callout).foregroundStyle(.secondary).fixedSize(horizontal: false, vertical: true)
+        }
         }
       }.padding(28)
     }
@@ -157,5 +160,13 @@ private struct HardwareProfileDetails: View, Equatable {
     case .text:
       return ["Yes", "No", "Performance", "Efficiency"].contains(value) ? L10n.text(value) : value
     }
+  }
+}
+
+/// Observes the model itself: the page around it is deliberately not redrawn on every sample.
+private struct SensorVerdict: View {
+  @ObservedObject var model: MonitoringViewModel
+  var body: some View {
+    HealthItemCard(item: HealthCheckup.heat(model.snapshot?.hardware.reading.thermal.value))
   }
 }

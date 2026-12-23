@@ -46,7 +46,7 @@ enum MacinityArea: String, CaseIterable, Identifiable {
     switch self {
     case .home: [.home]
     case .clean: [.storage, .fileUtilities, .applications, .projects, .recovery]
-    case .health: [.diagnostics, .security, .batteryThermal, .sensors, .healthHistory]
+    case .health: [.checkup, .diagnostics, .security, .batteryThermal, .sensors, .healthHistory]
     case .activity: [.processes, .cpuMemory, .diskActivity, .networkActivity, .changes]
     case .connect: [.networkTools, .devices, .externalDrives, .hardware]
     case .tools: [.workspaces, .clipboard, .startup, .developerTools]

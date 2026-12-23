@@ -6,6 +6,7 @@ import SwiftUI
 
 enum MacinitySection: String, CaseIterable, Identifiable {
   case home
+  case checkup
   case diagnostics
   case security
   case processes
@@ -35,6 +36,7 @@ enum MacinitySection: String, CaseIterable, Identifiable {
   var title: String {
     switch self {
     case .home: L10n.text("Home")
+    case .checkup: L10n.text("Health Check")
     case .diagnostics: L10n.text("Smart Diagnostics")
     case .security: L10n.text("Security")
     case .processes: L10n.text("Processes")
@@ -64,6 +66,7 @@ enum MacinitySection: String, CaseIterable, Identifiable {
   var symbol: String {
     switch self {
     case .home: "house"
+    case .checkup: "heart.text.square"
     case .diagnostics: "stethoscope"
     case .security: "lock.shield"
     case .processes: "list.bullet.rectangle"
@@ -283,6 +286,10 @@ struct MacinityShellView: View {
     switch coordinator.selectedSection {
     case .home:
       HomeView(coordinator: coordinator)
+    case .checkup:
+      HealthCheckView(model: MacinityRuntime.shared.monitoring) {
+        coordinator.open(.section($0))
+      }
     case .diagnostics:
       SmartDiagnosticsView()
     case .security:

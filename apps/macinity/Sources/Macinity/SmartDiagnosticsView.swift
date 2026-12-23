@@ -13,7 +13,7 @@ struct SmartDiagnosticsView: View {
         MacinityPageHeader(title: L10n.text("Smart Diagnostics"))
         Text(
           L10n.text(
-            "Read-only triage from timestamped observations. Findings are hints, not a diagnosis of root cause. Reports stay in this app session."
+            "Pick what bothers you. Macinity looks at the latest readings and suggests what may be behind it. These are hints, not proof."
           )
         )
         .font(.callout).foregroundStyle(MacinityTheme.secondary)
@@ -23,7 +23,7 @@ struct SmartDiagnosticsView: View {
         )
         .disabled(model.busy)
         HStack {
-          Button(L10n.text("Analyze latest evidence")) {
+          Button(L10n.text("Check now")) {
             model.analyze(topic, monitoring: MacinityRuntime.shared.monitoring)
           }
           .macinityProminentButton().disabled(model.busy)
@@ -114,7 +114,7 @@ struct SmartDiagnosticsView: View {
         } else {
           Text(
             L10n.text(
-              "Choose a symptom and analyze. Network analysis reads configuration only; it sends no probe traffic."
+              "Choose a problem above, then press Check now. Nothing is sent over the network."
             ))
         }
         SlownessHistoryCard(model: MacinityRuntime.shared.monitoring.slowness)

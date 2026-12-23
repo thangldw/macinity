@@ -57,11 +57,13 @@ struct HealthHistoryView: View {
               .disabled(model.archive.records.isEmpty)
           }
         }.macinitySurface()
+        SmartAlertsView(model: alerts)
+        MacinityDetails {
         HealthBaselineView(archive: model.archive, languageCode: languageCode) {
           Task { await model.captureBaseline() }
         }.equatable()
         SensorRecordingView(model: model)
-        SmartAlertsView(model: alerts)
+        }
       }.padding(28)
     }.environment(\.locale, AppLanguage(rawValue: languageCode)?.locale ?? .current)
       .sheet(item: $report) { report in
