@@ -1686,3 +1686,4 @@
 "Finish the active scan before installing an update." = "Hãy để lần quét đang chạy xong trước khi cài bản cập nhật.";
 "Download and install %@" = "Tải và cài %@";
 "Macinity downloads the universal DMG, checks it against the release checksum, then replaces this copy and restarts. The old version moves to the Trash." = "Macinity tải DMG universal, đối chiếu với checksum của bản phát hành, rồi thay bản này và khởi động lại. Bản cũ được chuyển vào Thùng rác.";
+"Macinity could not quit. Nothing was changed." = "Macinity không tự thoát được. Không có gì thay đổi.";

@@ -1866,3 +1866,4 @@
 "Finish the active scan before installing an update." = "Finish the active scan before installing an update.";
 "Download and install %@" = "Download and install %@";
 "Macinity downloads the universal DMG, checks it against the release checksum, then replaces this copy and restarts. The old version moves to the Trash." = "Macinity downloads the universal DMG, checks it against the release checksum, then replaces this copy and restarts. The old version moves to the Trash.";
+"Macinity could not quit. Nothing was changed." = "Macinity could not quit. Nothing was changed.";

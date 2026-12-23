@@ -1,127 +1,198 @@
 # Macinity for macOS
 
+[English](#english) · [Tiếng Việt](#tiếng-việt) · [日本語](#日本語) · [Donate](https://ko-fi.com/thangldw)
+
 ## English
 
-Macinity is a native macOS app that puts system monitoring and everyday utilities in one workspace. The current release is 3.6.3. GitHub: <https://github.com/thangldw/macinity>.
+Macinity is a free, open-source Mac app that tells you in plain words how your Mac is doing and helps you tidy it up. It is native, runs on your Mac only, and never deletes anything on its own. The current release is 3.6.4.
+
+![Macinity home page with common tasks](docs/images/home.png)
+
+### What it does
+
+- **Free up space:** clear caches, find large files you no longer use, remove duplicates and similar photos, and uninstall apps with their leftovers.
+- **Check your Mac:** one page answers whether disk, protection, speed, temperature and battery are all right, with one next step for each.
+- **Find what slows it down:** see which apps use the processor, memory, disk and network, now and over time.
+- **Tidy photos:** sort photos and videos into month folders, and find old screenshots and photos of text by searching the words in them.
+- **Fix Wi-Fi problems:** see where the connection fails and get advice you can act on.
+- **Everyday tools:** clipboard history, keep awake, work profiles, startup items, batch rename with undo, and ⌘K search across every tool.
+
+Available in English, Vietnamese, Japanese and Simplified Chinese, in light and dark.
 
 ### Install
 
-Download `Macinity-3.6.3.dmg` and its SHA-256 file from the [v3.6.3 release](https://github.com/thangldw/macinity/releases/tag/v3.6.3), verify the checksum, open the disk image and drag Macinity.app into Applications.
+1. Download `Macinity-3.6.4.dmg` from the [v3.6.4 release](https://github.com/thangldw/macinity/releases/tag/v3.6.4).
+2. Open it and drag Macinity.app into Applications.
+3. Open Macinity. macOS blocks the first launch because the app is ad-hoc signed and not notarized by Apple. Go to **System Settings → Privacy & Security → Open Anyway**. Do not turn off Gatekeeper.
 
-- Requirements: macOS 13 or later, Apple silicon or Intel (universal build).
-- The release is ad-hoc signed and not notarized. After the first blocked launch, open **System Settings → Privacy & Security → Open Anyway**. Do not disable Gatekeeper.
-- Upgrading keeps your data: the bundle identifier and the Application Support folder are unchanged on purpose.
-- There is no Homebrew cask yet; `packaging/homebrew/macinity.rb` is an unpublished draft.
+Requires macOS 13 or later, on Apple silicon or Intel. To check the download, compare its SHA-256 with the `.sha256` file in the release.
 
-### Features
+### Update
 
-- Monitoring: processes, CPU, memory, disk and network rates, battery and thermal state, optional menu-bar status and a menu-bar quick panel.
-- Hardware: machine profile, mapped CPU/GPU temperatures where available, fan speed, battery history and observed system power.
-- Network: Wi-Fi/LAN details, nearby scans on request, DNS/TCP checks and ICMP latency, loss and jitter measured when you press the button.
-- Health: optional local history with baselines, sensor charts with JSON/CSV export, opt-in alerts and a weekly Mac report.
-- Storage and apps: folder sizes, duplicate and near-duplicate photo review, rebuildable project artifacts, app dossiers and leftovers. Nothing is deleted without your review; removals go to the Trash.
-- Utilities: Action Center, Smart Diagnostics, Work Profiles, Keep Awake, startup items, ports, file locks, batch rename with undo, SHA-256, folder comparison, clipboard history, ⌘K tool search and `macinity://` links.
-- Languages: English, Vietnamese, Japanese and Simplified Chinese.
+Open **Settings → Check for Updates**, then choose **Download and install**. Macinity checks the download against the release checksum, restarts, and moves the old version to the Trash. Your data is kept.
 
-### Privacy
+**On 3.6.3, install 3.6.4 by hand:** the update button in that version freezes the app.
 
-No account, telemetry, analytics, automatic deletion or cloud sync. Network probes contact only the destinations you enter, and the update check contacts GitHub. See [PRIVACY.md](PRIVACY.md), [SECURITY.md](SECURITY.md) and [release readiness](docs/production/RELEASE-READINESS.md) for the checks that were run and the known limits.
+### Privacy and safety
+
+- No account, telemetry, ads or cloud sync.
+- Nothing is removed without your review. Files you remove go to the Trash. Deleting for good, such as emptying the Trash or removing a local snapshot, is a separate step that you confirm.
+- It connects to the internet only when you ask: to check for or download an update, to test a network address you enter, or to run a tool that needs it.
+
+Details: [Privacy](PRIVACY.md), [Security](SECURITY.md) and [known limits](docs/production/RELEASE-READINESS.md).
+
+### Support Macinity
+
+Macinity is free and has no paid features. If it helps you, a donation supports further work on it.
+
+- [Donate on Ko-fi](https://ko-fi.com/thangldw), once or monthly.
+- [Sponsor on GitHub](https://github.com/sponsors/thangldw).
+
+Donations are voluntary and do not unlock anything. Starring the repository or [reporting a problem](https://github.com/thangldw/macinity/issues) helps too.
 
 ### Build from source
 
-Requires Swift 6 and full Xcode. From `apps/macinity`:
+Requires full Xcode with Swift 6.
 
-- `swift test` and `./scripts/test_monitoring.sh` run the tests.
-- `./scripts/lint_localizations.swift` checks the four localizations.
-- `./scripts/build_universal.sh` then `./scripts/build_dmg.sh` produce `dist/Macinity.app` and the DMG.
-- `./scripts/verify_release.sh --allow-adhoc` checks the package structure (not notarization).
+```sh
+cd apps/macinity
+swift test                    # run the tests
+./scripts/build_universal.sh
+./scripts/build_dmg.sh        # create dist/Macinity.app and the DMG
+```
 
-From the repository root, `bash tests/documentation_contract.sh` checks the trilingual docs and their links.
+More: [User guide](docs/USER-GUIDE.md), [Architecture](docs/ARCHITECTURE.md), [Contributing](CONTRIBUTING.md) and [Changelog](CHANGELOG.md).
 
-### Documentation
+### License
 
-[User guide](docs/USER-GUIDE.md), [Architecture](docs/ARCHITECTURE.md), [Operations](docs/OPERATIONS.md), [Release operations](docs/OPERATIONS-RELEASE.md), [Contributing](CONTRIBUTING.md) and [Changelog](CHANGELOG.md). Licensed under the [Apache License 2.0](LICENSE).
+[Apache License 2.0](LICENSE). Developed by [thangldw](https://github.com/thangldw).
 
 ## Tiếng Việt
 
-Macinity là ứng dụng macOS native gom việc giám sát hệ thống và các tiện ích hằng ngày vào một chỗ. Phiên bản hiện tại là 3.6.3. GitHub: <https://github.com/thangldw/macinity>.
+Macinity là app Mac miễn phí, mã nguồn mở, cho bạn biết tình trạng máy bằng lời dễ hiểu và giúp dọn dẹp máy. App được viết riêng cho macOS, chỉ chạy trên máy bạn và không bao giờ tự xoá gì. Phiên bản hiện tại là 3.6.4.
+
+![Trang chủ Macinity với các việc hay làm](docs/images/home.png)
+
+### App làm được gì
+
+- **Giải phóng dung lượng:** dọn cache, tìm file lớn lâu không dùng, bỏ file trùng và ảnh giống nhau, gỡ app kèm file còn sót.
+- **Khám máy:** một trang cho biết ổ đĩa, bảo vệ, tốc độ, nhiệt độ và pin có ổn không, mỗi mục kèm một việc nên làm.
+- **Tìm nguyên nhân máy chậm:** xem app nào đang dùng nhiều bộ xử lý, bộ nhớ, ổ đĩa và mạng, lúc này và theo thời gian.
+- **Sắp xếp ảnh:** chia ảnh và video vào thư mục theo tháng, tìm lại ảnh chụp màn hình và ảnh chụp chữ bằng chính chữ trong ảnh.
+- **Xử lý Wi-Fi trục trặc:** xem kết nối hỏng ở đâu và nhận lời khuyên làm theo được.
+- **Công cụ hằng ngày:** lịch sử clipboard, giữ máy thức, hồ sơ làm việc, mục khởi động, đổi tên hàng loạt có hoàn tác, và tìm mọi công cụ bằng ⌘K.
+
+Có tiếng Anh, Việt, Nhật và Trung giản thể, giao diện sáng và tối.
 
 ### Cài đặt
 
-Tải `Macinity-3.6.3.dmg` và file SHA-256 từ [release v3.6.3](https://github.com/thangldw/macinity/releases/tag/v3.6.3), kiểm tra checksum, mở disk image rồi kéo Macinity.app vào Applications.
+1. Tải `Macinity-3.6.4.dmg` từ [bản phát hành v3.6.4](https://github.com/thangldw/macinity/releases/tag/v3.6.4).
+2. Mở file và kéo Macinity.app vào Applications.
+3. Mở Macinity. macOS sẽ chặn lần mở đầu vì app ký ad-hoc và chưa được Apple chứng thực (not notarized). Vào **System Settings → Privacy & Security → Open Anyway**. Không tắt Gatekeeper.
 
-- Yêu cầu: macOS 13 trở lên, Apple silicon hoặc Intel (bản universal).
-- Bản phát hành ký ad-hoc và chưa notarize (not notarized). Sau lần mở đầu bị chặn, vào **System Settings → Privacy & Security → Open Anyway**. Không tắt Gatekeeper.
-- Nâng cấp giữ nguyên dữ liệu: bundle identifier và thư mục Application Support được giữ nguyên có chủ đích.
-- Chưa có Homebrew cask; `packaging/homebrew/macinity.rb` là bản nháp chưa công bố.
+Cần macOS 13 trở lên, chạy trên Apple silicon hoặc Intel. Để kiểm tra file tải về, so mã SHA-256 với file `.sha256` trong bản phát hành.
 
-### Tính năng
+### Cập nhật
 
-- Giám sát: tiến trình, CPU, bộ nhớ, tốc độ ổ đĩa và mạng, pin và nhiệt độ, trạng thái trên menu bar (tùy chọn) và bảng nhanh trên menu bar.
-- Phần cứng: thông tin máy, nhiệt độ CPU/GPU khi có, tốc độ quạt, lịch sử pin và công suất hệ thống quan sát được.
-- Mạng: thông tin Wi-Fi/LAN, quét mạng xung quanh theo yêu cầu, kiểm tra DNS/TCP và đo độ trễ, mất gói, jitter ICMP khi bấm nút.
-- Sức khỏe máy: lịch sử cục bộ tùy chọn kèm baseline, biểu đồ cảm biến xuất JSON/CSV, cảnh báo tùy chọn và báo cáo Mac hằng tuần.
-- Lưu trữ và ứng dụng: dung lượng thư mục, duyệt file trùng và ảnh gần trùng, artifact dự án có thể build lại, hồ sơ ứng dụng và file sót lại. Không xóa gì khi bạn chưa duyệt; file bị loại được chuyển vào Trash.
-- Tiện ích: Action Center, Smart Diagnostics, Work Profiles, Keep Awake, mục khởi động, cổng, file đang bị khóa, đổi tên hàng loạt có hoàn tác, SHA-256, so sánh thư mục, lịch sử clipboard, tìm công cụ bằng ⌘K và liên kết `macinity://`.
-- Ngôn ngữ: Anh, Việt, Nhật và Trung giản thể.
+Mở **Cài đặt → Kiểm tra cập nhật**, rồi chọn **Tải và cài**. Macinity đối chiếu file tải về với checksum của bản phát hành, khởi động lại và chuyển bản cũ vào Thùng rác. Dữ liệu của bạn được giữ nguyên.
 
-### Quyền riêng tư
+**Nếu đang dùng 3.6.3, hãy cài 3.6.4 bằng tay:** nút cập nhật ở bản đó làm treo app.
 
-Không tài khoản, telemetry, analytics, tự động xóa hay đồng bộ đám mây. Các phép đo mạng chỉ kết nối tới đích bạn nhập, còn kiểm tra cập nhật kết nối tới GitHub. Xem [PRIVACY.md](PRIVACY.md), [SECURITY.md](SECURITY.md) và [release readiness](docs/production/RELEASE-READINESS.md) để biết các kiểm tra đã chạy và giới hạn còn lại.
+### Riêng tư và an toàn
+
+- Không tài khoản, không thu thập dữ liệu, không quảng cáo, không đồng bộ đám mây.
+- Không bỏ gì khi bạn chưa duyệt. File bạn bỏ được chuyển vào Thùng rác. Xoá hẳn, như dọn Thùng rác hoặc xoá snapshot trên máy, là bước riêng cần bạn xác nhận.
+- Chỉ kết nối Internet khi bạn yêu cầu: kiểm tra hoặc tải bản cập nhật, thử địa chỉ mạng bạn nhập, hoặc chạy công cụ cần mạng.
+
+Chi tiết: [Quyền riêng tư](PRIVACY.md), [Bảo mật](SECURITY.md) và [các giới hạn đã biết](docs/production/RELEASE-READINESS.md).
+
+### Ủng hộ Macinity
+
+Macinity miễn phí và không có tính năng trả tiền. Nếu app giúp ích cho bạn, một khoản ủng hộ sẽ giúp tôi tiếp tục phát triển.
+
+- [Ủng hộ qua Ko-fi](https://ko-fi.com/thangldw), một lần hoặc hằng tháng.
+- [Tài trợ qua GitHub](https://github.com/sponsors/thangldw).
+
+Việc ủng hộ là tự nguyện và không mở khoá thêm gì. Gắn sao cho repo hoặc [báo lỗi](https://github.com/thangldw/macinity/issues) cũng là giúp đỡ.
 
 ### Build từ mã nguồn
 
-Cần Swift 6 và Xcode đầy đủ. Trong `apps/macinity`:
+Cần Xcode đầy đủ với Swift 6.
 
-- `swift test` và `./scripts/test_monitoring.sh` chạy test.
-- `./scripts/lint_localizations.swift` kiểm tra bốn bản dịch.
-- `./scripts/build_universal.sh` rồi `./scripts/build_dmg.sh` tạo `dist/Macinity.app` và DMG.
-- `./scripts/verify_release.sh --allow-adhoc` kiểm tra cấu trúc gói (không phải notarization).
+```sh
+cd apps/macinity
+swift test                    # chạy test
+./scripts/build_universal.sh
+./scripts/build_dmg.sh        # tạo dist/Macinity.app và DMG
+```
 
-Từ thư mục gốc, `bash tests/documentation_contract.sh` kiểm tra tài liệu ba ngôn ngữ và các liên kết.
+Xem thêm: [Hướng dẫn sử dụng](docs/USER-GUIDE.md), [Kiến trúc](docs/ARCHITECTURE.md), [Đóng góp](CONTRIBUTING.md) và [Lịch sử thay đổi](CHANGELOG.md).
 
-### Tài liệu
+### Giấy phép
 
-[Hướng dẫn sử dụng](docs/USER-GUIDE.md), [Kiến trúc](docs/ARCHITECTURE.md), [Vận hành](docs/OPERATIONS.md), [Vận hành release](docs/OPERATIONS-RELEASE.md), [Đóng góp](CONTRIBUTING.md) và [Changelog](CHANGELOG.md). Giấy phép [Apache License 2.0](LICENSE).
+[Apache License 2.0](LICENSE). Phát triển bởi [thangldw](https://github.com/thangldw).
 
 ## 日本語
 
-Macinityは、システム監視と日常的なユーティリティを1つのワークスペースにまとめたネイティブmacOSアプリです。現在のリリースは3.6.3です。GitHub: <https://github.com/thangldw/macinity>。
+Macinityは、Macの状態をわかりやすい言葉で伝え、整理を手伝う無料のオープンソースアプリです。macOS専用に作られ、お使いのMac上だけで動作し、勝手に何かを削除することはありません。現在のバージョンは3.6.4です。
+
+![よく使う操作が並ぶMacinityのホーム画面](docs/images/home.png)
+
+### できること
+
+- **空き容量を増やす：** キャッシュの掃除、使っていない大きなファイルの検索、重複ファイルや似た写真の整理、アプリと残存ファイルの削除ができます。
+- **Macの健康チェック：** ディスク、保護、速度、温度、バッテリーに問題がないかを1ページで示し、それぞれ次の操作を1つ案内します。
+- **遅い原因を探す：** プロセッサ、メモリ、ディスク、ネットワークを多く使うアプリを、現在と過去の両方で確認できます。
+- **写真の整理：** 写真と動画を月別フォルダに分け、スクリーンショットや文字の写真を、写っている文字で検索できます。
+- **Wi-Fiの問題を調べる：** 接続がどこで失敗しているかを確認し、実行できるアドバイスを表示します。
+- **日常のツール：** クリップボード履歴、スリープ防止、作業プロファイル、起動項目、取り消し可能な一括名称変更、⌘Kでの全ツール検索。
+
+英語、ベトナム語、日本語、簡体字中国語と、ライト・ダークの両方の外観に対応しています。
 
 ### インストール
 
-[v3.6.3リリース](https://github.com/thangldw/macinity/releases/tag/v3.6.3)から`Macinity-3.6.3.dmg`とSHA-256ファイルをダウンロードし、チェックサムを確認してからディスクイメージを開き、Macinity.appをApplicationsへドラッグします。
+1. [v3.6.4リリース](https://github.com/thangldw/macinity/releases/tag/v3.6.4)から`Macinity-3.6.4.dmg`をダウンロードします。
+2. 開いて、Macinity.appをアプリケーションフォルダへドラッグします。
+3. Macinityを開きます。ad-hoc署名でAppleの公証を受けていない（not notarized）ため、初回起動はmacOSにブロックされます。**System Settings → Privacy & Security → Open Anyway** を選んでください。Gatekeeperは無効にしないでください。
 
-- 動作環境: macOS 13以降、Apple siliconまたはIntel（ユニバーサルビルド）。
-- リリースはad-hoc署名で、公証されていません（not notarized）。初回起動がブロックされたら **System Settings → Privacy & Security → Open Anyway** を開いてください。Gatekeeperは無効にしないでください。
-- アップグレードしてもデータは保持されます。bundle identifierとApplication Supportフォルダは意図的に変更していません。
-- Homebrew caskはまだありません。`packaging/homebrew/macinity.rb`は未公開の下書きです。
+macOS 13以降が必要です。Apple siliconとIntelの両方で動作します。ダウンロードを確認するには、SHA-256をリリースの`.sha256`ファイルと比べてください。
 
-### 機能
+### アップデート
 
-- 監視: プロセス、CPU、メモリ、ディスクとネットワークの速度、バッテリーと温度、任意のメニューバー表示とメニューバーのクイックパネル。
-- ハードウェア: マシン情報、取得できる場合のCPU/GPU温度、ファン回転数、バッテリー履歴、観測したシステム電力。
-- ネットワーク: Wi-Fi/LANの詳細、要求時の周辺スキャン、DNS/TCPチェック、ボタン操作で測るICMPの遅延・損失・ジッター。
-- ヘルス: ベースライン付きの任意のローカル履歴、JSON/CSVで書き出せるセンサーグラフ、任意のアラート、週次Macレポート。
-- ストレージとアプリ: フォルダ容量、重複ファイルと類似写真のレビュー、再ビルド可能なプロジェクト成果物、アプリ情報と残存ファイル。確認なしに削除はせず、削除したものはTrashへ移動します。
-- ユーティリティ: Action Center、Smart Diagnostics、Work Profiles、Keep Awake、起動項目、ポート、ファイルロック、取り消し可能な一括名称変更、SHA-256、フォルダ比較、クリップボード履歴、⌘Kツール検索、`macinity://`リンク。
-- 言語: 英語、ベトナム語、日本語、簡体字中国語。
+**設定 → アップデートを確認** を開き、**ダウンロードしてインストール** を選びます。Macinityはダウンロードをリリースのチェックサムと照合し、再起動して、古いバージョンをゴミ箱へ移動します。データはそのまま残ります。
 
-### プライバシー
+**3.6.3をお使いの場合は、3.6.4を手動でインストールしてください。** 3.6.3のアップデートボタンを押すとアプリが固まります。
 
-アカウント、テレメトリー、アナリティクス、自動削除、クラウド同期はありません。ネットワーク測定は入力した宛先にのみ接続し、アップデート確認はGitHubに接続します。実施した検証と既知の制限は[PRIVACY.md](PRIVACY.md)、[SECURITY.md](SECURITY.md)、[release readiness](docs/production/RELEASE-READINESS.md)を参照してください。
+### プライバシーと安全性
+
+- アカウント、データ収集、広告、クラウド同期はありません。
+- 確認なしに削除することはありません。削除したファイルはゴミ箱へ移動します。ゴミ箱を空にする、ローカルスナップショットを消すなどの完全な削除は、確認が必要な別の操作です。
+- インターネットに接続するのは、アップデートの確認やダウンロード、入力したアドレスの接続テスト、通信が必要なツールの実行を指示したときだけです。
+
+詳細：[プライバシー](PRIVACY.md)、[セキュリティ](SECURITY.md)、[既知の制限](docs/production/RELEASE-READINESS.md)。
+
+### Macinityを支援する
+
+Macinityは無料で、有料機能はありません。お役に立てたら、寄付で今後の開発を支援していただけます。
+
+- [Ko-fiで寄付する](https://ko-fi.com/thangldw)（1回または毎月）。
+- [GitHubでスポンサーになる](https://github.com/sponsors/thangldw)。
+
+寄付は任意で、追加機能が使えるようになるものではありません。スターを付けることや[問題の報告](https://github.com/thangldw/macinity/issues)も助けになります。
 
 ### ソースからのビルド
 
-Swift 6とフル版のXcodeが必要です。`apps/macinity`で実行します。
+Swift 6を含むフル版のXcodeが必要です。
 
-- `swift test`と`./scripts/test_monitoring.sh`でテストを実行します。
-- `./scripts/lint_localizations.swift`で4言語のローカライズを確認します。
-- `./scripts/build_universal.sh`の後に`./scripts/build_dmg.sh`を実行すると`dist/Macinity.app`とDMGができます。
-- `./scripts/verify_release.sh --allow-adhoc`はパッケージ構造を確認します（公証の確認ではありません）。
+```sh
+cd apps/macinity
+swift test                    # テストを実行
+./scripts/build_universal.sh
+./scripts/build_dmg.sh        # dist/Macinity.appとDMGを作成
+```
 
-リポジトリのルートで`bash tests/documentation_contract.sh`を実行すると、3言語のドキュメントとリンクを確認できます。
+関連資料：[ユーザーガイド](docs/USER-GUIDE.md)、[アーキテクチャ](docs/ARCHITECTURE.md)、[コントリビューション](CONTRIBUTING.md)、[変更履歴](CHANGELOG.md)。
 
-### ドキュメント
+### ライセンス
 
-[ユーザーガイド](docs/USER-GUIDE.md)、[アーキテクチャ](docs/ARCHITECTURE.md)、[運用](docs/OPERATIONS.md)、[リリース運用](docs/OPERATIONS-RELEASE.md)、[コントリビューション](CONTRIBUTING.md)、[変更履歴](CHANGELOG.md)。ライセンスは[Apache License 2.0](LICENSE)です。
+[Apache License 2.0](LICENSE)。開発：[thangldw](https://github.com/thangldw)。

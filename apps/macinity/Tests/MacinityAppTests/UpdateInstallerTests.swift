@@ -81,6 +81,59 @@ final class UpdateInstallerTests: XCTestCase {
     XCTAssertTrue(script.contains(#"/usr/bin/open "$3""#))  // relaunch
     XCTAssertTrue(script.contains("xattr -dr com.apple.quarantine"))
   }
+
+  func testSwapperReplacesTheAppOnlyAfterItQuit() throws {
+    let result = try runSwapper(appStillRunning: false)
+    XCTAssertEqual(result.status, 0)
+    XCTAssertEqual(result.installed, "new")
+    XCTAssertEqual(result.trashed, "old")
+    XCTAssertFalse(result.stagedExists)
+  }
+
+  func testSwapperCancelsWhileTheAppIsStillRunning() throws {
+    let result = try runSwapper(appStillRunning: true)
+    XCTAssertEqual(result.status, 2)
+    XCTAssertEqual(result.installed, "old")
+    XCTAssertNil(result.trashed)
+    XCTAssertFalse(result.stagedExists)
+  }
+
+  private func runSwapper(appStillRunning: Bool) throws -> (
+    status: Int32, installed: String?, trashed: String?, stagedExists: Bool
+  ) {
+    let files = FileManager.default
+    let root = files.temporaryDirectory.appendingPathComponent("swap test \(UUID().uuidString)")
+    defer { try? files.removeItem(at: root) }
+    let app = root.appendingPathComponent("Macinity.app")
+    let staged = root.appendingPathComponent("staged.app")
+    let trash = root.appendingPathComponent("trash.app")
+    for (url, text) in [(app, "old"), (staged, "new")] {
+      try files.createDirectory(at: url, withIntermediateDirectories: true)
+      try text.write(to: url.appendingPathComponent("v"), atomically: true, encoding: .utf8)
+    }
+    let script = root.appendingPathComponent("swap.sh")
+    try UpdateInstaller.swapperScript(waitSeconds: 1)
+      .replacingOccurrences(of: "/usr/bin/open", with: "/usr/bin/true")
+      .write(to: script, atomically: true, encoding: .utf8)
+
+    let running = Process()
+    running.executableURL = URL(fileURLWithPath: "/bin/sleep")
+    running.arguments = [appStillRunning ? "30" : "0"]
+    try running.run()
+    if !appStillRunning { running.waitUntilExit() }
+    defer { if running.isRunning { running.terminate() } }
+
+    let status = try UpdateInstaller.defaultRunProcess(
+      "/bin/sh",
+      [
+        script.path, String(running.processIdentifier), staged.path, app.path, trash.path, "",
+        root.appendingPathComponent("log").path,
+      ])
+    func read(_ url: URL) -> String? {
+      try? String(contentsOf: url.appendingPathComponent("v"), encoding: .utf8)
+    }
+    return (status, read(app), read(trash), files.fileExists(atPath: staged.path))
+  }
 }
 
 private actor StubSession: URLSessionProtocol {

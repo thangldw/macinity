@@ -1771,3 +1771,4 @@
 "Finish the active scan before installing an update." = "请先完成正在进行的扫描，再安装更新。";
 "Download and install %@" = "下载并安装 %@";
 "Macinity downloads the universal DMG, checks it against the release checksum, then replaces this copy and restarts. The old version moves to the Trash." = "Macinity 会下载通用 DMG，与该版本的校验和核对，然后替换当前副本并重启。旧版本会移至“废纸篓”。";
+"Macinity could not quit. Nothing was changed." = "Macinity 无法退出。未做任何更改。";

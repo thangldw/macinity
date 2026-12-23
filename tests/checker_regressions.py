@@ -142,7 +142,7 @@ def copy_tracked_markdown(destination: Path) -> None:
     files = run(
         [
             "git", "ls-files", "--cached", "--others", "--exclude-standard",
-            "*.md", "LICENSE", "docs/diagrams/*.html", "docs/production/*.json",
+            "*.md", "LICENSE", "docs/diagrams/*.html", "docs/production/*.json", "docs/images/*",
         ], REPO_ROOT
     )
     if files.returncode != 0:
