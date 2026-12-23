@@ -1,16 +1,16 @@
 {
   "product": "Macinity",
-  "version": "3.3.1",
-  "tag": "v3.3.1",
+  "version": "3.3.2",
+  "tag": "v3.3.2",
   "channel": "stable",
-  "status": "published",
+  "status": "ready-to-publish",
   "minimumMacOS": "13.0",
   "architectures": [
     "arm64",
     "x86_64"
   ],
   "app": "Macinity.app",
-  "dmg": "Macinity-3.3.1.dmg",
+  "dmg": "Macinity-3.3.2.dmg",
   "notarized": false,
   "signing": "ad-hoc",
   "repository": "thangldw/macinity",
@@ -19,11 +19,10 @@
     "Physical Intel/macOS13 and active Ethernet hardware are unverified.",
     "Full VoiceOver, Japanese critical-copy review and native notification delivery remain unverified.",
     "Mapped AppleSMC sensor availability varies by model; missing readings stay unavailable.",
-    "Features added in 3.3.0 and 3.3.1 (Sort Photos by Month, Notes & Screenshots, Large Files, battery verdict, iCloud online-only, Disk Guardian, Security, Wi-Fi/slowness history, dry run) are covered by unit tests and a build, but have not been exercised on real iCloud, Time Machine or Colima setups beyond one Mac."
+    "Features added in the 3.3 series (Sort Photos by Month, Notes & Screenshots, Large Files, battery verdict, iCloud online-only, Disk Guardian, Security, Wi-Fi/slowness history, dry run) are covered by unit tests and a build, but have not been exercised on real iCloud, Time Machine or Colima setups beyond one Mac."
   ],
-  "releaseURL": "https://github.com/thangldw/macinity/releases/tag/v3.3.1",
-  "downloadURL": "https://github.com/thangldw/macinity/releases/download/v3.3.1/Macinity-3.3.1.dmg",
-  "checksumURL": "https://github.com/thangldw/macinity/releases/download/v3.3.1/Macinity-3.3.1.dmg.sha256",
-  "publishedAt": "2026-12-23T00:35:03Z",
-  "publishedDMGSHA256": "168d6060f12b54a319b6ba46cc316ed9d593c0217801287c2081099a0d868a23"
+  "releaseURL": "https://github.com/thangldw/macinity/releases/tag/v3.3.2",
+  "downloadURL": "https://github.com/thangldw/macinity/releases/download/v3.3.2/Macinity-3.3.2.dmg",
+  "checksumURL": "https://github.com/thangldw/macinity/releases/download/v3.3.2/Macinity-3.3.2.dmg.sha256",
+  "publishedDMGSHA256": "c34b648f564dfac4f314f75c0a3915f60223f5bbb6934697f8307a5e0479a28b"
 }
