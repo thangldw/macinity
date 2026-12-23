@@ -14,7 +14,10 @@ struct NoteImage: Identifiable, Sendable, Equatable {
   let bytes: Int64
   let modifiedAt: Date?
   var kinds: Set<NoteImageKind>
-  var text: String = ""
+  var text: String = "" {
+    didSet { searchKey = NoteImageRules.searchKey(text) }
+  }
+  private(set) var searchKey = ""
   var duplicateOf: String?
   var id: String { url.path }
   var snippet: String { String(text.prefix(160)).replacingOccurrences(of: "\n", with: " ") }
@@ -47,6 +50,24 @@ enum NoteImageRules {
   static func isCameraPhoto(properties: [CFString: Any]?) -> Bool {
     guard let tiff = properties?[kCGImagePropertyTIFFDictionary] as? [CFString: Any] else { return false }
     return tiff[kCGImagePropertyTIFFMake] != nil || tiff[kCGImagePropertyTIFFModel] != nil
+  }
+
+  /// Lets "hoa don" find "Hóa đơn", and ignores the spaces text recognition sometimes drops.
+  static func searchKey(_ text: String) -> String {
+    text.folding(options: [.diacriticInsensitive, .caseInsensitive, .widthInsensitive], locale: nil)
+      .replacingOccurrences(of: "đ", with: "d").replacingOccurrences(of: "Đ", with: "d")
+      .filter { !$0.isWhitespace }
+  }
+
+  /// Chinese and Japanese say in one character what Latin scripts need several letters for, so
+  /// a short memo in those languages must not fall under the length limit.
+  static func weightedLength(_ text: String) -> Int {
+    text.unicodeScalars.reduce(0) { total, scalar in
+      switch scalar.value {
+      case 0x3040...0x30FF, 0x3400...0x4DBF, 0x4E00...0x9FFF: total + 2
+      default: total + 1
+      }
+    }
   }
 
   /// Text-heavy means plenty of characters that also cover a real part of the picture, so a
@@ -118,12 +139,13 @@ struct NoteImageFinder: Sendable {
 
     markDuplicates(&images, isCancelled: isCancelled)
 
-    // Text recognition is the slow step, so it runs on several cores at once.
+    // Accurate recognition is serialised inside macOS (about 0.23 s per image with 1 to 6 workers),
+    // so a second worker only overlaps file decoding; more would just hold extra images in memory.
     var targets = ocrCandidates
     if targets.count > Self.maximumOCR { targets = Array(targets.prefix(Self.maximumOCR)); truncated = true }
     let urls = targets.map { images[$0].url }
     let outputs = OCRResults(count: urls.count)
-    let workers = max(1, min(ProcessInfo.processInfo.activeProcessorCount - 1, 6))
+    let workers = 2
     DispatchQueue.concurrentPerform(iterations: workers) { worker in
       var position = worker
       while position < urls.count {
@@ -191,6 +213,8 @@ struct NoteImageFinder: Sendable {
     return hasher.finalize().map { String(format: "%02x", $0) }.joined()
   }
 
+  private static let preferredLanguages = ["ja-JP", "vi-VT", "zh-Hans", "en-US"]
+
   static func recognizeText(at url: URL) -> (text: String, heavy: Bool) {
     guard let source = CGImageSourceCreateWithURL(url as CFURL, nil),
       let image = CGImageSourceCreateThumbnailAtIndex(
@@ -202,8 +226,12 @@ struct NoteImageFinder: Sendable {
         ] as CFDictionary)
     else { return ("", false) }
     let request = VNRecognizeTextRequest()
-    request.recognitionLevel = .fast
-    request.usesLanguageCorrection = false
+    // The fast mode only reads Latin letters: it drops Vietnamese accents and finds nothing in
+    // Japanese or Chinese. Unsupported languages make the request fail, so they are filtered out.
+    request.recognitionLevel = .accurate
+    request.automaticallyDetectsLanguage = true
+    let supported = Set((try? request.supportedRecognitionLanguages()) ?? [])
+    request.recognitionLanguages = preferredLanguages.filter(supported.contains)
     guard (try? VNImageRequestHandler(cgImage: image).perform([request])) != nil,
       let results = request.results
     else { return ("", false) }
@@ -211,7 +239,7 @@ struct NoteImageFinder: Sendable {
     var lines: [String] = []
     for observation in results {
       guard let candidate = observation.topCandidates(1).first else { continue }
-      observations.append((candidate.string.count, observation.boundingBox))
+      observations.append((NoteImageRules.weightedLength(candidate.string), observation.boundingBox))
       lines.append(candidate.string)
     }
     return (String(lines.joined(separator: "\n").prefix(2_000)), NoteImageRules.isTextHeavy(observations: observations))

@@ -2,6 +2,10 @@
 
 ## English
 
+### Unreleased
+
+Notes & Screenshots now reads Japanese, Vietnamese (with accents) and Chinese as well as English, and search ignores accents and spaces.
+
 ### Macinity 3.3.1 — 2026-12-23
 
 Ad-hoc signed, not notarized. File Utilities gains Large Files: find big files you have not opened for a while in Downloads, Documents, Desktop or Movies and move chosen ones to the Trash (restorable). File Utilities also gains Sort Photos by Month: moves photos and videos into YYYYMM folders by date taken (falling back to date created) or by date created, with a preview, no overwriting and one-step undo. It also gains Notes & Screenshots: finds screenshots, photos of text (read on this Mac with on-device text recognition), exact copies and damaged images in a folder, lets you search the recognised text, and moves chosen files to the Trash. Battery & Thermal adds a plain-language battery verdict from macOS health, charge cycles and recorded charging history.
@@ -32,6 +36,10 @@ Tests, source/locale checks, universal packaging and exact release artifact veri
 
 ## Tiếng Việt
 
+### Chưa phát hành
+
+Ghi chú & ảnh chụp màn hình giờ đọc được tiếng Nhật, tiếng Việt có dấu và tiếng Trung bên cạnh tiếng Anh; tìm kiếm bỏ qua dấu và khoảng trắng.
+
 ### Macinity 3.3.1 — 2026-12-23
 
 Ký ad-hoc, chưa notarized. Tiện ích tệp có thêm Tệp lớn: tìm tệp lớn lâu chưa mở trong Downloads, Documents, Desktop hoặc Movies và chuyển tệp được chọn vào Thùng rác (khôi phục được). Tiện ích tệp còn có Sắp xếp ảnh theo tháng: chuyển ảnh và video vào thư mục YYYYMM theo ngày chụp (không có thì ngày tạo) hoặc theo ngày tạo, có xem trước, không ghi đè và hoàn tác một bước. Cũng có Ghi chú & ảnh chụp màn hình: tìm ảnh chụp màn hình, ảnh chụp chữ (đọc chữ ngay trên máy), bản sao y hệt và ảnh hỏng trong một thư mục, cho tìm theo chữ nhận được và chuyển tệp chọn vào Thùng rác. Pin & Nhiệt có thêm đánh giá pin bằng ngôn ngữ dễ hiểu từ sức khỏe macOS, số chu kỳ sạc và lịch sử sạc đã ghi.
@@ -61,6 +69,10 @@ Bundle ID/executable/module/thư mục dữ liệu hiện có giữ tương thí
 [Readiness](docs/production/RELEASE-READINESS.md) ghi tests/source/locale/universal/artifact checks. Foreground profiling/IntelmacOS 13Ethernet vật lý/full VoiceOver/Japanese copy/OS notification chưa proof. Resource deviations cũ không proofpackage mới. Release Macinity cũ giữ trong [GitHubhistory](https://github.com/thangldw/macinity/releases).
 
 ## 日本語
+
+### 未リリース
+
+「メモとスクリーンショット」が英語に加えて日本語、ベトナム語（声調記号付き）、中国語を読み取れるようになり、検索では声調記号と空白を無視します。
 
 ### Macinity 3.3.1 — 2026-12-23
 

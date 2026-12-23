@@ -1453,3 +1453,4 @@
 "Restored %lld photos to their original folders." = "Restored %lld photos to their original folders.";
 "Sort Photos by Month" = "Sort Photos by Month";
 "Videos (MOV, MP4, M4V) are sorted too, by recording date." = "Videos (MOV, MP4, M4V) are sorted too, by recording date.";
+"Reading text. The first scan can take about a minute longer while macOS prepares." = "Reading text. The first scan can take about a minute longer while macOS prepares.";

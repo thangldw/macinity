@@ -120,4 +120,30 @@ final class NoteImagesTests: XCTestCase {
     XCTAssertTrue(result.truncated)
     XCTAssertLessThan(result.ocrCount, 40)
   }
+
+  func testSearchIgnoresAccentsCaseSpacesAndWidth() {
+    XCTAssertTrue(NoteImageRules.searchKey("Thanh toán Hóa đơn trướcthứ sáu").contains(NoteImageRules.searchKey("hoa don truoc thu")))
+    XCTAssertTrue(NoteImageRules.searchKey("ĐIỆN LỰC").contains(NoteImageRules.searchKey("dien luc")))
+    XCTAssertTrue(NoteImageRules.searchKey("合計１２８００円").contains(NoteImageRules.searchKey("12800")))
+    // Voiced kana are different letters, not accents.
+    XCTAssertEqual(NoteImageRules.searchKey("請求書 を確認"), "請求書を確認")
+  }
+
+  func testShortJapaneseMemoCountsAsLongEnough() {
+    XCTAssertEqual(NoteImageRules.weightedLength("電気料金ABC"), 11)
+  }
+
+  func testJapaneseAndVietnameseNotesAreRead() throws {
+    let root = try tempRoot()
+    defer { try? FileManager.default.removeItem(at: root) }
+    try writePNG(root.appendingPathComponent("ja.png"), text: "会議メモ：金曜日までに電気料金を支払う。請求書を確認すること。")
+    try writePNG(root.appendingPathComponent("vi.png"), text: "Ghi chú: nhớ thanh toán hóa đơn tiền điện trước thứ sáu và gọi ngân hàng.")
+    let images = NoteImageFinder().scan(root: root).images
+    let japanese = try XCTUnwrap(images.first { $0.url.lastPathComponent == "ja.png" })
+    let vietnamese = try XCTUnwrap(images.first { $0.url.lastPathComponent == "vi.png" })
+    XCTAssertTrue(japanese.kinds.contains(.textPhoto))
+    XCTAssertTrue(japanese.text.contains("請求書"), japanese.text)
+    XCTAssertTrue(vietnamese.text.contains("hóa đơn"), vietnamese.text)
+    XCTAssertTrue(vietnamese.searchKey.contains(NoteImageRules.searchKey("hoa don")))
+  }
 }

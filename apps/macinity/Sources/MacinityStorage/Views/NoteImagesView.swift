@@ -30,6 +30,8 @@ public struct NoteImagesUtilityView: View {
         if model.isScanning {
           ProgressView().controlSize(.small)
           Button(L10n.text("Cancel")) { model.cancel() }
+          Text(L10n.text("Reading text. The first scan can take about a minute longer while macOS prepares."))
+            .font(.caption).foregroundStyle(.secondary)
         }
       }
       if let message = model.summary { Text(message).font(.callout) }
