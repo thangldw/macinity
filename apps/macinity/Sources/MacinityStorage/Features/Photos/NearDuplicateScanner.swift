@@ -204,8 +204,9 @@ struct NearDuplicateScanner: Sendable {
       guard Self.extensions.contains(url.pathExtension.lowercased()),
         let values = try? url.resourceValues(forKeys: keys),
         values.isRegularFile == true, values.isSymbolicLink != true,
-        // Reading an iCloud placeholder would download it just to compare it.
-        values.ubiquitousItemDownloadingStatus != .notDownloaded
+        // Reading an online-only file would download it just to compare it. The iCloud status
+        // does not cover other providers such as Google Drive; the file flag does.
+        values.ubiquitousItemDownloadingStatus != .notDownloaded, !ScanFolder.isOnlineOnly(url)
       else { continue }
       files.append(
         PhotoFile(

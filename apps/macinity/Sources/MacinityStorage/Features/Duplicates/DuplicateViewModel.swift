@@ -39,20 +39,17 @@ final class DuplicateViewModel: ObservableObject {
     )
   }
 
-  func chooseRoot() {
-    let panel = NSOpenPanel()
-    panel.title = "Chọn nơi tìm tệp trùng lặp"
-    panel.canChooseDirectories = true
-    panel.canChooseFiles = false
-    panel.allowsMultipleSelection = false
-    panel.directoryURL = rootURL
-    if panel.runModal() == .OK, let url = panel.url {
-      rootURL = url
-      snapshot = nil
-      selectedPaths = []
-      summary = nil
-      status = "Sẵn sàng quét \(url.path)"
-    }
+  var folder: ScanFolder {
+    get { ScanFolder(rootURL) }
+    set { if newValue != folder { setRoot(newValue.url) } }
+  }
+
+  private func setRoot(_ url: URL) {
+    rootURL = url
+    snapshot = nil
+    selectedPaths = []
+    summary = nil
+    status = "Sẵn sàng quét \(url.path)"
   }
 
   func scan(preserveSummary: Bool = false) {
@@ -68,9 +65,10 @@ final class DuplicateViewModel: ObservableObject {
     let root = rootURL
     task = Task {
       do {
-        let result = try await Task.detached(priority: .userInitiated) {
+        let result = try await CancellableWork.run {
           try scanner.scan(rootURL: root) { update in
             Task { @MainActor in
+              guard self.isWorking else { return }
               self.progress = update
               self.status =
                 update.total > 0
@@ -78,7 +76,7 @@ final class DuplicateViewModel: ObservableObject {
                 : update.phase.rawValue
             }
           }
-        }.value
+        }
         snapshot = result
         status =
           "Tìm thấy \(result.groups.count) nhóm • Có thể giải phóng \(ByteCount.string(result.reclaimableBytes))"

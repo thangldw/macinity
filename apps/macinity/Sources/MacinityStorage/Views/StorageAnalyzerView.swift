@@ -41,16 +41,19 @@ struct StorageAnalyzerView: View {
         )
       }
       Divider()
+      VStack(alignment: .leading, spacing: 8) {
+        ScanFolderPicker(selection: $model.folder, presets: ScanFolder.measurePresets, readOnly: true, showsPath: false)
+          .disabled(model.isScanning)
       HStack {
         if model.isScanning { ProgressView().controlSize(.small) }
         Text(L10n.text(model.status)).font(.callout).lineLimit(1)
         Spacer()
-        Button("Chọn vị trí…") { model.chooseRoot() }.disabled(model.isScanning)
         if model.isScanning {
           Button("Dừng") { model.cancel() }
         } else {
           Button("Quét dung lượng") { model.scan() }.buttonStyle(.borderedProminent)
         }
+      }
       }
       .padding(18)
     }

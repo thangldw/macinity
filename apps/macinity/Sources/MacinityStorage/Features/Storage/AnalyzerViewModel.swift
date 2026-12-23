@@ -16,19 +16,16 @@ final class AnalyzerViewModel: ObservableObject {
   private let analyzer = StorageAnalyzer()
   private let trendStore = StorageTrendStore()
 
-  func chooseRoot() {
-    let panel = NSOpenPanel()
-    panel.title = "Chọn thư mục hoặc ổ đĩa cần phân tích"
-    panel.canChooseDirectories = true
-    panel.canChooseFiles = false
-    panel.allowsMultipleSelection = false
-    panel.directoryURL = rootURL
-    if panel.runModal() == .OK, let url = panel.url {
-      rootURL = url
-      snapshot = nil
-      comparison = nil
-      status = "Sẵn sàng quét \(url.path)"
-    }
+  var folder: ScanFolder {
+    get { ScanFolder(rootURL) }
+    set { if newValue != folder { setRoot(newValue.url) } }
+  }
+
+  private func setRoot(_ url: URL) {
+    rootURL = url
+    snapshot = nil
+    comparison = nil
+    status = "Sẵn sàng quét \(url.path)"
   }
 
   func scan() {

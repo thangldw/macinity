@@ -21,16 +21,15 @@ final class SimilarPhotoViewModel: ObservableObject {
     } ?? 0
   }
 
-  func chooseRoot() {
-    let panel = NSOpenPanel()
-    panel.canChooseDirectories = true
-    panel.canChooseFiles = false
-    panel.directoryURL = rootURL
-    if panel.runModal() == .OK, let url = panel.url {
-      rootURL = url
-      snapshot = nil
-      selectedPaths = []
-    }
+  var folder: ScanFolder {
+    get { ScanFolder(rootURL) }
+    set { if newValue != folder { setRoot(newValue.url) } }
+  }
+
+  private func setRoot(_ url: URL) {
+    rootURL = url
+    snapshot = nil
+    selectedPaths = []
   }
 
   func scan() {

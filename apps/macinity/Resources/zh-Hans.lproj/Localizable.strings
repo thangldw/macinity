@@ -1366,3 +1366,4 @@
 "Choose a folder inside your home folder, not the home folder itself." = "请选择个人文件夹内的某个文件夹，而不是个人文件夹本身。";
 "Files stored only in the cloud are skipped, so nothing is downloaded." = "仅存储在云端的文件会被跳过，因此不会下载任何内容。";
 "macOS could not read text in %lld images. Quit and reopen Macinity, then scan again." = "macOS 无法读取 %lld 张图片中的文字。请退出并重新打开 Macinity，然后再次扫描。";
+"Filter by folder" = "按文件夹筛选";
