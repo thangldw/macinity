@@ -2,9 +2,9 @@
 
 ## English
 
-### Unreleased
+### Macinity 3.3.2 — 2026-12-23
 
-Notes & Screenshots now reads Japanese, Vietnamese (with accents) and Chinese as well as English, and search ignores accents and spaces.
+Ad-hoc signed, not notarized. Notes & Screenshots now reads Japanese, Vietnamese (with accents) and Chinese as well as English, and search ignores accents and spaces.
 
 ### Macinity 3.3.1 — 2026-12-23
 
@@ -36,9 +36,9 @@ Tests, source/locale checks, universal packaging and exact release artifact veri
 
 ## Tiếng Việt
 
-### Chưa phát hành
+### Macinity 3.3.2 — 2026-12-23
 
-Ghi chú & ảnh chụp màn hình giờ đọc được tiếng Nhật, tiếng Việt có dấu và tiếng Trung bên cạnh tiếng Anh; tìm kiếm bỏ qua dấu và khoảng trắng.
+Ký ad-hoc, chưa notarized. Ghi chú & ảnh chụp màn hình giờ đọc được tiếng Nhật, tiếng Việt có dấu và tiếng Trung bên cạnh tiếng Anh; tìm kiếm bỏ qua dấu và khoảng trắng.
 
 ### Macinity 3.3.1 — 2026-12-23
 
@@ -70,9 +70,9 @@ Bundle ID/executable/module/thư mục dữ liệu hiện có giữ tương thí
 
 ## 日本語
 
-### 未リリース
+### Macinity 3.3.2 — 2026-12-23
 
-「メモとスクリーンショット」が英語に加えて日本語、ベトナム語（声調記号付き）、中国語を読み取れるようになり、検索では声調記号と空白を無視します。
+Ad-hoc署名、未notarized。「メモとスクリーンショット」が英語に加えて日本語、ベトナム語（声調記号付き）、中国語を読み取れるようになり、検索では声調記号と空白を無視します。
 
 ### Macinity 3.3.1 — 2026-12-23
 
