@@ -4,7 +4,7 @@ import MacinityStorage
 import SwiftUI
 
 struct FileUtilitiesView: View {
-  @State private var tab = "SHA-256"
+  @AppStorage("macinity.fileTab") private var tab = "SHA-256"
   @State private var files: [URL] = []
   @State private var first: URL?
   @State private var second: URL?

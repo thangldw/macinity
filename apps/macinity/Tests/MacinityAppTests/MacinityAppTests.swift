@@ -77,18 +77,18 @@ final class MacinityAppTests: XCTestCase {
     defer { defaults.removePersistentDomain(forName: suite) }
     defaults.set("recovery", forKey: "toolbox.selectedSection")
     let coordinator = MacinityCoordinator(defaults: defaults)
-    coordinator.openArea(.software)
-    XCTAssertEqual(coordinator.selectedSection, .applications)
-    coordinator.open(.section(.projects))
-    coordinator.openArea(.files)
+    coordinator.openArea(.tools)
+    XCTAssertEqual(coordinator.selectedSection, .workspaces)
+    coordinator.open(.section(.startup))
+    coordinator.openArea(.clean)
     XCTAssertEqual(coordinator.selectedSection, .recovery)
-    coordinator.openArea(.software)
-    XCTAssertEqual(coordinator.selectedSection, .projects)
-    coordinator.openArea(.software)
-    XCTAssertEqual(coordinator.selectedSection, .projects)
+    coordinator.openArea(.tools)
+    XCTAssertEqual(coordinator.selectedSection, .startup)
+    coordinator.openArea(.tools)
+    XCTAssertEqual(coordinator.selectedSection, .startup)
     XCTAssertNil(coordinator.storageFocusPath)
     XCTAssertNil(coordinator.processFocus)
-    XCTAssertEqual(defaults.string(forKey: "toolbox.selectedSection"), "projects")
+    XCTAssertEqual(defaults.string(forKey: "toolbox.selectedSection"), "startup")
   }
 
   func testToolSearchIsBoundedAndMatchesLocalizedDestinationNames() {
@@ -96,7 +96,7 @@ final class MacinityAppTests: XCTestCase {
     XCTAssertTrue(MacinitySection.matching("nonexistent-tool-8429").isEmpty)
     XCTAssertTrue(MacinitySection.matching(MacinitySection.sensors.title).contains(.sensors))
     XCTAssertEqual(
-      Set(MacinitySection.matching(MacinityArea.network.title)), Set(MacinityArea.network.sections))
+      Set(MacinitySection.matching(MacinityArea.connect.title)), Set(MacinityArea.connect.sections))
   }
 
   @MainActor
