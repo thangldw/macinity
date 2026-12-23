@@ -16,17 +16,21 @@ public struct PhotoOrganizerUtilityView: View {
       ).font(.caption).foregroundStyle(.secondary)
       Text(L10n.text("Videos (MOV, MP4, M4V) are sorted too, by recording date."))
         .font(.caption).foregroundStyle(.secondary)
+      Text(L10n.text("Files stored only in the cloud are skipped, so nothing is downloaded."))
+        .font(.caption).foregroundStyle(.secondary)
+      ScanFolderPicker(selection: $model.location, presets: ScanFolder.imagePresets, sorting: true)
+        .disabled(model.isMoving)
       HStack(spacing: 12) {
-        Picker(L10n.text("Folder"), selection: $model.location) {
-          ForEach(NoteImagesViewModel.Location.allCases) { Text($0.rawValue).tag($0) }
-        }.frame(maxWidth: 220)
         Picker(L10n.text("Date"), selection: $model.mode) {
           Text(L10n.text("Date taken (else created)")).tag(OrganizeDateMode.taken)
           Text(L10n.text("Date created")).tag(OrganizeDateMode.created)
-        }.frame(maxWidth: 300)
-        Toggle(L10n.text("Include subfolders"), isOn: $model.includeSubfolders)
+        }.frame(maxWidth: 300).disabled(model.isMoving)
+        Toggle(L10n.text("Include subfolders"), isOn: $model.includeSubfolders).disabled(model.isMoving)
         Button(L10n.text("Preview")) { model.preview() }.disabled(model.isWorking)
-        if model.isWorking { ProgressView().controlSize(.small) }
+        if model.isWorking {
+          ProgressView().controlSize(.small)
+          if !model.isMoving { Button(L10n.text("Cancel")) { model.cancelPreview() } }
+        }
       }
       if let message = model.summary { Text(message).font(.callout) }
       if let error = model.errorMessage { Text(error).font(.caption).foregroundStyle(.red) }

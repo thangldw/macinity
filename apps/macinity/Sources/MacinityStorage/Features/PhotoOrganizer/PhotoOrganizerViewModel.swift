@@ -5,12 +5,13 @@ import SwiftUI
 
 @MainActor
 final class PhotoOrganizerViewModel: ObservableObject {
-  typealias Location = NoteImagesViewModel.Location
-  @Published var location: Location = .pictures { didSet { if oldValue != location { reset() } } }
+  @Published var location: ScanFolder = .pictures { didSet { if oldValue != location { reset() } } }
   @Published var mode: OrganizeDateMode = .taken { didSet { if oldValue != mode { reset() } } }
   @Published var includeSubfolders = false { didSet { if oldValue != includeSubfolders { reset() } } }
   @Published private(set) var plan: OrganizePlan?
   @Published private(set) var isWorking = false
+  /// Files are being moved: unlike a preview, this must not be interrupted or re-targeted.
+  @Published private(set) var isMoving = false
   @Published private(set) var summary: String?
   @Published private(set) var errorMessage: String?
   @Published private(set) var lastJournal: OrganizeJournal?
@@ -51,9 +52,12 @@ final class PhotoOrganizerViewModel: ObservableObject {
     }
   }
 
+  func cancelPreview() { if !isMoving { reset() } }
+
   func apply() {
     guard let plan, !plan.moves.isEmpty, !isWorking else { return }
     isWorking = true
+    isMoving = true
     let root = location.url
     let ledger = self.ledger
     Task {
@@ -69,6 +73,7 @@ final class PhotoOrganizerViewModel: ObservableObject {
       lastJournal = PhotoOrganizer.latestJournal()
       self.plan = nil
       isWorking = false
+      isMoving = false
       summary = message
     }
   }
@@ -76,6 +81,7 @@ final class PhotoOrganizerViewModel: ObservableObject {
   func undoLast() {
     guard let journal = lastJournal, !isWorking else { return }
     isWorking = true
+    isMoving = true
     Task {
       let result = await Task.detached { PhotoOrganizer.undo(journal) }.value
       summary = String(format: L10n.text("Restored %lld photos to their original folders."), result.restored)
@@ -83,6 +89,7 @@ final class PhotoOrganizerViewModel: ObservableObject {
       lastJournal = PhotoOrganizer.latestJournal()
       plan = nil
       isWorking = false
+      isMoving = false
     }
   }
 }

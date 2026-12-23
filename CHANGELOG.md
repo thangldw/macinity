@@ -2,6 +2,10 @@
 
 ## English
 
+### Macinity 3.3.3 — 2026-12-23
+
+Ad-hoc signed, not notarized. Large Files, Notes & Screenshots and Sort Photos by Month work on any folder, including external disks; system, app and library-package folders are refused and online-only cloud files are skipped. Files trashed from an external disk can be restored in the app. A failed text recognition is reported instead of being treated as no text. Installation links point to the GitHub repository.
+
 ### Macinity 3.3.2 — 2026-12-23
 
 Ad-hoc signed, not notarized. Notes & Screenshots now reads Japanese, Vietnamese (with accents) and Chinese as well as English, and search ignores accents and spaces.
@@ -36,6 +40,10 @@ Tests, source/locale checks, universal packaging and exact release artifact veri
 
 ## Tiếng Việt
 
+### Macinity 3.3.3 — 2026-12-23
+
+Ký ad-hoc, chưa notarized. Tệp lớn, Ghi chú & ảnh chụp màn hình và Sắp xếp ảnh theo tháng dùng được với thư mục bất kỳ, kể cả ổ ngoài; thư mục hệ thống, ứng dụng và gói thư viện bị từ chối, file chỉ lưu trên đám mây được bỏ qua. File xóa từ ổ ngoài khôi phục được trong app. Lỗi đọc chữ được báo rõ thay vì coi như không có chữ. Link cài đặt trỏ tới repo GitHub.
+
 ### Macinity 3.3.2 — 2026-12-23
 
 Ký ad-hoc, chưa notarized. Ghi chú & ảnh chụp màn hình giờ đọc được tiếng Nhật, tiếng Việt có dấu và tiếng Trung bên cạnh tiếng Anh; tìm kiếm bỏ qua dấu và khoảng trắng.
@@ -69,6 +77,10 @@ Bundle ID/executable/module/thư mục dữ liệu hiện có giữ tương thí
 [Readiness](docs/production/RELEASE-READINESS.md) ghi tests/source/locale/universal/artifact checks. Foreground profiling/IntelmacOS 13Ethernet vật lý/full VoiceOver/Japanese copy/OS notification chưa proof. Resource deviations cũ không proofpackage mới. Release Macinity cũ giữ trong [GitHubhistory](https://github.com/thangldw/macinity/releases).
 
 ## 日本語
+
+### Macinity 3.3.3 — 2026-12-23
+
+Ad-hoc署名、未notarized。「大きなファイル」「メモとスクリーンショット」「写真を月別に整理」で外付けディスクを含む任意のフォルダを選べます。システム、アプリ、ライブラリパッケージのフォルダは選択できず、クラウドのみのファイルはスキップします。外付けディスクからゴミ箱へ移したファイルをアプリ内で復元できます。文字認識の失敗は文字なしと扱わず通知します。インストール案内のリンクはGitHubリポジトリを指します。
 
 ### Macinity 3.3.2 — 2026-12-23
 

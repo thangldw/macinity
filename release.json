@@ -1,16 +1,16 @@
 {
   "product": "Macinity",
-  "version": "3.3.2",
-  "tag": "v3.3.2",
+  "version": "3.3.3",
+  "tag": "v3.3.3",
   "channel": "stable",
-  "status": "published",
+  "status": "ready-to-publish",
   "minimumMacOS": "13.0",
   "architectures": [
     "arm64",
     "x86_64"
   ],
   "app": "Macinity.app",
-  "dmg": "Macinity-3.3.2.dmg",
+  "dmg": "Macinity-3.3.3.dmg",
   "notarized": false,
   "signing": "ad-hoc",
   "repository": "thangldw/macinity",
@@ -21,9 +21,8 @@
     "Mapped AppleSMC sensor availability varies by model; missing readings stay unavailable.",
     "Features added in the 3.3 series (Sort Photos by Month, Notes & Screenshots, Large Files, battery verdict, iCloud online-only, Disk Guardian, Security, Wi-Fi/slowness history, dry run) are covered by unit tests and a build, but have not been exercised on real iCloud, Time Machine or Colima setups beyond one Mac."
   ],
-  "releaseURL": "https://github.com/thangldw/macinity/releases/tag/v3.3.2",
-  "downloadURL": "https://github.com/thangldw/macinity/releases/download/v3.3.2/Macinity-3.3.2.dmg",
-  "checksumURL": "https://github.com/thangldw/macinity/releases/download/v3.3.2/Macinity-3.3.2.dmg.sha256",
-  "publishedAt": "2026-12-23T00:55:32Z",
-  "publishedDMGSHA256": "c34b648f564dfac4f314f75c0a3915f60223f5bbb6934697f8307a5e0479a28b"
+  "releaseURL": "https://github.com/thangldw/macinity/releases/tag/v3.3.3",
+  "downloadURL": "https://github.com/thangldw/macinity/releases/download/v3.3.3/Macinity-3.3.3.dmg",
+  "checksumURL": "https://github.com/thangldw/macinity/releases/download/v3.3.3/Macinity-3.3.3.dmg.sha256",
+  "publishedDMGSHA256": "ea46ef368cca724fcf6502dc8ba5583ca9c7242bf1f7a258c7b15574afda7a7c"
 }

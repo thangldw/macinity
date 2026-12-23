@@ -1450,3 +1450,10 @@
 "Sort Photos by Month" = "Sắp xếp ảnh theo tháng";
 "Videos (MOV, MP4, M4V) are sorted too, by recording date." = "Video (MOV, MP4, M4V) cũng được sắp xếp, theo ngày quay.";
 "Reading text. The first scan can take about a minute longer while macOS prepares." = "Đang đọc chữ. Lần quét đầu có thể lâu hơn khoảng một phút vì macOS cần chuẩn bị.";
+"Choose other folder…" = "Chọn thư mục khác…";
+"This folder syncs with the cloud, so changes here also reach your other devices." = "Thư mục này đồng bộ với đám mây, nên thay đổi ở đây cũng áp dụng cho các thiết bị khác của bạn.";
+"This folder belongs to macOS or to apps. Choose one of your own folders." = "Thư mục này thuộc về macOS hoặc các ứng dụng. Hãy chọn thư mục của bạn.";
+"This is an app or library package. Moving files inside it could damage it." = "Đây là gói ứng dụng hoặc thư viện. Di chuyển file bên trong có thể làm hỏng nó.";
+"Choose a folder inside your home folder, not the home folder itself." = "Hãy chọn một thư mục bên trong thư mục nhà, không chọn chính thư mục nhà.";
+"Files stored only in the cloud are skipped, so nothing is downloaded." = "File chỉ lưu trên đám mây sẽ được bỏ qua, nên không có gì bị tải về.";
+"macOS could not read text in %lld images. Quit and reopen Macinity, then scan again." = "macOS không đọc được chữ trong %lld ảnh. Hãy thoát và mở lại Macinity rồi quét lại.";

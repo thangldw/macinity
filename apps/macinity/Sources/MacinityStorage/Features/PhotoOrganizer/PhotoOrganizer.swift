@@ -141,7 +141,8 @@ enum PhotoOrganizer {
       guard extensions.contains(url.pathExtension.lowercased()),
         !PhotoTrashService.isInsideTrash(url),
         let values = try? url.resourceValues(forKeys: Set(keys)),
-        values.isRegularFile == true, values.isSymbolicLink != true
+        values.isRegularFile == true, values.isSymbolicLink != true,
+        !ScanFolder.isOnlineOnly(url)
       else { continue }
       result.append(
         OrganizeCandidate(

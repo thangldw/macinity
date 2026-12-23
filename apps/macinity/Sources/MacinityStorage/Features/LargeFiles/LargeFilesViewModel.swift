@@ -5,15 +5,7 @@ import SwiftUI
 
 @MainActor
 final class LargeFilesViewModel: ObservableObject {
-  enum Location: String, CaseIterable, Identifiable {
-    case downloads = "Downloads", documents = "Documents", desktop = "Desktop", movies = "Movies"
-    var id: String { rawValue }
-    var url: URL {
-      FileManager.default.homeDirectoryForCurrentUser.appendingPathComponent(rawValue)
-    }
-  }
-
-  @Published var location: Location = .downloads {
+  @Published var location: ScanFolder = .downloads {
     didSet { if oldValue != location { reset() } }
   }
   @Published var minimumMegabytes = 100 {

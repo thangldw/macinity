@@ -74,7 +74,10 @@ struct UnifiedRecoveryAdapter: Sendable {
   }
 
   private static func defaultDestinationRoots() -> [URL] {
-    [
+    // Mounted volumes, so files trashed from an external disk can go back to it.
+    let volumes = (try? FileManager.default.contentsOfDirectory(
+      at: URL(fileURLWithPath: "/Volumes"), includingPropertiesForKeys: nil)) ?? []
+    return volumes + [
       FileManager.default.homeDirectoryForCurrentUser,
       URL(fileURLWithPath: "/Applications"),
       URL(fileURLWithPath: "/Library/Application Support"),

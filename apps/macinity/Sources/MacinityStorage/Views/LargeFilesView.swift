@@ -13,10 +13,9 @@ public struct LargeFilesUtilityView: View {
           "Finds big files you have not opened for a while. Nothing is deleted: chosen files go to the Trash and can be restored. Hidden files, app packages and symlinks are skipped."
         )
       ).font(.caption).foregroundStyle(.secondary)
+      ScanFolderPicker(selection: $model.location, presets: ScanFolder.filePresets)
+        .disabled(model.isTrashing)
       HStack(spacing: 12) {
-        Picker(L10n.text("Folder"), selection: $model.location) {
-          ForEach(LargeFilesViewModel.Location.allCases) { Text($0.rawValue).tag($0) }
-        }.frame(maxWidth: 220)
         Picker(L10n.text("At least"), selection: $model.minimumMegabytes) {
           Text("50 MB").tag(50); Text("100 MB").tag(100); Text("500 MB").tag(500)
           Text("1 GB").tag(1024)
