@@ -53,12 +53,15 @@ struct SimilarPhotosView: View {
       }
       Divider()
       VStack(alignment: .leading, spacing: 8) {
+        ScanFolderPicker(selection: $model.folder, presets: ScanFolder.imagePresets, showsPath: false)
+          .disabled(model.isWorking)
+        Text(L10n.text("Files stored only in the cloud are skipped, so nothing is downloaded."))
+          .font(.caption).foregroundStyle(.secondary)
         HStack {
           if model.isWorking { ProgressView().controlSize(.small) }
           Text(L10n.text(model.status)).fixedSize(horizontal: false, vertical: true)
         }
         HStack {
-          Button("Chọn thư mục…") { model.chooseRoot() }.disabled(model.isWorking)
           Button("Chọn ảnh đề xuất loại") { model.selectSuggestions() }.disabled(
             model.snapshot == nil || model.isWorking)
           if model.isWorking {

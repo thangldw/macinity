@@ -145,6 +145,10 @@ struct NearDuplicatePhotosView: View {
           "Độ giống là ước lượng, không phải xác suất hai ảnh trùng. Hãy xem kỹ trước khi chuyển vào Trash."
         )
       ).font(.caption).foregroundStyle(.secondary)
+      ScanFolderPicker(selection: $model.folder, presets: ScanFolder.imagePresets, showsPath: false)
+        .disabled(model.isWorking)
+      Text(L10n.text("Files stored only in the cloud are skipped, so nothing is downloaded."))
+        .font(.caption).foregroundStyle(.secondary)
       HStack(spacing: 14) {
         Text(
           L10n.text("Độ giống tối thiểu") + ": \(Int((model.minimumSimilarity * 100).rounded()))%")
@@ -154,7 +158,7 @@ struct NearDuplicatePhotosView: View {
             set: { model.setMinimumSimilarity(($0 / 100 * 100).rounded() / 100) }),
           in: 80...100, step: 1
         ).frame(maxWidth: 220)
-        Picker(L10n.text("Thư mục"), selection: $model.folderFilter) {
+        Picker(L10n.text("Filter by folder"), selection: $model.folderFilter) {
           Text(L10n.text("Tất cả thư mục")).tag(String?.none)
           ForEach(model.folders, id: \.self) { folder in
             Text(folder).tag(String?.some(folder))
@@ -168,7 +172,6 @@ struct NearDuplicatePhotosView: View {
             model.deleteCount, ByteCount.string(model.bytesFreed))
         ).monospacedDigit()
         Spacer()
-        Button(L10n.text("Chọn thư mục…")) { model.chooseRoot() }.disabled(model.isWorking)
         Button(L10n.text("Áp dụng đề xuất")) { model.applySuggestions() }
           .disabled(model.groups.isEmpty || model.isWorking)
         if model.isWorking && !model.isTrashing {

@@ -131,7 +131,11 @@ struct DuplicateFilesView: View {
         )
       }
       Divider()
-      VStack(spacing: 8) {
+      VStack(alignment: .leading, spacing: 8) {
+        ScanFolderPicker(selection: $model.folder, presets: ScanFolder.duplicatePresets, showsPath: false)
+          .disabled(model.isWorking)
+        Text(L10n.text("Files stored only in the cloud are skipped, so nothing is downloaded."))
+          .font(.caption).foregroundStyle(.secondary)
         if let summary = model.summary {
           HStack {
             Text(L10n.text(summary)).font(.caption).foregroundStyle(MacinityTheme.positive)
@@ -148,7 +152,6 @@ struct DuplicateFilesView: View {
           }
           Text(L10n.text(model.status)).font(.callout).lineLimit(1)
           Spacer()
-          Button("Chọn vị trí…") { model.chooseRoot() }.disabled(model.isWorking)
           if model.snapshot != nil {
             Button("Chọn bản sao") { model.selectRecommendedCopies() }.disabled(model.isWorking)
             Button("Bỏ chọn") { model.clearSelection() }.disabled(

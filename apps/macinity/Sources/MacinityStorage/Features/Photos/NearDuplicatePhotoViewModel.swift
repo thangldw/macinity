@@ -132,25 +132,24 @@ final class NearDuplicatePhotoViewModel: ObservableObject {
     recomputeDecisions()
   }
 
-  func chooseRoot() {
-    let panel = NSOpenPanel()
-    panel.canChooseDirectories = true
-    panel.canChooseFiles = false
-    panel.directoryURL = rootURL
-    if panel.runModal() == .OK, let url = panel.url {
-      rootURL = url
-      snapshot = nil
-      scannedRoot = nil
-      hint = nil
-      removedIDs = []
-      overrides = [:]
-      allGroups = []
-      deleteIDs = []
-      folderFilter = nil
-      trashErrors = []
-      errorMessage = nil
-      hasScanned = false
-    }
+  var folder: ScanFolder {
+    get { ScanFolder(rootURL) }
+    set { if newValue != folder { setRoot(newValue.url) } }
+  }
+
+  private func setRoot(_ url: URL) {
+    rootURL = url
+    snapshot = nil
+    scannedRoot = nil
+    hint = nil
+    removedIDs = []
+    overrides = [:]
+    allGroups = []
+    deleteIDs = []
+    folderFilter = nil
+    trashErrors = []
+    errorMessage = nil
+    hasScanned = false
   }
 
   @discardableResult

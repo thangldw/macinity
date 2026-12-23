@@ -7,6 +7,10 @@ struct ScanFolderPicker: View {
   @Binding var selection: ScanFolder
   let presets: [ScanFolder]
   var sorting = false
+  /// Tools that only measure may look anywhere; tools that move files may not.
+  var readOnly = false
+  /// Off where the page header already shows the path.
+  var showsPath = true
   @State private var problem: String?
 
   var body: some View {
@@ -21,9 +25,11 @@ struct ScanFolderPicker: View {
         }.frame(maxWidth: 260, alignment: .leading)
         Button(L10n.text("Choose other folder…")) { choose() }
       }
-      Text(selection.url.path).font(.caption).foregroundStyle(.secondary)
-        .lineLimit(1).truncationMode(.middle).textSelection(.enabled)
-      if ScanFolder.isCloudFolder(selection.url) {
+      if showsPath {
+        Text(selection.url.path).font(.caption).foregroundStyle(.secondary)
+          .lineLimit(1).truncationMode(.middle).textSelection(.enabled)
+      }
+      if !readOnly, ScanFolder.isCloudFolder(selection.url) {
         Text(L10n.text("This folder syncs with the cloud, so changes here also reach your other devices."))
           .font(.caption).foregroundStyle(MacinityTheme.caution)
       }
@@ -39,7 +45,7 @@ struct ScanFolderPicker: View {
     panel.allowsMultipleSelection = false
     panel.directoryURL = selection.url
     guard panel.runModal() == .OK, let url = panel.url else { return }
-    switch ScanFolder.rejection(for: url, sorting: sorting) {
+    switch readOnly ? nil : ScanFolder.rejection(for: url, sorting: sorting) {
     case .system: problem = L10n.text("This folder belongs to macOS or to apps. Choose one of your own folders.")
     case .package: problem = L10n.text("This is an app or library package. Moving files inside it could damage it.")
     case .home: problem = L10n.text("Choose a folder inside your home folder, not the home folder itself.")

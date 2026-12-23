@@ -5,7 +5,9 @@ import MacinityCore
 struct ScanFolder: Hashable, Identifiable, Sendable {
   let url: URL
   var id: String { url.path }
-  var name: String { url.lastPathComponent }
+  var name: String {
+    url.path == "/" ? FileManager.default.displayName(atPath: "/") : url.lastPathComponent
+  }
 
   init(_ url: URL) { self.url = URL(fileURLWithPath: url.standardizedFileURL.path, isDirectory: true) }
 
@@ -18,8 +20,14 @@ struct ScanFolder: Hashable, Identifiable, Sendable {
   static let documents = home("Documents")
   static let movies = home("Movies")
 
+  static let homeFolder = ScanFolder(FileManager.default.homeDirectoryForCurrentUser)
+  static let startupDisk = ScanFolder(URL(fileURLWithPath: "/"))
+
   static let imagePresets = [pictures, desktop, downloads, documents]
   static let filePresets = [downloads, documents, desktop, movies]
+
+  static let duplicatePresets = [homeFolder] + filePresets
+  static let measurePresets = [homeFolder, startupDisk] + filePresets
 
   enum Rejection: Equatable { case system, package, home }
 

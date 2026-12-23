@@ -48,7 +48,8 @@ struct SimilarPhotoScanner: Sendable {
     ]
     guard
       let enumerator = manager.enumerator(
-        at: root, includingPropertiesForKeys: Array(keys), options: [.skipsPackageDescendants])
+        at: root, includingPropertiesForKeys: Array(keys), 
+        options: [.skipsPackageDescendants, .skipsHiddenFiles])
     else {
       throw CocoaError(.fileReadUnknown)
     }
@@ -57,7 +58,8 @@ struct SimilarPhotoScanner: Sendable {
       if Task.isCancelled { throw CancellationError() }
       guard extensions.contains(url.pathExtension.lowercased()),
         let values = try? url.resourceValues(forKeys: keys),
-        values.isRegularFile == true, values.isSymbolicLink != true
+        values.isRegularFile == true, values.isSymbolicLink != true,
+        !ScanFolder.isOnlineOnly(url)
       else { continue }
       let metadata = PhotoMetadata.read(
         url: url, fallback: values.contentModificationDate ?? .distantPast)

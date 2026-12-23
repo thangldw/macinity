@@ -1457,3 +1457,4 @@
 "Choose a folder inside your home folder, not the home folder itself." = "Hãy chọn một thư mục bên trong thư mục nhà, không chọn chính thư mục nhà.";
 "Files stored only in the cloud are skipped, so nothing is downloaded." = "File chỉ lưu trên đám mây sẽ được bỏ qua, nên không có gì bị tải về.";
 "macOS could not read text in %lld images. Quit and reopen Macinity, then scan again." = "macOS không đọc được chữ trong %lld ảnh. Hãy thoát và mở lại Macinity rồi quét lại.";
+"Filter by folder" = "Lọc theo thư mục";

@@ -89,7 +89,9 @@ struct DuplicateScanner: Sendable {
       let enumerator = manager.enumerator(
         at: root,
         includingPropertiesForKeys: Array(keys),
-        options: [.skipsPackageDescendants],
+        // Hidden folders and ~/Library hold data that apps and tools manage themselves: identical
+        // files there are normal, and removing one can break the app.
+        options: [.skipsPackageDescendants, .skipsHiddenFiles],
         errorHandler: { _, _ in
           inaccessible += 1
           return true
@@ -109,7 +111,8 @@ struct DuplicateScanner: Sendable {
       }
       guard
         values.isRegularFile == true,
-        values.isSymbolicLink != true
+        values.isSymbolicLink != true,
+        !ScanFolder.isOnlineOnly(fileURL)
       else { continue }
       let bytes = Int64(values.fileSize ?? 0)
       guard bytes >= minimumBytes else { continue }
@@ -274,9 +277,13 @@ struct DuplicateScanner: Sendable {
     return hasher.finalize().map { String(format: "%02x", $0) }.joined()
   }
 
+  private static let homeLibrary = FileManager.default.homeDirectoryForCurrentUser
+    .resolvingSymlinksInPath().appendingPathComponent("Library").path
+
   private func shouldSkipDirectory(_ url: URL) -> Bool {
     let path = url.path
     return url.lastPathComponent == ".Trash"
+      || path == Self.homeLibrary
       || path.contains("/Library/Caches/")
       || path.hasSuffix("/Library/Caches")
   }
