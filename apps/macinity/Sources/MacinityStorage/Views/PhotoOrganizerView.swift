@@ -14,6 +14,8 @@ public struct PhotoOrganizerUtilityView: View {
           "Sorts photos into folders named YYYYMM (for example 202405) inside the chosen folder. Files are moved, never copied or deleted, nothing is overwritten, and the last sort can be undone."
         )
       ).font(.caption).foregroundStyle(.secondary)
+      Text(L10n.text("Videos (MOV, MP4, M4V) are sorted too, by recording date."))
+        .font(.caption).foregroundStyle(.secondary)
       HStack(spacing: 12) {
         Picker(L10n.text("Folder"), selection: $model.location) {
           ForEach(NoteImagesViewModel.Location.allCases) { Text($0.rawValue).tag($0) }

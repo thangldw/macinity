@@ -1448,3 +1448,4 @@
 "Sorted %lld photos into month folders. You can undo this." = "Đã sắp xếp %lld ảnh vào thư mục theo tháng. Bạn có thể hoàn tác.";
 "Restored %lld photos to their original folders." = "Đã đưa %lld ảnh về thư mục cũ.";
 "Sort Photos by Month" = "Sắp xếp ảnh theo tháng";
+"Videos (MOV, MP4, M4V) are sorted too, by recording date." = "Video (MOV, MP4, M4V) cũng được sắp xếp, theo ngày quay.";

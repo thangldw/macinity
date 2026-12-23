@@ -1452,3 +1452,4 @@
 "Sorted %lld photos into month folders. You can undo this." = "Sorted %lld photos into month folders. You can undo this.";
 "Restored %lld photos to their original folders." = "Restored %lld photos to their original folders.";
 "Sort Photos by Month" = "Sort Photos by Month";
+"Videos (MOV, MP4, M4V) are sorted too, by recording date." = "Videos (MOV, MP4, M4V) are sorted too, by recording date.";

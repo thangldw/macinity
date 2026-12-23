@@ -17,30 +17,39 @@ final class PhotoOrganizerViewModel: ObservableObject {
 
   private let ledger = ActivityLedger()
   private var task: Task<Void, Never>?
+  private var cancellation = ScanCancellation()
 
   init() { lastJournal = PhotoOrganizer.latestJournal() }
 
-  private func reset() { task?.cancel(); plan = nil; summary = nil; isWorking = false }
+  private func stop() {
+    cancellation.cancel()
+    task?.cancel()
+  }
+
+  private func reset() { stop(); plan = nil; summary = nil; isWorking = false }
 
   func preview() {
-    task?.cancel()
+    stop()
+    let cancellation = ScanCancellation()
+    self.cancellation = cancellation
     isWorking = true
     summary = nil
     errorMessage = nil
     let root = location.url, mode = self.mode, sub = includeSubfolders
     task = Task {
       let value = await Task.detached(priority: .utility) { () -> OrganizePlan in
-        let list = PhotoOrganizer.candidates(in: root, includeSubfolders: sub, isCancelled: { Task.isCancelled })
+        let list = await PhotoOrganizer.addingVideoDates(
+          PhotoOrganizer.candidates(in: root, includeSubfolders: sub, isCancelled: { cancellation.isCancelled }))
         return PhotoOrganizer.plan(
           candidates: list, root: root, mode: mode,
           fileExists: { FileManager.default.fileExists(atPath: $0.path) })
       }.value
-      if !Task.isCancelled { plan = value }
-      isWorking = false
+      if !Task.isCancelled {
+        plan = value
+        isWorking = false
+      }
     }
   }
-
-  func cancel() { task?.cancel() }
 
   func apply() {
     guard let plan, !plan.moves.isEmpty, !isWorking else { return }

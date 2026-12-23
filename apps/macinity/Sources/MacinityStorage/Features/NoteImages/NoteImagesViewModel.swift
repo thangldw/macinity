@@ -27,6 +27,7 @@ final class NoteImagesViewModel: ObservableObject {
   private let history = HistoryStore()
   private let activityLedger = ActivityLedger()
   private var task: Task<Void, Never>?
+  private var cancellation = ScanCancellation()
 
   var visible: [NoteImage] {
     let text = query.trimmingCharacters(in: .whitespaces).lowercased()
@@ -48,7 +49,7 @@ final class NoteImagesViewModel: ObservableObject {
   }
 
   private func reset() {
-    task?.cancel()
+    stop()
     result = nil
     selectedPaths = []
     summary = nil
@@ -56,25 +57,35 @@ final class NoteImagesViewModel: ObservableObject {
   }
 
   func scan() {
-    task?.cancel()
+    stop()
     isScanning = true
     summary = nil
     errorMessage = nil
     selectedPaths = []
     let root = location.url
     let finder = self.finder
+    let cancellation = ScanCancellation()
+    self.cancellation = cancellation
     ScanActivityRegistry.shared.begin()
     task = Task {
       let value = await Task.detached(priority: .utility) {
-        finder.scan(root: root, isCancelled: { Task.isCancelled })
+        finder.scan(root: root, isCancelled: { cancellation.isCancelled })
       }.value
-      if !Task.isCancelled { result = value }
-      isScanning = false
+      // A superseded scan must not touch the state of the scan that replaced it.
+      if !Task.isCancelled {
+        result = value
+        isScanning = false
+      }
       ScanActivityRegistry.shared.end()
     }
   }
 
-  func cancel() { task?.cancel() }
+  func cancel() { cancellation.cancel() }
+
+  private func stop() {
+    cancellation.cancel()
+    task?.cancel()
+  }
 
   func trashSelected() {
     let images = selectedImages

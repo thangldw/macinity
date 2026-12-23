@@ -1,3 +1,4 @@
+import AVFoundation
 import Foundation
 import XCTest
 
@@ -122,4 +123,93 @@ final class PhotoOrganizerTests: XCTestCase {
     XCTAssertEqual(PhotoOrganizer.candidates(in: base, includeSubfolders: false).map { $0.url.lastPathComponent }, ["top.jpg"])
     XCTAssertEqual(Set(PhotoOrganizer.candidates(in: base, includeSubfolders: true).map { $0.url.lastPathComponent }), ["top.jpg", "deep.jpg"])
   }
+
+  func testVideoDateTextKeepsCameraLocalTimeAndConvertsUTC() {
+    var tokyo = Calendar(identifier: .gregorian)
+    tokyo.timeZone = TimeZone(identifier: "Asia/Tokyo")!
+    XCTAssertEqual(
+      PhotoOrganizer.videoDateText(string: "2024-05-31T23:30:00+0700", date: nil, calendar: tokyo),
+      "2024-05-31T23:30:00+0700")
+    XCTAssertEqual(
+      PhotoOrganizer.videoDateText(string: "2024-05-31T23:30:00Z", date: nil, calendar: tokyo), "2024-06-01")
+    XCTAssertNil(PhotoOrganizer.videoDateText(string: nil, date: nil))
+  }
+
+  func testRealMovieRecordingDateIsRead() async throws {
+    let base = FileManager.default.temporaryDirectory.appendingPathComponent("org-\(UUID())")
+    try FileManager.default.createDirectory(at: base, withIntermediateDirectories: true)
+    defer { try? FileManager.default.removeItem(at: base) }
+    let url = base.appendingPathComponent("clip.mov")
+    let writer = try AVAssetWriter(outputURL: url, fileType: .mov)
+    let item = AVMutableMetadataItem()
+    item.identifier = .quickTimeMetadataCreationDate
+    item.dataType = kCMMetadataBaseDataType_UTF8 as String
+    item.value = "2021-03-15T10:00:00+0900" as NSString
+    writer.metadata = [item]
+    let input = AVAssetWriterInput(
+      mediaType: .video,
+      outputSettings: [AVVideoCodecKey: AVVideoCodecType.h264, AVVideoWidthKey: 64, AVVideoHeightKey: 64])
+    let adaptor = AVAssetWriterInputPixelBufferAdaptor(assetWriterInput: input, sourcePixelBufferAttributes: nil)
+    writer.add(input)
+    XCTAssertTrue(writer.startWriting())
+    writer.startSession(atSourceTime: .zero)
+    var buffer: CVPixelBuffer?
+    CVPixelBufferCreate(nil, 64, 64, kCVPixelFormatType_32BGRA, nil, &buffer)
+    XCTAssertTrue(adaptor.append(try XCTUnwrap(buffer), withPresentationTime: .zero))
+    input.markAsFinished()
+    await writer.finishWriting()
+    XCTAssertEqual(writer.status, .completed)
+
+    let list = await PhotoOrganizer.addingVideoDates(
+      PhotoOrganizer.candidates(in: base, includeSubfolders: false))
+    let plan = PhotoOrganizer.plan(candidates: list, root: base, mode: .taken, fileExists: { _ in false })
+    XCTAssertEqual(plan.moves.first?.month, "202103")
+    XCTAssertEqual(plan.moves.first?.dateSource, .metadata)
+  }
+
+  func testNothingMovesWhenUndoRecordCannotBeSaved() throws {
+    let base = FileManager.default.temporaryDirectory.appendingPathComponent("org-\(UUID())")
+    try FileManager.default.createDirectory(at: base, withIntermediateDirectories: true)
+    defer { try? FileManager.default.removeItem(at: base) }
+    let photo = base.appendingPathComponent("a.jpg"), blocker = base.appendingPathComponent("blocker")
+    try Data("1".utf8).write(to: photo)
+    try Data().write(to: blocker)  // a file where the journal folder should be
+    let item = OrganizeCandidate(url: photo, metadataDate: "2024:05:01", created: nil, modified: nil)
+    let plan = PhotoOrganizer.plan(candidates: [item], root: base, mode: .taken, fileExists: { _ in false })
+    let result = PhotoOrganizer.apply(plan: plan, root: base, journalDirectory: blocker)
+    XCTAssertEqual(result.moved, 0)
+    XCTAssertFalse(result.errors.isEmpty)
+    XCTAssertTrue(FileManager.default.fileExists(atPath: photo.path))
+  }
+
+  func testUndoRecordExistsWhileMovesAreStillRunning() throws {
+    let base = FileManager.default.temporaryDirectory.appendingPathComponent("org-\(UUID())")
+    let pics = base.appendingPathComponent("pics"), journals = base.appendingPathComponent("j")
+    try FileManager.default.createDirectory(at: pics, withIntermediateDirectories: true)
+    defer { try? FileManager.default.removeItem(at: base) }
+    let items = try ["a.jpg", "b.jpg"].map { name -> OrganizeCandidate in
+      let url = pics.appendingPathComponent(name)
+      try Data("1".utf8).write(to: url)
+      return OrganizeCandidate(url: url, metadataDate: "2024:05:01", created: nil, modified: nil)
+    }
+    let plan = PhotoOrganizer.plan(candidates: items, root: pics, mode: .taken, fileExists: { _ in false })
+    let calls = Counter()
+    let midway = Box()
+    // On the second check one file has moved; capture the record a crash here would leave behind.
+    let result = PhotoOrganizer.apply(plan: plan, root: pics, journalDirectory: journals) {
+      guard calls.next() == 2 else { return false }
+      midway.journal = PhotoOrganizer.latestJournal(in: journals)
+      return true
+    }
+    XCTAssertEqual(result.moved, 1)
+    let undone = PhotoOrganizer.undo(try XCTUnwrap(midway.journal), journalDirectory: journals)
+    XCTAssertEqual(undone.restored, 1)
+    XCTAssertEqual(Set(try FileManager.default.contentsOfDirectory(atPath: pics.path)), ["a.jpg", "b.jpg"])
+  }
 }
+
+private final class Counter: @unchecked Sendable {
+  private var value = 0
+  func next() -> Int { value += 1; return value }
+}
+private final class Box: @unchecked Sendable { var journal: OrganizeJournal? }

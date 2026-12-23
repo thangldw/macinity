@@ -104,4 +104,20 @@ final class NoteImagesTests: XCTestCase {
     XCTAssertTrue(FileManager.default.fileExists(atPath: outside.path))
     for move in result.moves { try? FileManager.default.removeItem(atPath: move.trashPath) }
   }
+
+  func testCancelReachesParallelTextRecognition() throws {
+    let root = try tempRoot()
+    defer { try? FileManager.default.removeItem(at: root) }
+    for index in 0..<40 { try writePNG(root.appendingPathComponent("p\(index).png"), text: "page \(index)") }
+    let cancellation = ScanCancellation()
+    let lock = NSLock()
+    nonisolated(unsafe) var checks = 0
+    // 40 enumeration checks pass, then cancel as the OCR workers start.
+    let result = NoteImageFinder().scan(root: root) {
+      lock.withLock { checks += 1; if checks > 45 { cancellation.cancel() } }
+      return cancellation.isCancelled
+    }
+    XCTAssertTrue(result.truncated)
+    XCTAssertLessThan(result.ocrCount, 40)
+  }
 }

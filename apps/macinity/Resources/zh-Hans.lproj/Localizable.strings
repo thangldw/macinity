@@ -1357,3 +1357,4 @@
 "Sorted %lld photos into month folders. You can undo this." = "已将 %lld 张照片整理到按月份命名的文件夹。可以撤销。";
 "Restored %lld photos to their original folders." = "已将 %lld 张照片恢复到原文件夹。";
 "Sort Photos by Month" = "按月份整理照片";
+"Videos (MOV, MP4, M4V) are sorted too, by recording date." = "视频（MOV、MP4、M4V）也会按拍摄日期整理。";

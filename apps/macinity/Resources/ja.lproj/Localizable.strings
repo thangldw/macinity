@@ -1357,3 +1357,4 @@
 "Sorted %lld photos into month folders. You can undo this." = "%lld枚の写真を月別フォルダに振り分けました。取り消せます。";
 "Restored %lld photos to their original folders." = "%lld枚の写真を元のフォルダに戻しました。";
 "Sort Photos by Month" = "写真を月別に整理";
+"Videos (MOV, MP4, M4V) are sorted too, by recording date." = "動画（MOV、MP4、M4V）も撮影日で振り分けます。";

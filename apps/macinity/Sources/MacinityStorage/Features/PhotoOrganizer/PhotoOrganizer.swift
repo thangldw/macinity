@@ -1,3 +1,4 @@
+import AVFoundation
 import Foundation
 import ImageIO
 import MacinityCore
@@ -55,9 +56,10 @@ struct OrganizeResult: Sendable {
 }
 
 enum PhotoOrganizer {
-  static let extensions: Set<String> = NoteImageRules.imageExtensions.union([
+  static let videoExtensions: Set<String> = ["mov", "mp4", "m4v"]
+  static let extensions: Set<String> = videoExtensions.union(NoteImageRules.imageExtensions.union([
     "dng", "cr2", "cr3", "nef", "arw", "raf", "orf", "rw2",
-  ])
+  ]))
 
   // MARK: Pure planning
 
@@ -143,10 +145,44 @@ enum PhotoOrganizer {
       else { continue }
       result.append(
         OrganizeCandidate(
-          url: url, metadataDate: captureDate(of: url), created: values.creationDate,
+          url: url,
+          metadataDate: videoExtensions.contains(url.pathExtension.lowercased())
+            ? nil : captureDate(of: url), created: values.creationDate,
           modified: values.contentModificationDate))
     }
     return result
+  }
+
+  /// Fills in recording dates for videos, which AVFoundation only reads asynchronously.
+  static func addingVideoDates(_ candidates: [OrganizeCandidate]) async -> [OrganizeCandidate] {
+    var result: [OrganizeCandidate] = []
+    result.reserveCapacity(candidates.count)
+    for candidate in candidates {
+      guard !Task.isCancelled, candidate.metadataDate == nil,
+        videoExtensions.contains(candidate.url.pathExtension.lowercased())
+      else { result.append(candidate); continue }
+      result.append(
+        OrganizeCandidate(
+          url: candidate.url, metadataDate: await videoCaptureDate(of: candidate.url),
+          created: candidate.created, modified: candidate.modified))
+    }
+    return result
+  }
+
+  static func videoCaptureDate(of url: URL) async -> String? {
+    guard let item = try? await AVURLAsset(url: url).load(.creationDate) else { return nil }
+    let text = try? await item.load(.stringValue)
+    let date = try? await item.load(.dateValue)
+    return videoDateText(string: text, date: date)
+  }
+
+  /// Text with its own offset is the camera's local time and is used as written. UTC text (`Z`)
+  /// or a bare date is converted to this Mac's time zone first.
+  static func videoDateText(string: String?, date: Date?, calendar: Calendar = .current) -> String? {
+    if let string, !string.hasSuffix("Z"), string.contains("T") { return string }
+    guard let date = date ?? string.flatMap({ ISO8601DateFormatter().date(from: $0) }) else { return string }
+    let parts = calendar.dateComponents([.year, .month, .day], from: date)
+    return String(format: "%04d-%02d-%02d", parts.year ?? 0, parts.month ?? 0, parts.day ?? 0)
   }
 
   static func captureDate(of url: URL) -> String? {
@@ -173,6 +209,22 @@ enum PhotoOrganizer {
     let resolvedRoot = root.resolvingSymlinksInPath().standardizedFileURL
     var journal = OrganizeJournal(id: UUID(), root: resolvedRoot.path, createdAt: Date(), entries: [], createdDirectories: [])
     var errors: [String] = []
+    guard !plan.moves.isEmpty else { return OrganizeResult(moved: 0, errors: [], journalID: nil) }
+    // The full intent is on disk before the first move, so a crash or quit part-way can still be
+    // undone (undo skips files that never moved). Without an undo record, nothing is moved.
+    var intent = journal
+    intent.entries = plan.moves.map {
+      .init(
+        from: resolvedPath($0.source, from: root, to: resolvedRoot),
+        to: resolvedPath($0.destination, from: root, to: resolvedRoot))
+    }
+    intent.createdDirectories = Set(plan.moves.map { $0.destination.deletingLastPathComponent() })
+      .map { resolvedPath($0, from: root, to: resolvedRoot) }
+      .filter { !manager.fileExists(atPath: $0) }
+    do { try save(intent, in: journalDirectory) } catch {
+      return OrganizeResult(
+        moved: 0, errors: ["Undo record could not be saved: \(error.localizedDescription)"], journalID: nil)
+    }
     for move in plan.moves {
       if isCancelled() { break }
       do {
@@ -191,15 +243,28 @@ enum PhotoOrganizer {
         journal.entries.append(.init(from: source.path, to: destination.path))
       } catch { errors.append("\(move.source.lastPathComponent): \(error.localizedDescription)") }
     }
-    guard !journal.entries.isEmpty else { return OrganizeResult(moved: 0, errors: errors, journalID: nil) }
-    do {
-      try manager.createDirectory(at: journalDirectory, withIntermediateDirectories: true)
-      let encoder = JSONEncoder()
-      encoder.dateEncodingStrategy = .iso8601
-      try encoder.encode(journal).write(
-        to: journalDirectory.appendingPathComponent("\(journal.id.uuidString).json"), options: .atomic)
-    } catch { errors.append("Undo record could not be saved: \(error.localizedDescription)") }
+    let file = journalDirectory.appendingPathComponent("\(journal.id.uuidString).json")
+    guard !journal.entries.isEmpty else {
+      try? manager.removeItem(at: file)
+      return OrganizeResult(moved: 0, errors: errors, journalID: nil)
+    }
+    do { try save(journal, in: journalDirectory) } catch {
+      errors.append("Undo record could not be updated: \(error.localizedDescription)")
+    }
     return OrganizeResult(moved: journal.entries.count, errors: errors, journalID: journal.id)
+  }
+
+  private static func resolvedPath(_ url: URL, from root: URL, to resolvedRoot: URL) -> String {
+    let path = url.standardizedFileURL.path, prefix = root.standardizedFileURL.path
+    return path.hasPrefix(prefix + "/") ? resolvedRoot.path + path.dropFirst(prefix.count) : path
+  }
+
+  private static func save(_ journal: OrganizeJournal, in directory: URL) throws {
+    try FileManager().createDirectory(at: directory, withIntermediateDirectories: true)
+    let encoder = JSONEncoder()
+    encoder.dateEncodingStrategy = .iso8601
+    try encoder.encode(journal).write(
+      to: directory.appendingPathComponent("\(journal.id.uuidString).json"), options: .atomic)
   }
 
   static func latestJournal(in directory: URL = journalDirectory()) -> OrganizeJournal? {
