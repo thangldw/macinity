@@ -82,6 +82,8 @@ struct BatteryHistoryView: View {
 }
 
 struct SystemBatteryHealthView: View {
+  var records: [HealthRecord] = []
+  @State private var cycles: Int?
   @State private var report: BatteryHealthReport?
   @State private var loading = false
   @State private var failed = false
@@ -103,6 +105,7 @@ struct SystemBatteryHealthView: View {
             ?? L10n.text("Unavailable"))
         Text(report.observedAt.formatted(date: .abbreviated, time: .shortened)).font(.caption)
           .foregroundStyle(.secondary)
+        adviceCard(report)
       }
       Text(
         L10n.text(
@@ -115,6 +118,7 @@ struct SystemBatteryHealthView: View {
         loading = true
         failed = false
         report = nil
+        cycles = BatteryDetails.read().cycles
         let work = Task.detached(priority: .utility) { try BatteryHealthReport.read() }
         do {
           let result = try await withTaskCancellationHandler(
@@ -124,6 +128,31 @@ struct SystemBatteryHealthView: View {
         } catch { if !Task.isCancelled { failed = true } }
         loading = false
       }
+  }
+  @ViewBuilder
+  private func adviceCard(_ report: BatteryHealthReport) -> some View {
+    let advice = BatteryAdvisor.advise(
+      maximumCapacity: report.maximumCapacity, cycles: cycles, condition: report.condition,
+      intervals: BatteryHistoryAnalysis.intervals(records))
+    Divider()
+    VStack(alignment: .leading, spacing: 8) {
+      Label(
+        L10n.text(advice.summary),
+        systemImage: advice.verdict == .good
+          ? "checkmark.seal.fill"
+          : advice.verdict == .service ? "exclamationmark.triangle.fill" : "info.circle.fill"
+      ).font(.headline)
+      if let cycles {
+        LabeledContent(L10n.text("Charge cycles"), value: cycles.formatted())
+      }
+      ForEach(advice.findings) { finding in
+        VStack(alignment: .leading, spacing: 2) {
+          Text(L10n.text(finding.title)).font(.callout.bold())
+          Text(L10n.text(finding.detail)).font(.caption).foregroundStyle(.secondary)
+            .fixedSize(horizontal: false, vertical: true)
+        }
+      }
+    }
   }
   private func condition(_ value: String?) -> String {
     switch value {

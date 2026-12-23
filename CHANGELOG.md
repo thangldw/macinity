@@ -2,6 +2,10 @@
 
 ## English
 
+### Unreleased
+
+Not built or published. File Utilities gains Large Files: find big files you have not opened for a while in Downloads, Documents, Desktop or Movies and move chosen ones to the Trash (restorable). File Utilities also gains Sort Photos by Month: moves photos into YYYYMM folders by date taken (falling back to date created) or by date created, with a preview, no overwriting and one-step undo. It also gains Notes & Screenshots: finds screenshots, photos of text (read on this Mac with on-device text recognition), exact copies and damaged images in a folder, lets you search the recognised text, and moves chosen files to the Trash. Battery & Thermal adds a plain-language battery verdict from macOS health, charge cycles and recorded charging history.
+
 ### Macinity 3.3.0 — 2026-12-22
 
 Ad-hoc signed, not notarized. Quick Clean can now free space immediately (permanently delete only what Macinity itself moved to the Trash, after confirmation) and covers more developer caches. New Disk Guardian explains what fills the disk, including cloud-mirror folders, purgeable space, local Time Machine snapshots and container VM disks, can make iCloud Drive files online-only, and shows a menu-bar badge when space runs low. Wi-Fi gets plain-language findings, failing-layer diagnosis and an opt-in quality history. Smart Diagnostics gains an opt-in "slowness over time" log. A read-only Security screen reports FileVault, Gatekeeper, SIP, firewall and pending updates. Cleanup has a dry run, and Disk Guardian and the dry run can export Markdown reports with personal paths and cloud account names removed. Recording features are off until enabled, local only, and bounded to 7 days.
@@ -28,6 +32,10 @@ Tests, source/locale checks, universal packaging and exact release artifact veri
 
 ## Tiếng Việt
 
+### Chưa phát hành
+
+Chưa build hay công bố. Tiện ích tệp có thêm Tệp lớn: tìm tệp lớn lâu chưa mở trong Downloads, Documents, Desktop hoặc Movies và chuyển tệp được chọn vào Thùng rác (khôi phục được). Tiện ích tệp còn có Sắp xếp ảnh theo tháng: chuyển ảnh vào thư mục YYYYMM theo ngày chụp (không có thì ngày tạo) hoặc theo ngày tạo, có xem trước, không ghi đè và hoàn tác một bước. Cũng có Ghi chú & ảnh chụp màn hình: tìm ảnh chụp màn hình, ảnh chụp chữ (đọc chữ ngay trên máy), bản sao y hệt và ảnh hỏng trong một thư mục, cho tìm theo chữ nhận được và chuyển tệp chọn vào Thùng rác. Pin & Nhiệt có thêm đánh giá pin bằng ngôn ngữ dễ hiểu từ sức khỏe macOS, số chu kỳ sạc và lịch sử sạc đã ghi.
+
 ### Macinity 3.3.0 — 2026-12-22
 
 Ký ad-hoc, chưa notarized. Dọn nhanh giờ có thể giải phóng dung lượng ngay (chỉ xóa hẳn những gì chính Macinity đã chuyển vào Trash, sau khi xác nhận) và bao phủ thêm cache lập trình. Disk Guardian mới giải thích thứ đang chiếm ổ đĩa — thư mục đồng bộ cloud, dung lượng purgeable, bản chụp Time Machine cục bộ, đĩa ảo container — có thể chuyển tệp iCloud Drive sang chỉ-trên-iCloud và hiện huy hiệu trên menu bar khi sắp hết chỗ. Wi-Fi có diễn giải dễ hiểu, xác định tầng mạng bị lỗi và lịch sử chất lượng tùy chọn. Smart Diagnostics thêm nhật ký "máy chậm theo thời gian" tùy chọn. Màn hình Bảo mật chỉ-đọc báo FileVault, Gatekeeper, SIP, tường lửa và bản cập nhật đang chờ. Dọn dẹp có chạy thử, và Disk Guardian cùng chạy thử có thể xuất báo cáo Markdown đã ẩn đường dẫn cá nhân và tên tài khoản cloud. Các tính năng ghi nhật ký mặc định tắt, chỉ lưu cục bộ, giữ tối đa 7 ngày.
@@ -53,6 +61,10 @@ Bundle ID/executable/module/thư mục dữ liệu hiện có giữ tương thí
 [Readiness](docs/production/RELEASE-READINESS.md) ghi tests/source/locale/universal/artifact checks. Foreground profiling/IntelmacOS 13Ethernet vật lý/full VoiceOver/Japanese copy/OS notification chưa proof. Resource deviations cũ không proofpackage mới. Release Macinity cũ giữ trong [GitHubhistory](https://github.com/thangldw/macinity/releases).
 
 ## 日本語
+
+### 未リリース
+
+未ビルド・未公開。ファイルユーティリティに「大きなファイル」を追加：Downloads、Documents、Desktop、Moviesで長く開いていない大きなファイルを探し、選んだものをゴミ箱へ移動します（復元可能）。ファイルユーティリティには「写真を月別に整理」も追加：撮影日（なければ作成日）または作成日でYYYYMMフォルダに移動し、プレビュー、上書きなし、1手で取り消しに対応します。さらに「メモとスクリーンショット」も追加：フォルダ内のスクリーンショット、文字の写真（端末内の文字認識で読み取り）、完全に同一のコピー、破損画像を探し、認識した文字で検索でき、選んだファイルをゴミ箱へ移動します。バッテリー＆温度には、macOSのヘルス情報、充電サイクル数、記録した充電履歴に基づく平易なバッテリー判定を追加。
 
 ### Macinity 3.3.0 — 2026-12-22
 

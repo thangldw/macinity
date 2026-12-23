@@ -23,7 +23,7 @@ struct BatteryThermalView: View {
               title: L10n.text("Thermal state"), sample: hardware.reading.thermal,
               format: thermalLabel, maximumAge: 6)
           }.macinitySurface()
-          SystemBatteryHealthView()
+          SystemBatteryHealthView(records: model.health.archive.records)
           BatteryHistoryView(model: model.health)
           if let battery = hardware.reading.battery.value {
             VStack(alignment: .leading, spacing: 14) {
