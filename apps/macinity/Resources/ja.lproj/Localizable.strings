@@ -1397,3 +1397,10 @@
 "Disk space looks good" = "空き容量は十分です";
 "Pick something below whenever you like." = "必要なときに下から選んでください。";
 "%@ free of %@" = "%2$@中%1$@が空き";
+"Choose what gets cleaned" = "掃除する項目を選ぶ";
+"ready to clean from caches, logs and build leftovers" = "キャッシュ、ログ、ビルドの残りから掃除できます";
+"Nothing to clean right now" = "今は掃除するものがありません";
+"Clean now" = "今すぐ掃除";
+"Free %@ now" = "今すぐ%@を解放";
+"See what will be cleaned" = "掃除される内容を見る";
+"Scan again" = "もう一度スキャン";

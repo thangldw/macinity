@@ -1397,3 +1397,10 @@
 "Disk space looks good" = "磁盘空间充足";
 "Pick something below whenever you like." = "需要时从下面选择。";
 "%@ free of %@" = "可用 %1$@，共 %2$@";
+"Choose what gets cleaned" = "选择要清理的项目";
+"ready to clean from caches, logs and build leftovers" = "可从缓存、日志和构建残留中清理";
+"Nothing to clean right now" = "目前没有可清理的内容";
+"Clean now" = "立即清理";
+"Free %@ now" = "立即释放 %@";
+"See what will be cleaned" = "查看将清理的内容";
+"Scan again" = "重新扫描";

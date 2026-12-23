@@ -1488,3 +1488,10 @@
 "Disk space looks good" = "Ổ đĩa còn thoải mái";
 "Pick something below whenever you like." = "Chọn một việc bên dưới khi bạn cần.";
 "%@ free of %@" = "Còn trống %@ / %@";
+"Choose what gets cleaned" = "Chọn mục sẽ dọn";
+"ready to clean from caches, logs and build leftovers" = "có thể dọn từ cache, log và dữ liệu build";
+"Nothing to clean right now" = "Hiện không có gì cần dọn";
+"Clean now" = "Dọn ngay";
+"Free %@ now" = "Giải phóng %@ ngay";
+"See what will be cleaned" = "Xem sẽ dọn những gì";
+"Scan again" = "Quét lại";

@@ -1492,3 +1492,10 @@
 "Disk space looks good" = "Disk space looks good";
 "Pick something below whenever you like." = "Pick something below whenever you like.";
 "%@ free of %@" = "%@ free of %@";
+"Choose what gets cleaned" = "Choose what gets cleaned";
+"ready to clean from caches, logs and build leftovers" = "ready to clean from caches, logs and build leftovers";
+"Nothing to clean right now" = "Nothing to clean right now";
+"Clean now" = "Clean now";
+"Free %@ now" = "Free %@ now";
+"See what will be cleaned" = "See what will be cleaned";
+"Scan again" = "Scan again";
