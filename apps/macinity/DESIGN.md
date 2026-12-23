@@ -34,7 +34,7 @@ HealthCheckup turns readings into one sentence, one state and one next step per 
 
 ### Liquid Glass — December 23, 2026
 
-On macOS 26 and later, glass is limited to the layer that floats above content: the system sidebar, page tabs, search field and main buttons. Pages scroll beneath the tabs with a soft edge. Cards, tables and charts stay opaque. The selected tab is a solid #3F57D1 fill, because tinted glass turns grey in inactive windows and hides white text. Earlier macOS versions draw the flat look. Use the helpers in MacinityCore/MacinityGlass.swift instead of calling the glass APIs directly. Root tint is the accent, so secondary button text stays readable in dark mode; main buttons set the action fill themselves. scripts/stamp_sdk.sh records the build SDK in the binary; without it macOS keeps the old window style.
+On macOS 26 and later, glass is limited to the layer that floats above content: the system sidebar, page tabs, search field and main buttons. The title and tabs sit on the page colour, so scrolled text never shows through them. Cards, tables and charts stay opaque. The selected tab is a solid #3F57D1 fill, because tinted glass turns grey in inactive windows and hides white text. Earlier macOS versions draw the flat look. Use the helpers in MacinityCore/MacinityGlass.swift instead of calling the glass APIs directly. Root tint is the accent, so secondary button text stays readable in dark mode; main buttons set the action fill themselves. scripts/stamp_sdk.sh records the build SDK in the binary; without it macOS keeps the old window style.
 
 ### Blue restyle — December 18, 2026
 
@@ -137,7 +137,7 @@ HealthCheckup biến số liệu thành một câu, một trạng thái và mộ
 
 ### Liquid Glass — 23/12/2026
 
-Từ macOS 26, chất liệu kính chỉ dùng cho lớp nổi trên nội dung: thanh bên của hệ thống, tab trang, ô tìm kiếm và nút chính. Nội dung cuộn bên dưới hàng tab với mép mờ. Thẻ, bảng và biểu đồ giữ nền đặc. Tab đang chọn tô đặc #3F57D1, vì kính nhuộm màu chuyển xám khi cửa sổ không hoạt động và làm mất chữ trắng. macOS cũ hơn dùng giao diện phẳng. Dùng các hàm trong MacinityCore/MacinityGlass.swift, không gọi thẳng API kính. Tint gốc là màu nhấn để chữ trên nút phụ dễ đọc ở chế độ tối; nút chính tự đặt màu nền. scripts/stamp_sdk.sh ghi SDK đã build vào file chạy; thiếu bước này macOS giữ kiểu cửa sổ cũ.
+Từ macOS 26, chất liệu kính chỉ dùng cho lớp nổi trên nội dung: thanh bên của hệ thống, tab trang, ô tìm kiếm và nút chính. Tiêu đề và hàng tab nằm trên nền màu của trang, nên chữ cuộn qua không lộ ra. Thẻ, bảng và biểu đồ giữ nền đặc. Tab đang chọn tô đặc #3F57D1, vì kính nhuộm màu chuyển xám khi cửa sổ không hoạt động và làm mất chữ trắng. macOS cũ hơn dùng giao diện phẳng. Dùng các hàm trong MacinityCore/MacinityGlass.swift, không gọi thẳng API kính. Tint gốc là màu nhấn để chữ trên nút phụ dễ đọc ở chế độ tối; nút chính tự đặt màu nền. scripts/stamp_sdk.sh ghi SDK đã build vào file chạy; thiếu bước này macOS giữ kiểu cửa sổ cũ.
 
 ### Đổi sang tông xanh dương — 18/12/2026
 

@@ -1,12 +1,12 @@
-# Macinity 3.6.1
+# Macinity 3.6.2
 
 ## English
 
-Macinity 3.6.1 unifies monitoring and utilities in a native Mac workspace. Developed by [thangldw](https://thangldw.github.io/) & Codex.
+Macinity 3.6.2 unifies monitoring and utilities in a native Mac workspace. Developed by [thangldw](https://thangldw.github.io/) & Codex.
 
-- New in 3.6.1: storage, change tracking, reports and notifications no longer show Vietnamese text in English, Japanese or Chinese, the white strip behind the tabs of inactive windows is gone, and the app no longer opens in a plainer window without the sidebar button after a session that ended with its window closed.
+- New in 3.6.2: page text no longer shows through the title and tabs while scrolling (a fault in 3.6.1). Since 3.6.1, storage, change tracking, reports and notifications no longer show Vietnamese text in English, Japanese or Chinese, the white strip behind the tabs of inactive windows is gone, and the app no longer opens in a plainer window without the sidebar button after a session that ended with its window closed.
 - Health Check: Mac Health opens on one page that says whether the Mac is all right and gives one sentence and one next step for disk space, protection, speed, temperature and battery. Anything that could not be read is shown as unknown, never as fine. Security, Wi-Fi advice and slowness history are now fully translated.
-- Liquid Glass on macOS 26 and later. The sidebar, page tabs, search field and main buttons use the system glass, and pages scroll beneath the tabs. Cards stay solid so text is easy to read. Older macOS versions keep the previous look.
+- Liquid Glass on macOS 26 and later. The sidebar, page tabs, search field and main buttons use the system glass. Cards stay solid so text is easy to read. Older macOS versions keep the previous look.
 - Friendlier design: the sidebar has six areas (Home, Clean & Organize, Mac Health, What's Running, Network & Devices, Toolbox), Home says how the Mac is doing in everyday words and offers common tasks, and Storage opens on a one-button cleanup.
 - Duplicate Files, photo review and Storage Analyzer use the same folder menu. Duplicate Files and photo review skip files stored only in the cloud, hidden folders and app data in ~/Library, and Stop now really stops a duplicate scan.
 - Large Files, Notes & Screenshots and Sort Photos by Month work on any folder you choose, including external disks. System, app and library-package folders are refused, and files stored only in the cloud are skipped rather than downloaded. If macOS fails to read text in images, the app now says so instead of treating them as having no text.
@@ -22,11 +22,11 @@ Current GUI performance, full VoiceOver, physical Intel/macOS 13, active Etherne
 
 ## Tiếng Việt
 
-Macinity 3.6.1 hợp nhất giám sát và tiện ích trong không gian quản lý Mac native. Phát triển bởi [thangldw](https://thangldw.github.io/) & Codex.
+Macinity 3.6.2 hợp nhất giám sát và tiện ích trong không gian quản lý Mac native. Phát triển bởi [thangldw](https://thangldw.github.io/) & Codex.
 
-- Mới trong 3.6.1: phần dung lượng, theo dõi thay đổi, báo cáo và thông báo không còn lẫn tiếng Việt khi dùng tiếng Anh, Nhật hoặc Trung; hết dải trắng sau hàng tab ở cửa sổ không hoạt động; app không còn mở ra cửa sổ rút gọn thiếu nút thanh bên sau phiên trước đã đóng cửa sổ.
+- Mới trong 3.6.2: chữ trong trang không còn lộ qua tiêu đề và hàng tab khi cuộn (lỗi của 3.6.1). Từ 3.6.1, phần dung lượng, theo dõi thay đổi, báo cáo và thông báo không còn lẫn tiếng Việt khi dùng tiếng Anh, Nhật hoặc Trung; hết dải trắng sau hàng tab ở cửa sổ không hoạt động; app không còn mở ra cửa sổ rút gọn thiếu nút thanh bên sau phiên trước đã đóng cửa sổ.
 - Khám tổng quát: Sức khỏe máy mở ra một trang cho biết máy có ổn không, mỗi mục (dung lượng ổ đĩa, bảo vệ, tốc độ, nhiệt độ, pin) có một câu trả lời và một việc nên làm. Mục nào không đọc được thì ghi là chưa rõ, không coi là ổn. Trang Bảo mật, tư vấn Wi-Fi và lịch sử máy chậm đã được dịch đầy đủ.
-- Liquid Glass trên macOS 26 trở lên. Thanh bên, tab trang, ô tìm kiếm và nút chính dùng chất liệu kính của hệ thống, nội dung cuộn bên dưới hàng tab. Thẻ nội dung vẫn có nền đặc để dễ đọc. macOS cũ hơn giữ giao diện trước đây.
+- Liquid Glass trên macOS 26 trở lên. Thanh bên, tab trang, ô tìm kiếm và nút chính dùng chất liệu kính của hệ thống. Thẻ nội dung vẫn có nền đặc để dễ đọc. macOS cũ hơn giữ giao diện trước đây.
 - Giao diện thân thiện hơn: thanh bên còn sáu khu vực (Trang chủ, Dọn dẹp & sắp xếp, Sức khỏe máy, Đang chạy gì, Mạng & thiết bị, Hộp công cụ), Trang chủ nói tình trạng máy bằng lời dễ hiểu và đưa ra các việc hay làm, còn Dung lượng mở ra màn dọn dẹp một nút bấm.
 - Tệp trùng lặp, duyệt ảnh giống nhau và Phân tích dung lượng dùng chung menu chọn thư mục. Tệp trùng lặp và duyệt ảnh bỏ qua file chỉ có trên đám mây, thư mục ẩn và dữ liệu ứng dụng trong ~/Library; nút Dừng giờ dừng hẳn việc quét tệp trùng.
 - Tệp lớn, Ghi chú & ảnh chụp màn hình và Sắp xếp ảnh theo tháng dùng được với thư mục bất kỳ bạn chọn, kể cả ổ ngoài. Thư mục hệ thống, ứng dụng và gói thư viện bị từ chối; file chỉ lưu trên đám mây được bỏ qua, không tải về. Nếu macOS không đọc được chữ trong ảnh, app sẽ báo thay vì coi như ảnh không có chữ.
@@ -42,11 +42,11 @@ Hiệu năng GUI hiện tại, VoiceOver đầy đủ, Intel/macOS 13 thật, Et
 
 ## 日本語
 
-Macinity 3.6.1は監視と各ツールをMac管理用のnative workspaceに統合します。[thangldw](https://thangldw.github.io/) & Codexが開発しました。
+Macinity 3.6.2は監視と各ツールをMac管理用のnative workspaceに統合します。[thangldw](https://thangldw.github.io/) & Codexが開発しました。
 
-- 3.6.1の新機能：英語・日本語・中国語で、ストレージ、変更の追跡、レポート、通知にベトナム語が混ざらなくなりました。非アクティブなウィンドウのタブの後ろに出ていた白い帯も解消しました。ウィンドウを閉じて終了した後の起動で、サイドバーボタンのない簡易ウィンドウが開く問題も修正しました。
+- 3.6.2の新機能：スクロール中にページの文字がタイトルとタブに透けて重なる問題（3.6.1の不具合）を修正しました。3.6.1からは、英語・日本語・中国語で、ストレージ、変更の追跡、レポート、通知にベトナム語が混ざらなくなりました。非アクティブなウィンドウのタブの後ろに出ていた白い帯も解消しました。ウィンドウを閉じて終了した後の起動で、サイドバーボタンのない簡易ウィンドウが開く問題も修正しました。
 - 健康チェック：「Macの健康」を開くと、Macが大丈夫かどうかを1ページで示し、ディスク容量、保護、速度、温度、バッテリーごとに一文の答えと次の操作を表示します。読み取れない項目は「不明」とし、正常とは扱いません。セキュリティ、Wi-Fiのアドバイス、動作が遅い時間の履歴をすべて翻訳しました。
-- macOS 26以降でLiquid Glassに対応。サイドバー、ページタブ、検索欄、主要ボタンがシステムのガラス素材になり、ページはタブの下をスクロールします。カードは読みやすさのため不透明のままです。それより古いmacOSでは従来の外観を維持します。
+- macOS 26以降でLiquid Glassに対応。サイドバー、ページタブ、検索欄、主要ボタンがシステムのガラス素材になります。カードは読みやすさのため不透明のままです。それより古いmacOSでは従来の外観を維持します。
 - 親しみやすいデザイン：サイドバーは6つのエリアになり、ホームはMacの状態を平易な言葉で伝えてよく使う操作を表示し、ストレージはワンボタンの掃除画面で開きます。
 - 重複ファイル、写真の確認、容量分析で同じフォルダメニューを使えます。重複ファイルと写真の確認は、クラウドのみのファイル、隠しフォルダ、~/Library内のアプリデータをスキップし、「停止」で重複スキャンが確実に止まります。
 - 「大きなファイル」「メモとスクリーンショット」「写真を月別に整理」で、外付けディスクを含む任意のフォルダを選べます。システム、アプリ、ライブラリパッケージのフォルダは選択できず、クラウドにのみ保存されたファイルはダウンロードせずスキップします。macOSが画像の文字を読み取れなかった場合は、文字なしと扱わずに通知します。

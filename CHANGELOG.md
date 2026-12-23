@@ -2,6 +2,10 @@
 
 ## English
 
+### Macinity 3.6.2 — 2026-12-23
+
+Ad-hoc signed, not notarized. Fixes page text showing through the title and tabs while scrolling on macOS 26 and later, introduced in 3.6.1. The title and tabs now sit on the page colour.
+
 ### Macinity 3.6.1 — 2026-12-23
 
 Ad-hoc signed, not notarized. Status messages, notes, reports and notifications in the storage and change modules are translated to English, Japanese and Chinese instead of showing Vietnamese, and the localization lint now checks them. Inactive windows no longer show a white strip behind the tabs. The app ignores saved window state, so a session that ended with no window no longer makes later launches use the fallback window.
@@ -60,6 +64,10 @@ Tests, source/locale checks, universal packaging and exact release artifact veri
 
 ## Tiếng Việt
 
+### Macinity 3.6.2 — 2026-12-23
+
+Ký ad-hoc, chưa notarized. Sửa lỗi chữ trong trang lộ qua tiêu đề và hàng tab khi cuộn trên macOS 26 trở lên, phát sinh từ 3.6.1. Tiêu đề và hàng tab nay nằm trên nền màu của trang.
+
 ### Macinity 3.6.1 — 2026-12-23
 
 Ký ad-hoc, chưa notarized. Trạng thái, ghi chú, báo cáo và thông báo ở phần dung lượng và theo dõi thay đổi đã có bản tiếng Anh, Nhật, Trung thay vì hiện tiếng Việt; bộ kiểm tra bản dịch nay quét cả các câu này. Cửa sổ không hoạt động không còn dải trắng sau hàng tab. App bỏ qua trạng thái cửa sổ đã lưu, nên phiên kết thúc khi không có cửa sổ không còn khiến các lần mở sau dùng cửa sổ dự phòng.
@@ -117,6 +125,10 @@ Bundle ID/executable/module/thư mục dữ liệu hiện có giữ tương thí
 [Readiness](docs/production/RELEASE-READINESS.md) ghi tests/source/locale/universal/artifact checks. Foreground profiling/IntelmacOS 13Ethernet vật lý/full VoiceOver/Japanese copy/OS notification chưa proof. Resource deviations cũ không proofpackage mới. Release Macinity cũ giữ trong [GitHubhistory](https://github.com/thangldw/macinity/releases).
 
 ## 日本語
+
+### Macinity 3.6.2 — 2026-12-23
+
+Ad-hoc署名、未notarized。macOS 26以降で、スクロール中にページの文字がタイトルとタブに透けて重なる3.6.1の不具合を修正しました。タイトルとタブの背後をページの色にしました。
 
 ### Macinity 3.6.1 — 2026-12-23
 

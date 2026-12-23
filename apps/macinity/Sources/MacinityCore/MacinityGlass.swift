@@ -49,12 +49,18 @@ extension View {
     }
   }
 
-  /// Pins a bar above the content; on macOS 26 the content scrolls underneath it.
+  /// Pins a bar above the content; on macOS 26 the content stops at the bar.
   @ViewBuilder
   public func macinityTopBar<Bar: View>(@ViewBuilder _ bar: () -> Bar) -> some View {
     if #available(macOS 26.0, *) {
-      safeAreaBar(edge: .top, spacing: 0, content: bar)
-        .scrollEdgeEffectStyle(.soft, for: .top)
+      // The page colour sits behind the bar and the title above it: glass alone let large text
+      // scroll visibly through both. The frame keeps that backing on pages without tabs.
+      safeAreaBar(edge: .top, spacing: 0) {
+        VStack(spacing: 0) { bar() }
+          .frame(maxWidth: .infinity)
+          .background(MacinityTheme.canvas, ignoresSafeAreaEdges: .top)
+      }
+      .scrollEdgeEffectStyle(.soft, for: .top)
     } else {
       VStack(spacing: 0) {
         bar()
