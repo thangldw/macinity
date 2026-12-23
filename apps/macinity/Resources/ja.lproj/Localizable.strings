@@ -1324,3 +1324,15 @@
 "The battery has used most of its rated charge cycles." = "バッテリーは定格の充電サイクルの大半を使用しました。";
 "The Mac sits fully charged on power most of the time" = "Macがほとんどの時間、満充電のまま電源に接続されています";
 "Staying at 100% ages a battery faster. Turn on Optimized Battery Charging in System Settings → Battery, or unplug now and then." = "100%のまま維持するとバッテリーの劣化が早まります。システム設定 → バッテリーで「バッテリー充電の最適化」をオンにするか、ときどき電源を抜いてください。";
+
+"Screenshots" = "スクリーンショット";
+"Photos of text" = "文字の写真";
+"Exact copies" = "完全に同一のコピー";
+"Damaged or partial" = "破損または不完全";
+"Finds screenshots, photos of text (notes, receipts, whiteboards), exact copies and damaged images. Text is read on this Mac only and kept in memory while you review. Nothing is deleted: chosen files go to the Trash and can be restored." = "スクリーンショット、文字の写真（メモ、レシート、ホワイトボード）、完全に同一のコピー、破損した画像を探します。文字の読み取りはこのMac上でのみ行われ、確認中はメモリ内にのみ保持されます。削除はされません。選んだファイルはゴミ箱へ移動され、復元できます。";
+"All" = "すべて";
+"Search text in images" = "画像内の文字を検索";
+"No images match." = "一致する画像はありません。";
+"%lld images checked." = "%lld枚の画像を確認しました。";
+"Same as %@" = "%@と同一";
+"Notes & Screenshots" = "メモとスクリーンショット";

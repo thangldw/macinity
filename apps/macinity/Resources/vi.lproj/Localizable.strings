@@ -1415,3 +1415,15 @@
 "The battery has used most of its rated charge cycles." = "Pin đã dùng gần hết số chu kỳ sạc định mức.";
 "The Mac sits fully charged on power most of the time" = "Máy phần lớn thời gian cắm sạc ở mức đầy";
 "Staying at 100% ages a battery faster. Turn on Optimized Battery Charging in System Settings → Battery, or unplug now and then." = "Để pin ở 100% làm pin chai nhanh hơn. Hãy bật Sạc pin tối ưu trong Cài đặt hệ thống → Pin, hoặc thỉnh thoảng rút sạc.";
+
+"Screenshots" = "Ảnh chụp màn hình";
+"Photos of text" = "Ảnh chụp chữ";
+"Exact copies" = "Bản sao y hệt";
+"Damaged or partial" = "Hỏng hoặc chép dở";
+"Finds screenshots, photos of text (notes, receipts, whiteboards), exact copies and damaged images. Text is read on this Mac only and kept in memory while you review. Nothing is deleted: chosen files go to the Trash and can be restored." = "Tìm ảnh chụp màn hình, ảnh chụp chữ (ghi chú, hóa đơn, bảng trắng), bản sao y hệt và ảnh hỏng. Chữ chỉ được đọc trên máy này và giữ trong bộ nhớ khi bạn xem lại. Không có gì bị xóa: tệp được chọn chỉ chuyển vào Thùng rác và khôi phục được.";
+"All" = "Tất cả";
+"Search text in images" = "Tìm chữ trong ảnh";
+"No images match." = "Không có ảnh nào khớp.";
+"%lld images checked." = "Đã kiểm tra %lld ảnh.";
+"Same as %@" = "Giống hệt %@";
+"Notes & Screenshots" = "Ghi chú & ảnh chụp màn hình";

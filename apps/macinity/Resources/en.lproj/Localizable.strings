@@ -1419,3 +1419,15 @@
 "The battery has used most of its rated charge cycles." = "The battery has used most of its rated charge cycles.";
 "The Mac sits fully charged on power most of the time" = "The Mac sits fully charged on power most of the time";
 "Staying at 100% ages a battery faster. Turn on Optimized Battery Charging in System Settings → Battery, or unplug now and then." = "Staying at 100% ages a battery faster. Turn on Optimized Battery Charging in System Settings → Battery, or unplug now and then.";
+
+"Screenshots" = "Screenshots";
+"Photos of text" = "Photos of text";
+"Exact copies" = "Exact copies";
+"Damaged or partial" = "Damaged or partial";
+"Finds screenshots, photos of text (notes, receipts, whiteboards), exact copies and damaged images. Text is read on this Mac only and kept in memory while you review. Nothing is deleted: chosen files go to the Trash and can be restored." = "Finds screenshots, photos of text (notes, receipts, whiteboards), exact copies and damaged images. Text is read on this Mac only and kept in memory while you review. Nothing is deleted: chosen files go to the Trash and can be restored.";
+"All" = "All";
+"Search text in images" = "Search text in images";
+"No images match." = "No images match.";
+"%lld images checked." = "%lld images checked.";
+"Same as %@" = "Same as %@";
+"Notes & Screenshots" = "Notes & Screenshots";

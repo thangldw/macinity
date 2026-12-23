@@ -1324,3 +1324,15 @@
 "The battery has used most of its rated charge cycles." = "电池已用掉大部分额定充电循环次数。";
 "The Mac sits fully charged on power most of the time" = "Mac 大部分时间都满电接着电源";
 "Staying at 100% ages a battery faster. Turn on Optimized Battery Charging in System Settings → Battery, or unplug now and then." = "长时间保持 100% 会加速电池老化。请在“系统设置 → 电池”中开启“优化电池充电”，或偶尔拔下电源。";
+
+"Screenshots" = "屏幕截图";
+"Photos of text" = "文字照片";
+"Exact copies" = "完全相同的副本";
+"Damaged or partial" = "损坏或不完整";
+"Finds screenshots, photos of text (notes, receipts, whiteboards), exact copies and damaged images. Text is read on this Mac only and kept in memory while you review. Nothing is deleted: chosen files go to the Trash and can be restored." = "查找屏幕截图、文字照片（笔记、收据、白板）、完全相同的副本和损坏的图片。文字仅在这台 Mac 上识别，查看期间只保存在内存中。不会删除任何内容：所选文件只会移到废纸篓，可以恢复。";
+"All" = "全部";
+"Search text in images" = "搜索图片中的文字";
+"No images match." = "没有匹配的图片。";
+"%lld images checked." = "已检查 %lld 张图片。";
+"Same as %@" = "与 %@ 相同";
+"Notes & Screenshots" = "笔记与截图";

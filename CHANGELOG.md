@@ -4,7 +4,7 @@
 
 ### Unreleased
 
-Not built or published. File Utilities gains Large Files: find big files you have not opened for a while in Downloads, Documents, Desktop or Movies and move chosen ones to the Trash (restorable). Battery & Thermal adds a plain-language battery verdict from macOS health, charge cycles and recorded charging history.
+Not built or published. File Utilities gains Large Files: find big files you have not opened for a while in Downloads, Documents, Desktop or Movies and move chosen ones to the Trash (restorable). File Utilities also gains Notes & Screenshots: finds screenshots, photos of text (read on this Mac with on-device text recognition), exact copies and damaged images in a folder, lets you search the recognised text, and moves chosen files to the Trash. Battery & Thermal adds a plain-language battery verdict from macOS health, charge cycles and recorded charging history.
 
 ### Macinity 3.3.0 — 2026-12-22
 
@@ -34,7 +34,7 @@ Tests, source/locale checks, universal packaging and exact release artifact veri
 
 ### Chưa phát hành
 
-Chưa build hay công bố. Tiện ích tệp có thêm Tệp lớn: tìm tệp lớn lâu chưa mở trong Downloads, Documents, Desktop hoặc Movies và chuyển tệp được chọn vào Thùng rác (khôi phục được). Pin & Nhiệt có thêm đánh giá pin bằng ngôn ngữ dễ hiểu từ sức khỏe macOS, số chu kỳ sạc và lịch sử sạc đã ghi.
+Chưa build hay công bố. Tiện ích tệp có thêm Tệp lớn: tìm tệp lớn lâu chưa mở trong Downloads, Documents, Desktop hoặc Movies và chuyển tệp được chọn vào Thùng rác (khôi phục được). Tiện ích tệp còn có Ghi chú & ảnh chụp màn hình: tìm ảnh chụp màn hình, ảnh chụp chữ (đọc chữ ngay trên máy), bản sao y hệt và ảnh hỏng trong một thư mục, cho tìm theo chữ nhận được và chuyển tệp chọn vào Thùng rác. Pin & Nhiệt có thêm đánh giá pin bằng ngôn ngữ dễ hiểu từ sức khỏe macOS, số chu kỳ sạc và lịch sử sạc đã ghi.
 
 ### Macinity 3.3.0 — 2026-12-22
 
@@ -64,7 +64,7 @@ Bundle ID/executable/module/thư mục dữ liệu hiện có giữ tương thí
 
 ### 未リリース
 
-未ビルド・未公開。ファイルユーティリティに「大きなファイル」を追加：Downloads、Documents、Desktop、Moviesで長く開いていない大きなファイルを探し、選んだものをゴミ箱へ移動します（復元可能）。バッテリー＆温度には、macOSのヘルス情報、充電サイクル数、記録した充電履歴に基づく平易なバッテリー判定を追加。
+未ビルド・未公開。ファイルユーティリティに「大きなファイル」を追加：Downloads、Documents、Desktop、Moviesで長く開いていない大きなファイルを探し、選んだものをゴミ箱へ移動します（復元可能）。ファイルユーティリティには「メモとスクリーンショット」も追加：フォルダ内のスクリーンショット、文字の写真（端末内の文字認識で読み取り）、完全に同一のコピー、破損画像を探し、認識した文字で検索でき、選んだファイルをゴミ箱へ移動します。バッテリー＆温度には、macOSのヘルス情報、充電サイクル数、記録した充電履歴に基づく平易なバッテリー判定を追加。
 
 ### Macinity 3.3.0 — 2026-12-22
 
