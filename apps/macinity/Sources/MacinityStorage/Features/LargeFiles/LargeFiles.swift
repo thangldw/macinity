@@ -36,7 +36,7 @@ struct LargeFileScanResult: Sendable {
 }
 
 struct LargeFileFinder: Sendable {
-  static let maximumResults = 300
+  static let maximumResults = 1_000
   static let maximumVisited = 1_000_000
 
   /// Pure decision used by the scan and by tests.

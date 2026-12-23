@@ -54,13 +54,13 @@ enum NoteImageRules {
   static func isTextHeavy(observations: [(characters: Int, box: CGRect)]) -> Bool {
     let characters = observations.reduce(0) { $0 + $1.characters }
     let area = observations.reduce(0.0) { $0 + Double($1.box.width * $1.box.height) }
-    return characters >= 40 && min(area, 1) >= 0.10
+    return characters >= 40 && min(area, 1) >= 0.03
   }
 }
 
 struct NoteImageFinder: Sendable {
-  static let maximumImages = 4_000
-  static let maximumOCR = 600
+  static let maximumImages = 50_000
+  static let maximumOCR = 10_000
   static let largestImageBytes: Int64 = 80 * 1_048_576
 
   func scan(
@@ -118,12 +118,25 @@ struct NoteImageFinder: Sendable {
 
     markDuplicates(&images, isCancelled: isCancelled)
 
+    // Text recognition is the slow step, so it runs on several cores at once.
+    var targets = ocrCandidates
+    if targets.count > Self.maximumOCR { targets = Array(targets.prefix(Self.maximumOCR)); truncated = true }
+    let urls = targets.map { images[$0].url }
+    let outputs = OCRResults(count: urls.count)
+    let workers = max(1, min(ProcessInfo.processInfo.activeProcessorCount - 1, 6))
+    DispatchQueue.concurrentPerform(iterations: workers) { worker in
+      var position = worker
+      while position < urls.count {
+        if isCancelled() { return }
+        outputs.set(position, Self.recognizeText(at: urls[position]))
+        position += workers
+      }
+    }
+    if isCancelled() { truncated = true }
     var ocrCount = 0
-    for index in ocrCandidates {
-      if isCancelled() { truncated = true; break }
-      if ocrCount >= Self.maximumOCR { truncated = true; break }
+    for (position, index) in targets.enumerated() {
+      guard let result = outputs.get(position) else { continue }
       ocrCount += 1
-      let result = Self.recognizeText(at: images[index].url)
       images[index].text = result.text
       if result.heavy { images[index].kinds.insert(.textPhoto) }
     }
@@ -210,4 +223,13 @@ struct NoteImageFinder: Sendable {
       files: images.map { LargeFile(url: $0.url, bytes: $0.bytes, modifiedAt: $0.modifiedAt, lastOpenedAt: nil) },
       within: root)
   }
+}
+
+/// Slots written from several threads, each by exactly one worker.
+private final class OCRResults: @unchecked Sendable {
+  private let lock = NSLock()
+  private var values: [(text: String, heavy: Bool)?]
+  init(count: Int) { values = Array(repeating: nil, count: count) }
+  func set(_ index: Int, _ value: (text: String, heavy: Bool)) { lock.lock(); values[index] = value; lock.unlock() }
+  func get(_ index: Int) -> (text: String, heavy: Bool)? { lock.lock(); defer { lock.unlock() }; return values[index] }
 }
