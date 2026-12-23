@@ -37,7 +37,7 @@ public struct BatteryDetails: Sendable, Equatable {
       ? number(properties["AdapterDetails"] as? [String: Any] ?? [:], "Watts", maximum: 1000) : nil
   }
 
-  static func read() -> Self {
+  public static func read() -> Self {
     let service = IOServiceGetMatchingService(
       kIOMainPortDefault, IOServiceMatching("AppleSmartBattery"))
     guard service != 0 else { return Self(properties: [:]) }

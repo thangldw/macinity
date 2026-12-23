@@ -27,11 +27,13 @@ struct FileUtilitiesView: View {
       MacinityPageHeader(title: L10n.text("File Utilities"))
       MacinityChoicePicker(
         L10n.text("File utility"), selection: $tab,
-        options: ["SHA-256", "Batch Rename", "Compare Folders", "Duplicate Files"].map {
+        options: ["SHA-256", "Batch Rename", "Compare Folders", "Duplicate Files", "Large Files"].map {
           ($0, L10n.text($0))
         }, minimumWidth: 140)
       if tab == "Duplicate Files" {
         DuplicateUtilityView()
+      } else if tab == "Large Files" {
+        LargeFilesUtilityView()
       } else {
         ScrollView {
           VStack(alignment: .leading, spacing: 14) {
