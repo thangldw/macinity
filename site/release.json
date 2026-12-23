@@ -1,16 +1,16 @@
 {
   "product": "Macinity",
-  "version": "3.3.0",
-  "tag": "v3.3.0",
+  "version": "3.3.1",
+  "tag": "v3.3.1",
   "channel": "stable",
-  "status": "published",
+  "status": "ready-to-publish",
   "minimumMacOS": "13.0",
   "architectures": [
     "arm64",
     "x86_64"
   ],
   "app": "Macinity.app",
-  "dmg": "Macinity-3.3.0.dmg",
+  "dmg": "Macinity-3.3.1.dmg",
   "notarized": false,
   "signing": "ad-hoc",
   "repository": "thangldw/macinity",
@@ -19,11 +19,10 @@
     "Physical Intel/macOS13 and active Ethernet hardware are unverified.",
     "Full VoiceOver, Japanese critical-copy review and native notification delivery remain unverified.",
     "Mapped AppleSMC sensor availability varies by model; missing readings stay unavailable.",
-    "3.3.0 features (iCloud online-only, Disk Guardian, Security, Wi-Fi/slowness history, dry run) are covered by unit tests and a build, but have not been exercised on real iCloud, Time Machine or Colima setups beyond one Mac."
+    "Features added in 3.3.0 and 3.3.1 (Sort Photos by Month, Notes & Screenshots, Large Files, battery verdict, iCloud online-only, Disk Guardian, Security, Wi-Fi/slowness history, dry run) are covered by unit tests and a build, but have not been exercised on real iCloud, Time Machine or Colima setups beyond one Mac."
   ],
-  "releaseURL": "https://github.com/thangldw/macinity/releases/tag/v3.3.0",
-  "downloadURL": "https://github.com/thangldw/macinity/releases/download/v3.3.0/Macinity-3.3.0.dmg",
-  "checksumURL": "https://github.com/thangldw/macinity/releases/download/v3.3.0/Macinity-3.3.0.dmg.sha256",
-  "publishedAt": "2026-12-22T11:48:31Z",
-  "publishedDMGSHA256": "4a480e423f5932d4f2464de18ba15a016f3e80461a0b0a9140b7727e98fff884"
+  "releaseURL": "https://github.com/thangldw/macinity/releases/tag/v3.3.1",
+  "downloadURL": "https://github.com/thangldw/macinity/releases/download/v3.3.1/Macinity-3.3.1.dmg",
+  "checksumURL": "https://github.com/thangldw/macinity/releases/download/v3.3.1/Macinity-3.3.1.dmg.sha256",
+  "publishedDMGSHA256": "168d6060f12b54a319b6ba46cc316ed9d593c0217801287c2081099a0d868a23"
 }
