@@ -1670,3 +1670,19 @@
 "Your Mac is doing fine" = "Máy của bạn vẫn ổn";
 "Your Mac needs some attention" = "Máy của bạn có việc cần xử lý";
 "Your disk is almost full." = "Ổ đĩa sắp đầy.";
+
+"Automatic update needs Macinity in the Applications folder. Download the DMG from GitHub and install it by hand." = "Cập nhật tự động cần Macinity nằm trong thư mục Applications. Hãy tải DMG từ GitHub và cài thủ công.";
+"The download failed (HTTP %d). Try again later." = "Tải xuống thất bại (HTTP %d). Hãy thử lại sau.";
+"The release checksum could not be read, so the download was not installed." = "Không đọc được checksum của bản phát hành nên bản tải về không được cài.";
+"The download did not match its checksum and was discarded. Nothing was changed." = "Bản tải về không khớp checksum nên đã bị bỏ. Không có gì thay đổi.";
+"The downloaded disk image could not be opened." = "Không mở được ảnh đĩa đã tải về.";
+"The downloaded disk image did not contain Macinity." = "Ảnh đĩa đã tải về không chứa Macinity.";
+"The downloaded app failed its signature check and was discarded." = "Bản app tải về không qua được bước kiểm tra chữ ký nên đã bị bỏ.";
+"The update could not be installed: %@" = "Không cài được bản cập nhật: %@";
+"could not write to the Applications folder" = "không ghi được vào thư mục Applications";
+"Downloading the update…" = "Đang tải bản cập nhật…";
+"Checking the download…" = "Đang kiểm tra bản tải về…";
+"Installing. Macinity will restart…" = "Đang cài. Macinity sẽ khởi động lại…";
+"Finish the active scan before installing an update." = "Hãy để lần quét đang chạy xong trước khi cài bản cập nhật.";
+"Download and install %@" = "Tải và cài %@";
+"Macinity downloads the universal DMG, checks it against the release checksum, then replaces this copy and restarts. The old version moves to the Trash." = "Macinity tải DMG universal, đối chiếu với checksum của bản phát hành, rồi thay bản này và khởi động lại. Bản cũ được chuyển vào Thùng rác.";
