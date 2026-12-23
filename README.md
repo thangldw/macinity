@@ -2,11 +2,11 @@
 
 ## English
 
-Macinity is a native macOS app that puts system monitoring and everyday utilities in one workspace. The current release is 3.6.0. GitHub: <https://github.com/thangldw/macinity>.
+Macinity is a native macOS app that puts system monitoring and everyday utilities in one workspace. The current release is 3.6.1. GitHub: <https://github.com/thangldw/macinity>.
 
 ### Install
 
-Download `Macinity-3.6.0.dmg` and its SHA-256 file from the [v3.6.0 release](https://github.com/thangldw/macinity/releases/tag/v3.6.0), verify the checksum, open the disk image and drag Macinity.app into Applications.
+Download `Macinity-3.6.1.dmg` and its SHA-256 file from the [v3.6.1 release](https://github.com/thangldw/macinity/releases/tag/v3.6.1), verify the checksum, open the disk image and drag Macinity.app into Applications.
 
 - Requirements: macOS 13 or later, Apple silicon or Intel (universal build).
 - The release is ad-hoc signed and not notarized. After the first blocked launch, open **System Settings → Privacy & Security → Open Anyway**. Do not disable Gatekeeper.
@@ -44,11 +44,11 @@ From the repository root, `bash tests/documentation_contract.sh` checks the tril
 
 ## Tiếng Việt
 
-Macinity là ứng dụng macOS native gom việc giám sát hệ thống và các tiện ích hằng ngày vào một chỗ. Phiên bản hiện tại là 3.6.0. GitHub: <https://github.com/thangldw/macinity>.
+Macinity là ứng dụng macOS native gom việc giám sát hệ thống và các tiện ích hằng ngày vào một chỗ. Phiên bản hiện tại là 3.6.1. GitHub: <https://github.com/thangldw/macinity>.
 
 ### Cài đặt
 
-Tải `Macinity-3.6.0.dmg` và file SHA-256 từ [release v3.6.0](https://github.com/thangldw/macinity/releases/tag/v3.6.0), kiểm tra checksum, mở disk image rồi kéo Macinity.app vào Applications.
+Tải `Macinity-3.6.1.dmg` và file SHA-256 từ [release v3.6.1](https://github.com/thangldw/macinity/releases/tag/v3.6.1), kiểm tra checksum, mở disk image rồi kéo Macinity.app vào Applications.
 
 - Yêu cầu: macOS 13 trở lên, Apple silicon hoặc Intel (bản universal).
 - Bản phát hành ký ad-hoc và chưa notarize (not notarized). Sau lần mở đầu bị chặn, vào **System Settings → Privacy & Security → Open Anyway**. Không tắt Gatekeeper.
@@ -86,11 +86,11 @@ Từ thư mục gốc, `bash tests/documentation_contract.sh` kiểm tra tài li
 
 ## 日本語
 
-Macinityは、システム監視と日常的なユーティリティを1つのワークスペースにまとめたネイティブmacOSアプリです。現在のリリースは3.6.0です。GitHub: <https://github.com/thangldw/macinity>。
+Macinityは、システム監視と日常的なユーティリティを1つのワークスペースにまとめたネイティブmacOSアプリです。現在のリリースは3.6.1です。GitHub: <https://github.com/thangldw/macinity>。
 
 ### インストール
 
-[v3.6.0リリース](https://github.com/thangldw/macinity/releases/tag/v3.6.0)から`Macinity-3.6.0.dmg`とSHA-256ファイルをダウンロードし、チェックサムを確認してからディスクイメージを開き、Macinity.appをApplicationsへドラッグします。
+[v3.6.1リリース](https://github.com/thangldw/macinity/releases/tag/v3.6.1)から`Macinity-3.6.1.dmg`とSHA-256ファイルをダウンロードし、チェックサムを確認してからディスクイメージを開き、Macinity.appをApplicationsへドラッグします。
 
 - 動作環境: macOS 13以降、Apple siliconまたはIntel（ユニバーサルビルド）。
 - リリースはad-hoc署名で、公証されていません（not notarized）。初回起動がブロックされたら **System Settings → Privacy & Security → Open Anyway** を開いてください。Gatekeeperは無効にしないでください。

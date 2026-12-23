@@ -66,7 +66,7 @@ struct SnapshotDiffEngine: Sendable {
       return ChangeRecord(
         id: "event|\(kind.rawValue)|\(item.id)", kind: kind, risk: assessment.risk,
         before: kind == .removed ? item : nil, after: kind == .removed ? nil : item,
-        riskReason: "\(assessment.reason) Phát hiện thời gian thực bằng FSEvents.",
+        riskReason: assessment.reason + " Phát hiện thời gian thực bằng FSEvents.",
         attributedApplication: attribution(for: item, applications: applicationCandidates))
     }
     changes.append(contentsOf: eventChanges)
@@ -88,22 +88,22 @@ struct SnapshotDiffEngine: Sendable {
     case .privilegedHelper, .systemExtension:
       return (
         kind == .removed ? .review : .important,
-        "Thành phần đặc quyền hoặc system extension có thể chạy ngoài tiến trình ứng dụng.\(team)\(signature)"
+        "Thành phần đặc quyền hoặc system extension có thể chạy ngoài tiến trình ứng dụng." + team + signature
       )
     case .kernelExtension:
       return (
         kind == .removed ? .review : .important,
-        "Kernel extension tác động ở mức hệ thống và cần được xem xét cẩn thận.\(team)\(signature)"
+        "Kernel extension tác động ở mức hệ thống và cần được xem xét cẩn thận." + team + signature
       )
     case .launchDaemon:
       return (
         kind == .removed ? .review : .important,
-        "LaunchDaemon mới có thể chạy nền với quyền hệ thống/root.\(team)\(signature)"
+        "LaunchDaemon mới có thể chạy nền với quyền hệ thống/root." + team + signature
       )
     case .launchAgent, .loginItem, .backgroundTask:
       return (
         .review,
-        "Thành phần persistence có thể tự chạy khi đăng nhập hoặc trong nền.\(team)\(signature)"
+        "Thành phần persistence có thể tự chạy khi đăng nhập hoặc trong nền." + team + signature
       )
     case .configurationProfile:
       return (
@@ -120,7 +120,7 @@ struct SnapshotDiffEngine: Sendable {
     case .application:
       return (
         kind == .modified ? .review : .informational,
-        "Application bundle thay đổi; kiểm tra version, Team ID và chữ ký.\(team)\(signature)"
+        "Application bundle thay đổi; kiểm tra version, Team ID và chữ ký." + team + signature
       )
     case .packageReceipt:
       return (.informational, "Package receipt là bằng chứng cài đặt do Installer ghi lại.")

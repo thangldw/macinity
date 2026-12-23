@@ -21,6 +21,12 @@ struct MacinityApp: App {
       set: { if monitoring.menuBarEnabled != $0 { monitoring.menuBarEnabled = $0 } })
   }
 
+  init() {
+    // macOS remembers a session that ended with no window (closed, then quit) and then opens
+    // none at the next launch, which left people in the plainer fallback window every time.
+    UserDefaults.standard.register(defaults: ["ApplePersistenceIgnoreState": true])
+  }
+
   var body: some Scene {
     WindowGroup(AppMetadata.displayName) {
       MacinityShellView()

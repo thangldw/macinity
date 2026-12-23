@@ -147,11 +147,11 @@ public struct ScheduledScanService: Sendable {
     let bytes = results.reduce(Int64(0)) { $0 + $1.bytes }
     let issues = results.compactMap(\.issue).count
     let content = UNMutableNotificationContent()
-    content.title = "Macinity đã quét xong"
-    content.body =
+    content.title = L10n.text("Macinity đã quét xong")
+    content.body = L10n.text(
       issues == 0
       ? "Có \(ByteCount.string(bytes)) dữ liệu an toàn để bạn xem xét. Macinity chưa xóa gì."
-      : "Có \(ByteCount.string(bytes)) để xem xét và \(issues) vị trí không thể đọc. Macinity chưa xóa gì."
+      : "Có \(ByteCount.string(bytes)) để xem xét và \(issues) vị trí không thể đọc. Macinity chưa xóa gì.")
     content.sound = .default
     try? await UNUserNotificationCenter.current().add(
       UNNotificationRequest(identifier: UUID().uuidString, content: content, trigger: nil))

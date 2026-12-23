@@ -38,6 +38,17 @@ extension View {
     }
   }
 
+  /// Lets the sidebar and page colours reach the top of the window. macOS otherwise fills the
+  /// title and tab strip with white in inactive windows, a band above the cream page.
+  @ViewBuilder
+  public func macinityToolbarBackground() -> some View {
+    if #available(macOS 26.0, *) {
+      toolbarBackgroundVisibility(.hidden, for: .windowToolbar)
+    } else {
+      self
+    }
+  }
+
   /// Pins a bar above the content; on macOS 26 the content scrolls underneath it.
   @ViewBuilder
   public func macinityTopBar<Bar: View>(@ViewBuilder _ bar: () -> Bar) -> some View {

@@ -2,6 +2,10 @@
 
 ## English
 
+### Macinity 3.6.1 — 2026-12-23
+
+Ad-hoc signed, not notarized. Status messages, notes, reports and notifications in the storage and change modules are translated to English, Japanese and Chinese instead of showing Vietnamese, and the localization lint now checks them. Inactive windows no longer show a white strip behind the tabs. The app ignores saved window state, so a session that ended with no window no longer makes later launches use the fallback window.
+
 ### Macinity 3.6.0 — 2026-12-23
 
 Ad-hoc signed, not notarized. Mac Health opens on a new Health Check page: one overall answer, then one sentence and one next step per topic. Technical notes on the health pages are folded away. Sentences in Security, Wi-Fi advice, Wi-Fi history and slowness history that appeared in English are translated, including those with values inside.
@@ -56,6 +60,10 @@ Tests, source/locale checks, universal packaging and exact release artifact veri
 
 ## Tiếng Việt
 
+### Macinity 3.6.1 — 2026-12-23
+
+Ký ad-hoc, chưa notarized. Trạng thái, ghi chú, báo cáo và thông báo ở phần dung lượng và theo dõi thay đổi đã có bản tiếng Anh, Nhật, Trung thay vì hiện tiếng Việt; bộ kiểm tra bản dịch nay quét cả các câu này. Cửa sổ không hoạt động không còn dải trắng sau hàng tab. App bỏ qua trạng thái cửa sổ đã lưu, nên phiên kết thúc khi không có cửa sổ không còn khiến các lần mở sau dùng cửa sổ dự phòng.
+
 ### Macinity 3.6.0 — 2026-12-23
 
 Ký ad-hoc, chưa notarized. Sức khỏe máy mở ra trang Khám tổng quát mới: một câu trả lời chung, rồi mỗi mục một câu và một việc nên làm. Ghi chú kỹ thuật ở các trang sức khỏe được thu gọn. Các câu còn hiện tiếng Anh ở Bảo mật, tư vấn Wi-Fi, lịch sử Wi-Fi và lịch sử máy chậm đã được dịch, kể cả câu có số liệu bên trong.
@@ -109,6 +117,10 @@ Bundle ID/executable/module/thư mục dữ liệu hiện có giữ tương thí
 [Readiness](docs/production/RELEASE-READINESS.md) ghi tests/source/locale/universal/artifact checks. Foreground profiling/IntelmacOS 13Ethernet vật lý/full VoiceOver/Japanese copy/OS notification chưa proof. Resource deviations cũ không proofpackage mới. Release Macinity cũ giữ trong [GitHubhistory](https://github.com/thangldw/macinity/releases).
 
 ## 日本語
+
+### Macinity 3.6.1 — 2026-12-23
+
+Ad-hoc署名、未notarized。ストレージと変更の追跡の状態表示、注記、レポート、通知がベトナム語のまま表示されていた箇所を英語・日本語・中国語に翻訳し、ローカライズ検査の対象に加えました。非アクティブなウィンドウのタブの後ろに出ていた白い帯を解消しました。保存済みのウィンドウ状態を無視するようにし、ウィンドウのない状態で終了した後に予備ウィンドウが開き続ける問題を修正しました。
 
 ### Macinity 3.6.0 — 2026-12-23
 

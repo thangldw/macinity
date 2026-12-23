@@ -70,7 +70,7 @@ final class InstallTraceCoordinator: ObservableObject {
     let scanner = scanner
     ScanActivityRegistry.shared.begin()
     let before = await Task.detached(priority: .userInitiated) {
-      scanner.capture(name: "Trước Install Trace")
+      scanner.capture(name: L10n.text("Trước Install Trace"))
     }.value
     ScanActivityRegistry.shared.end()
     try store.saveActiveSnapshot(before)

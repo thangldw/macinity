@@ -178,6 +178,7 @@ struct MacinityShellView: View {
     .tint(MacinityTheme.accent)
     .fontDesign(.rounded)
     .background(MainWindowMarker())
+    .macinityToolbarBackground()
     .frame(minWidth: 960, minHeight: 640)
     .task {
       if !onboardingCompleted { showsOnboarding = true }

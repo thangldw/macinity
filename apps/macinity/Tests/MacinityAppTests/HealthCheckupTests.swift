@@ -68,6 +68,25 @@ final class HealthCheckupTests: XCTestCase {
       L10n.compose("Slow for about 5 min of 60") { ja[$0] }, "60分のうち約5分間遅い状態でした")
   }
 
+  func testVietnameseSentencesReachTheOtherLanguages() throws {
+    let en = try table("en")
+    let compose = { (text: String) in L10n.compose(text) { en[$0] } }
+    XCTAssertEqual(
+      compose("Đã chuyển 3 tệp (12 MB) vào Trash."), "Moved 3 files (12 MB) to the Trash.")
+    // Neighbouring sentences are translated one by one, not swallowed as a value.
+    XCTAssertEqual(
+      compose("Bỏ qua 3 tệp chưa tải lên xong. 2 tệp gặp lỗi."),
+      "Skipped 3 files that have not finished uploading. 2 files had errors.")
+    // One error per line, and an unknown line stays as it is.
+    XCTAssertEqual(
+      compose("a b.txt: đường dẫn không an toàn\nsomething else"),
+      "a b.txt: unsafe path\nsomething else")
+    XCTAssertEqual(
+      compose("Không thể lưu baseline: Đã hủy quét."),
+      "Could not save the baseline: Scan cancelled.")
+    XCTAssertNil(compose("hoàn toàn không có trong bảng"))
+  }
+
   func testEverySentenceTheAdvisorsBuildIsTranslated() throws {
     let reading = WiFiAdvisor.analyze(
       WiFiAdvisorInput(reading: nil, checks: []))

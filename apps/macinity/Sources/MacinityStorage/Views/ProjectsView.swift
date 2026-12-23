@@ -80,7 +80,7 @@ struct ProjectsView: View {
     ) {
       Button("Đóng", role: .cancel) { model.errorMessage = nil }
     } message: {
-      Text(model.errorMessage ?? "")
+      Text(L10n.text(model.errorMessage ?? ""))
     }
   }
 
