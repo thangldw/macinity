@@ -1771,3 +1771,4 @@
 "Finish the active scan before installing an update." = "アップデートをインストールする前に、実行中のスキャンを終了してください。";
 "Download and install %@" = "%@をダウンロードしてインストール";
 "Macinity downloads the universal DMG, checks it against the release checksum, then replaces this copy and restarts. The old version moves to the Trash." = "Macinityはuniversal DMGをダウンロードし、リリースのチェックサムと照合してから、このコピーを置き換えて再起動します。古いバージョンはゴミ箱へ移動します。";
+"Macinity could not quit. Nothing was changed." = "Macinityを終了できませんでした。変更はありません。";

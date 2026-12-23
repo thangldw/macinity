@@ -1,10 +1,11 @@
-# Macinity 3.6.3
+# Macinity 3.6.4
 
 ## English
 
-Macinity 3.6.3 unifies monitoring and utilities in a native Mac workspace. Developed by [thangldw](https://thangldw.github.io/) & Codex.
+Macinity 3.6.4 unifies monitoring and utilities in a native Mac workspace. Developed by [thangldw](https://thangldw.github.io/) & Codex.
 
-- New in 3.6.3: Macinity can update itself. In Settings, Check for Updates now offers a Download and install button: it fetches the universal DMG, checks it against the release checksum, replaces this copy and restarts, moving the old version to the Trash. Nothing installs if the checksum or signature does not match.
+- New in 3.6.4: installing an update no longer freezes the app. In 3.6.3 the Download and install button hung instead of restarting. **If you have 3.6.3, install this version by hand from the DMG.** If Macinity cannot quit, the update is now cancelled and nothing changes.
+- Since 3.6.3: Macinity can update itself. In Settings, Check for Updates now offers a Download and install button: it fetches the universal DMG, checks it against the release checksum, replaces this copy and restarts, moving the old version to the Trash. Nothing installs if the checksum or signature does not match.
 - Since 3.6.2: page text no longer shows through the title and tabs while scrolling (a fault in 3.6.1). Since 3.6.1, storage, change tracking, reports and notifications no longer show Vietnamese text in English, Japanese or Chinese, the white strip behind the tabs of inactive windows is gone, and the app no longer opens in a plainer window without the sidebar button after a session that ended with its window closed.
 - Health Check: Mac Health opens on one page that says whether the Mac is all right and gives one sentence and one next step for disk space, protection, speed, temperature and battery. Anything that could not be read is shown as unknown, never as fine. Security, Wi-Fi advice and slowness history are now fully translated.
 - Liquid Glass on macOS 26 and later. The sidebar, page tabs, search field and main buttons use the system glass. Cards stay solid so text is easy to read. Older macOS versions keep the previous look.
@@ -23,9 +24,10 @@ Current GUI performance, full VoiceOver, physical Intel/macOS 13, active Etherne
 
 ## Tiếng Việt
 
-Macinity 3.6.3 hợp nhất giám sát và tiện ích trong không gian quản lý Mac native. Phát triển bởi [thangldw](https://thangldw.github.io/) & Codex.
+Macinity 3.6.4 hợp nhất giám sát và tiện ích trong không gian quản lý Mac native. Phát triển bởi [thangldw](https://thangldw.github.io/) & Codex.
 
-- Mới trong 3.6.3: Macinity tự cập nhật được. Trong Cài đặt, mục Kiểm tra cập nhật nay có nút Tải và cài: app tải DMG universal, đối chiếu với checksum của bản phát hành, thay bản hiện tại rồi khởi động lại, và chuyển bản cũ vào Thùng rác. Nếu checksum hoặc chữ ký không khớp thì không cài gì cả.
+- Mới trong 3.6.4: cài bản cập nhật không còn làm treo app. Ở 3.6.3, nút Tải và cài bị treo thay vì khởi động lại. **Nếu đang dùng 3.6.3, hãy cài bản này bằng tay từ DMG.** Nếu Macinity không thoát được, bản cập nhật bị huỷ và không có gì thay đổi.
+- Từ 3.6.3: Macinity tự cập nhật được. Trong Cài đặt, mục Kiểm tra cập nhật nay có nút Tải và cài: app tải DMG universal, đối chiếu với checksum của bản phát hành, thay bản hiện tại rồi khởi động lại, và chuyển bản cũ vào Thùng rác. Nếu checksum hoặc chữ ký không khớp thì không cài gì cả.
 - Từ 3.6.2: chữ trong trang không còn lộ qua tiêu đề và hàng tab khi cuộn (lỗi của 3.6.1). Từ 3.6.1, phần dung lượng, theo dõi thay đổi, báo cáo và thông báo không còn lẫn tiếng Việt khi dùng tiếng Anh, Nhật hoặc Trung; hết dải trắng sau hàng tab ở cửa sổ không hoạt động; app không còn mở ra cửa sổ rút gọn thiếu nút thanh bên sau phiên trước đã đóng cửa sổ.
 - Khám tổng quát: Sức khỏe máy mở ra một trang cho biết máy có ổn không, mỗi mục (dung lượng ổ đĩa, bảo vệ, tốc độ, nhiệt độ, pin) có một câu trả lời và một việc nên làm. Mục nào không đọc được thì ghi là chưa rõ, không coi là ổn. Trang Bảo mật, tư vấn Wi-Fi và lịch sử máy chậm đã được dịch đầy đủ.
 - Liquid Glass trên macOS 26 trở lên. Thanh bên, tab trang, ô tìm kiếm và nút chính dùng chất liệu kính của hệ thống. Thẻ nội dung vẫn có nền đặc để dễ đọc. macOS cũ hơn giữ giao diện trước đây.
@@ -44,9 +46,10 @@ Hiệu năng GUI hiện tại, VoiceOver đầy đủ, Intel/macOS 13 thật, Et
 
 ## 日本語
 
-Macinity 3.6.3は監視と各ツールをMac管理用のnative workspaceに統合します。[thangldw](https://thangldw.github.io/) & Codexが開発しました。
+Macinity 3.6.4は監視と各ツールをMac管理用のnative workspaceに統合します。[thangldw](https://thangldw.github.io/) & Codexが開発しました。
 
-- 3.6.3の新機能：Macinityが自分自身をアップデートできるようになりました。設定の「アップデートを確認」に「ダウンロードしてインストール」ボタンが加わり、universal DMGを取得してリリースのチェックサムと照合し、このコピーを置き換えて再起動し、古いバージョンをゴミ箱へ移動します。チェックサムや署名が一致しない場合は何もインストールしません。
+- 3.6.4の新機能：アップデートのインストール中にアプリが固まる問題を修正しました。3.6.3では「ダウンロードしてインストール」を押すと再起動せずに固まります。**3.6.3をお使いの場合は、DMGから手動でインストールしてください。** Macinityを終了できない場合はアップデートを中止し、何も変更しません。
+- 3.6.3以降：Macinityが自分自身をアップデートできるようになりました。設定の「アップデートを確認」に「ダウンロードしてインストール」ボタンが加わり、universal DMGを取得してリリースのチェックサムと照合し、このコピーを置き換えて再起動し、古いバージョンをゴミ箱へ移動します。チェックサムや署名が一致しない場合は何もインストールしません。
 - 3.6.2以降：スクロール中にページの文字がタイトルとタブに透けて重なる問題（3.6.1の不具合）を修正しました。3.6.1からは、英語・日本語・中国語で、ストレージ、変更の追跡、レポート、通知にベトナム語が混ざらなくなりました。非アクティブなウィンドウのタブの後ろに出ていた白い帯も解消しました。ウィンドウを閉じて終了した後の起動で、サイドバーボタンのない簡易ウィンドウが開く問題も修正しました。
 - 健康チェック：「Macの健康」を開くと、Macが大丈夫かどうかを1ページで示し、ディスク容量、保護、速度、温度、バッテリーごとに一文の答えと次の操作を表示します。読み取れない項目は「不明」とし、正常とは扱いません。セキュリティ、Wi-Fiのアドバイス、動作が遅い時間の履歴をすべて翻訳しました。
 - macOS 26以降でLiquid Glassに対応。サイドバー、ページタブ、検索欄、主要ボタンがシステムのガラス素材になります。カードは読みやすさのため不透明のままです。それより古いmacOSでは従来の外観を維持します。

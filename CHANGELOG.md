@@ -2,6 +2,10 @@
 
 ## English
 
+### Macinity 3.6.4 — 2026-12-23
+
+Ad-hoc signed, not notarized. Fixes the in-app updater added in 3.6.3, which hung while quitting and then replaced the app underneath the running copy without restarting. The updater now quits correctly, cancels without changes if the app is still running after 30 seconds, and checks that the downloaded app is the expected Macinity version. People on 3.6.3 should install 3.6.4 by hand.
+
 ### Macinity 3.6.3 — 2026-12-23
 
 Ad-hoc signed, not notarized. Macinity can install its own updates: Check for Updates in Settings now offers a Download and install button that fetches the universal DMG, verifies it against the release checksum, replaces the running copy and restarts, moving the old version to the Trash. It refuses to install on a checksum or signature mismatch, and only runs when Macinity is in the Applications folder.
@@ -68,6 +72,10 @@ Tests, source/locale checks, universal packaging and exact release artifact veri
 
 ## Tiếng Việt
 
+### Macinity 3.6.4 — 2026-12-23
+
+Ký ad-hoc, chưa notarized. Sửa tính năng tự cập nhật thêm ở 3.6.3: app bị treo khi thoát, rồi bị thay file trong lúc còn chạy và không khởi động lại. Nay app thoát đúng cách, huỷ mà không thay đổi gì nếu sau 30 giây app vẫn chạy, và kiểm tra app tải về đúng là phiên bản Macinity cần cài. Ai đang dùng 3.6.3 nên cài 3.6.4 bằng tay.
+
 ### Macinity 3.6.3 — 2026-12-23
 
 Ký ad-hoc, chưa notarized. Macinity tự cài được bản cập nhật: mục Kiểm tra cập nhật trong Cài đặt nay có nút Tải và cài — tải DMG universal, đối chiếu checksum của bản phát hành, thay bản đang chạy rồi khởi động lại và chuyển bản cũ vào Thùng rác. App từ chối cài nếu checksum hoặc chữ ký không khớp, và chỉ chạy khi Macinity nằm trong thư mục Applications.
@@ -133,6 +141,10 @@ Bundle ID/executable/module/thư mục dữ liệu hiện có giữ tương thí
 [Readiness](docs/production/RELEASE-READINESS.md) ghi tests/source/locale/universal/artifact checks. Foreground profiling/IntelmacOS 13Ethernet vật lý/full VoiceOver/Japanese copy/OS notification chưa proof. Resource deviations cũ không proofpackage mới. Release Macinity cũ giữ trong [GitHubhistory](https://github.com/thangldw/macinity/releases).
 
 ## 日本語
+
+### Macinity 3.6.4 — 2026-12-23
+
+Ad-hoc署名、未notarized。3.6.3で追加したアプリ内アップデートを修正しました。終了時に固まり、実行中のままアプリが置き換えられ、再起動しない問題がありました。正しく終了するようにし、30秒後も実行中の場合は何も変更せず中止し、ダウンロードしたアプリが想定したMacinityのバージョンかどうかも確認します。3.6.3をお使いの方は3.6.4を手動でインストールしてください。
 
 ### Macinity 3.6.3 — 2026-12-23
 
