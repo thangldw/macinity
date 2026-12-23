@@ -30,11 +30,11 @@ final class NoteImagesViewModel: ObservableObject {
   private var cancellation = ScanCancellation()
 
   var visible: [NoteImage] {
-    let text = query.trimmingCharacters(in: .whitespaces).lowercased()
+    let text = NoteImageRules.searchKey(query)
     return (result?.images ?? []).filter { image in
       (filter == nil || image.kinds.contains(filter!))
-        && (text.isEmpty || image.text.lowercased().contains(text)
-          || image.url.lastPathComponent.lowercased().contains(text))
+        && (text.isEmpty || image.searchKey.contains(text)
+          || NoteImageRules.searchKey(image.url.lastPathComponent).contains(text))
     }
   }
   var selectedImages: [NoteImage] { (result?.images ?? []).filter { selectedPaths.contains($0.url.path) } }

@@ -1449,3 +1449,4 @@
 "Restored %lld photos to their original folders." = "Đã đưa %lld ảnh về thư mục cũ.";
 "Sort Photos by Month" = "Sắp xếp ảnh theo tháng";
 "Videos (MOV, MP4, M4V) are sorted too, by recording date." = "Video (MOV, MP4, M4V) cũng được sắp xếp, theo ngày quay.";
+"Reading text. The first scan can take about a minute longer while macOS prepares." = "Đang đọc chữ. Lần quét đầu có thể lâu hơn khoảng một phút vì macOS cần chuẩn bị.";
