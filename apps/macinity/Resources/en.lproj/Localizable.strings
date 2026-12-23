@@ -1431,3 +1431,24 @@
 "%lld images checked." = "%lld images checked.";
 "Same as %@" = "Same as %@";
 "Notes & Screenshots" = "Notes & Screenshots";
+
+"Sorts photos into folders named YYYYMM (for example 202405) inside the chosen folder. Files are moved, never copied or deleted, nothing is overwritten, and the last sort can be undone." = "Sorts photos into folders named YYYYMM (for example 202405) inside the chosen folder. Files are moved, never copied or deleted, nothing is overwritten, and the last sort can be undone.";
+"Date" = "Date";
+"Date taken (else created)" = "Date taken (else created)";
+"Date created" = "Date created";
+"Include subfolders" = "Include subfolders";
+"Preview" = "Preview";
+"Nothing to sort in this folder." = "Nothing to sort in this folder.";
+"%lld to move, %lld already in place, %lld without a date." = "%lld to move, %lld already in place, %lld without a date.";
+"Sort into folders" = "Sort into folders";
+"Last sort: %lld photos on %@." = "Last sort: %lld photos on %@.";
+"Undo last sort" = "Undo last sort";
+"Sort these photos into month folders?" = "Sort these photos into month folders?";
+"%lld photos will be moved. You can undo this afterwards." = "%lld photos will be moved. You can undo this afterwards.";
+"Undo the last sort?" = "Undo the last sort?";
+"taken" = "taken";
+"created" = "created";
+"modified" = "modified";
+"Sorted %lld photos into month folders. You can undo this." = "Sorted %lld photos into month folders. You can undo this.";
+"Restored %lld photos to their original folders." = "Restored %lld photos to their original folders.";
+"Sort Photos by Month" = "Sort Photos by Month";

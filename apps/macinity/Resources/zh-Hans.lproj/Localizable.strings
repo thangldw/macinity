@@ -1336,3 +1336,24 @@
 "%lld images checked." = "已检查 %lld 张图片。";
 "Same as %@" = "与 %@ 相同";
 "Notes & Screenshots" = "笔记与截图";
+
+"Sorts photos into folders named YYYYMM (for example 202405) inside the chosen folder. Files are moved, never copied or deleted, nothing is overwritten, and the last sort can be undone." = "将照片整理到所选文件夹内以 YYYYMM（例如 202405）命名的文件夹中。文件只会被移动，不会被复制或删除，也不会覆盖任何文件，并且可以撤销最近一次整理。";
+"Date" = "日期";
+"Date taken (else created)" = "拍摄日期（没有则用创建日期）";
+"Date created" = "创建日期";
+"Include subfolders" = "包含子文件夹";
+"Preview" = "预览";
+"Nothing to sort in this folder." = "此文件夹中没有需要整理的内容。";
+"%lld to move, %lld already in place, %lld without a date." = "将移动 %lld 张，%lld 张已就位，%lld 张没有日期。";
+"Sort into folders" = "整理到文件夹";
+"Last sort: %lld photos on %@." = "最近一次整理：%lld 张，时间 %@。";
+"Undo last sort" = "撤销最近一次整理";
+"Sort these photos into month folders?" = "将这些照片整理到按月份命名的文件夹？";
+"%lld photos will be moved. You can undo this afterwards." = "将移动 %lld 张照片。之后可以撤销。";
+"Undo the last sort?" = "撤销最近一次整理？";
+"taken" = "拍摄日期";
+"created" = "创建日期";
+"modified" = "修改日期";
+"Sorted %lld photos into month folders. You can undo this." = "已将 %lld 张照片整理到按月份命名的文件夹。可以撤销。";
+"Restored %lld photos to their original folders." = "已将 %lld 张照片恢复到原文件夹。";
+"Sort Photos by Month" = "按月份整理照片";

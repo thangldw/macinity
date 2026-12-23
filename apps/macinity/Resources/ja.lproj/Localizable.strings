@@ -1336,3 +1336,24 @@
 "%lld images checked." = "%lld枚の画像を確認しました。";
 "Same as %@" = "%@と同一";
 "Notes & Screenshots" = "メモとスクリーンショット";
+
+"Sorts photos into folders named YYYYMM (for example 202405) inside the chosen folder. Files are moved, never copied or deleted, nothing is overwritten, and the last sort can be undone." = "写真を選んだフォルダ内のYYYYMM形式（例：202405）のフォルダに振り分けます。ファイルは移動のみで、コピーや削除はされず、上書きもされません。直前の振り分けは取り消せます。";
+"Date" = "日付";
+"Date taken (else created)" = "撮影日（なければ作成日）";
+"Date created" = "作成日";
+"Include subfolders" = "サブフォルダを含める";
+"Preview" = "プレビュー";
+"Nothing to sort in this folder." = "このフォルダに振り分けるものはありません。";
+"%lld to move, %lld already in place, %lld without a date." = "移動%lld件、配置済み%lld件、日付なし%lld件。";
+"Sort into folders" = "フォルダに振り分ける";
+"Last sort: %lld photos on %@." = "直前の振り分け：%lld枚（%@）。";
+"Undo last sort" = "直前の振り分けを取り消す";
+"Sort these photos into month folders?" = "これらの写真を月別フォルダに振り分けますか？";
+"%lld photos will be moved. You can undo this afterwards." = "%lld枚の写真が移動されます。あとで取り消せます。";
+"Undo the last sort?" = "直前の振り分けを取り消しますか？";
+"taken" = "撮影日";
+"created" = "作成日";
+"modified" = "更新日";
+"Sorted %lld photos into month folders. You can undo this." = "%lld枚の写真を月別フォルダに振り分けました。取り消せます。";
+"Restored %lld photos to their original folders." = "%lld枚の写真を元のフォルダに戻しました。";
+"Sort Photos by Month" = "写真を月別に整理";

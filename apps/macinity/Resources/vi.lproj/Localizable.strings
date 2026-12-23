@@ -1427,3 +1427,24 @@
 "%lld images checked." = "Đã kiểm tra %lld ảnh.";
 "Same as %@" = "Giống hệt %@";
 "Notes & Screenshots" = "Ghi chú & ảnh chụp màn hình";
+
+"Sorts photos into folders named YYYYMM (for example 202405) inside the chosen folder. Files are moved, never copied or deleted, nothing is overwritten, and the last sort can be undone." = "Sắp xếp ảnh vào các thư mục tên YYYYMM (ví dụ 202405) bên trong thư mục đã chọn. Tệp chỉ được di chuyển, không sao chép hay xóa, không ghi đè gì, và có thể hoàn tác lần sắp xếp gần nhất.";
+"Date" = "Ngày";
+"Date taken (else created)" = "Ngày chụp (nếu không có thì ngày tạo)";
+"Date created" = "Ngày tạo";
+"Include subfolders" = "Gồm cả thư mục con";
+"Preview" = "Xem trước";
+"Nothing to sort in this folder." = "Không có gì cần sắp xếp trong thư mục này.";
+"%lld to move, %lld already in place, %lld without a date." = "%lld ảnh sẽ chuyển, %lld ảnh đã đúng chỗ, %lld ảnh không có ngày.";
+"Sort into folders" = "Sắp xếp vào thư mục";
+"Last sort: %lld photos on %@." = "Lần sắp xếp gần nhất: %lld ảnh vào %@.";
+"Undo last sort" = "Hoàn tác lần sắp xếp gần nhất";
+"Sort these photos into month folders?" = "Sắp xếp các ảnh này vào thư mục theo tháng?";
+"%lld photos will be moved. You can undo this afterwards." = "%lld ảnh sẽ được di chuyển. Sau đó bạn có thể hoàn tác.";
+"Undo the last sort?" = "Hoàn tác lần sắp xếp gần nhất?";
+"taken" = "ngày chụp";
+"created" = "ngày tạo";
+"modified" = "ngày sửa";
+"Sorted %lld photos into month folders. You can undo this." = "Đã sắp xếp %lld ảnh vào thư mục theo tháng. Bạn có thể hoàn tác.";
+"Restored %lld photos to their original folders." = "Đã đưa %lld ảnh về thư mục cũ.";
+"Sort Photos by Month" = "Sắp xếp ảnh theo tháng";
