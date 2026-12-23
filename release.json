@@ -3,7 +3,7 @@
   "version": "3.3.1",
   "tag": "v3.3.1",
   "channel": "stable",
-  "status": "ready-to-publish",
+  "status": "published",
   "minimumMacOS": "13.0",
   "architectures": [
     "arm64",
@@ -24,5 +24,6 @@
   "releaseURL": "https://github.com/thangldw/macinity/releases/tag/v3.3.1",
   "downloadURL": "https://github.com/thangldw/macinity/releases/download/v3.3.1/Macinity-3.3.1.dmg",
   "checksumURL": "https://github.com/thangldw/macinity/releases/download/v3.3.1/Macinity-3.3.1.dmg.sha256",
+  "publishedAt": "2026-12-23T00:35:03Z",
   "publishedDMGSHA256": "168d6060f12b54a319b6ba46cc316ed9d593c0217801287c2081099a0d868a23"
 }
