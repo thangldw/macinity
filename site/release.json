@@ -3,7 +3,8 @@
   "version": "3.6.3",
   "tag": "v3.6.3",
   "channel": "stable",
-  "status": "ready-to-publish",
+  "status": "published",
+  "publishedAt": "2026-12-23T06:31:35Z",
   "minimumMacOS": "13.0",
   "architectures": [
     "arm64",
