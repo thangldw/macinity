@@ -5,13 +5,7 @@ import SwiftUI
 
 @MainActor
 final class NoteImagesViewModel: ObservableObject {
-  enum Location: String, CaseIterable, Identifiable {
-    case pictures = "Pictures", desktop = "Desktop", downloads = "Downloads", documents = "Documents"
-    var id: String { rawValue }
-    var url: URL { FileManager.default.homeDirectoryForCurrentUser.appendingPathComponent(rawValue) }
-  }
-
-  @Published var location: Location = .downloads {
+  @Published var location: ScanFolder = .downloads {
     didSet { if oldValue != location { reset() } }
   }
   @Published var filter: NoteImageKind?

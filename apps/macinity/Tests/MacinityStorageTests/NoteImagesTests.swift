@@ -77,6 +77,17 @@ final class NoteImagesTests: XCTestCase {
     XCTAssertNil(byName["notes.txt"])
   }
 
+  func testRecognitionFailureIsReportedNotTreatedAsNoText() throws {
+    let root = try tempRoot()
+    defer { try? FileManager.default.removeItem(at: root) }
+    try writePNG(root.appendingPathComponent("a.png"))
+    try writePNG(root.appendingPathComponent("b.png"), size: 300)
+    XCTAssertEqual(NoteImageFinder().scan(root: root, recognize: { _ in nil }).unreadable, 2)
+    let empty = NoteImageFinder().scan(root: root, recognize: { _ in ("", false) })
+    XCTAssertEqual(empty.unreadable, 0)
+    XCTAssertEqual(empty.ocrCount, 2)
+  }
+
   func testPhotoOfTextIsRecognisedAndSearchable() throws {
     let root = try tempRoot()
     defer { try? FileManager.default.removeItem(at: root) }

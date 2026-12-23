@@ -22,10 +22,11 @@ public struct NoteImagesUtilityView: View {
           "Finds screenshots, photos of text (notes, receipts, whiteboards), exact copies and damaged images. Text is read on this Mac only and kept in memory while you review. Nothing is deleted: chosen files go to the Trash and can be restored."
         )
       ).font(.caption).foregroundStyle(.secondary)
+      Text(L10n.text("Files stored only in the cloud are skipped, so nothing is downloaded."))
+        .font(.caption).foregroundStyle(.secondary)
+      ScanFolderPicker(selection: $model.location, presets: ScanFolder.imagePresets)
+        .disabled(model.isTrashing)
       HStack(spacing: 12) {
-        Picker(L10n.text("Folder"), selection: $model.location) {
-          ForEach(NoteImagesViewModel.Location.allCases) { Text($0.rawValue).tag($0) }
-        }.frame(maxWidth: 220)
         Button(L10n.text("Scan")) { model.scan() }.disabled(model.isScanning || model.isTrashing)
         if model.isScanning {
           ProgressView().controlSize(.small)
@@ -37,6 +38,13 @@ public struct NoteImagesUtilityView: View {
       if let message = model.summary { Text(message).font(.callout) }
       if let error = model.errorMessage { Text(error).font(.caption).foregroundStyle(.red) }
       if let result = model.result {
+        if result.unreadable > 0 {
+          Text(
+            String(
+              format: L10n.text("macOS could not read text in %lld images. Quit and reopen Macinity, then scan again."),
+              result.unreadable)
+          ).font(.callout).foregroundStyle(MacinityTheme.caution)
+        }
         HStack(spacing: 8) {
           chip(nil, L10n.text("All"), result.images.count)
           ForEach(NoteImageKind.allCases) { kind in chip(kind, title(kind), result.count(kind)) }

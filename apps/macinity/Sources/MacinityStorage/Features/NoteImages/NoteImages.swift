@@ -28,6 +28,8 @@ struct NoteImageScanResult: Sendable {
   let visited: Int
   let ocrCount: Int
   let truncated: Bool
+  /// Images macOS failed to read; they may hold text that is missing from the list.
+  var unreadable = 0
   func count(_ kind: NoteImageKind) -> Int { images.filter { $0.kinds.contains(kind) }.count }
 }
 
@@ -85,7 +87,8 @@ struct NoteImageFinder: Sendable {
   static let largestImageBytes: Int64 = 80 * 1_048_576
 
   func scan(
-    root: URL, now: Date = Date(), isCancelled: @Sendable () -> Bool = { false }
+    root: URL, now: Date = Date(), isCancelled: @Sendable () -> Bool = { false },
+    recognize: @Sendable (URL) -> (text: String, heavy: Bool)? = { NoteImageFinder.recognizeText(at: $0) }
   ) -> NoteImageScanResult {
     var images: [NoteImage] = []
     var visited = 0
@@ -105,7 +108,8 @@ struct NoteImageFinder: Sendable {
       guard NoteImageRules.imageExtensions.contains(url.pathExtension.lowercased()),
         !PhotoTrashService.isInsideTrash(url),
         let values = try? url.resourceValues(forKeys: Set(keys)),
-        values.isRegularFile == true, values.isSymbolicLink != true
+        values.isRegularFile == true, values.isSymbolicLink != true,
+        !ScanFolder.isOnlineOnly(url)
       else { continue }
       visited += 1
       if images.count >= Self.maximumImages { truncated = true; break }
@@ -150,7 +154,11 @@ struct NoteImageFinder: Sendable {
       var position = worker
       while position < urls.count {
         if isCancelled() { return }
-        outputs.set(position, Self.recognizeText(at: urls[position]))
+        if let output = recognize(urls[position]) {
+          outputs.set(position, output)
+        } else {
+          outputs.recordFailure()
+        }
         position += workers
       }
     }
@@ -165,7 +173,8 @@ struct NoteImageFinder: Sendable {
     images = images.filter { !$0.kinds.isEmpty }
     images.sort { ($0.modifiedAt ?? .distantPast) > ($1.modifiedAt ?? .distantPast) }
     return NoteImageScanResult(
-      images: images, visited: visited, ocrCount: ocrCount, truncated: truncated)
+      images: images, visited: visited, ocrCount: ocrCount, truncated: truncated,
+      unreadable: outputs.failures)
   }
 
   private func isScreenCapture(_ url: URL) -> Bool {
@@ -215,7 +224,9 @@ struct NoteImageFinder: Sendable {
 
   private static let preferredLanguages = ["ja-JP", "vi-VT", "zh-Hans", "en-US"]
 
-  static func recognizeText(at url: URL) -> (text: String, heavy: Bool) {
+  /// Nil means macOS could not run text recognition, which is not the same as finding no text.
+  /// Such a failure lasts until the app is reopened, so retrying here does not help.
+  static func recognizeText(at url: URL) -> (text: String, heavy: Bool)? {
     guard let source = CGImageSourceCreateWithURL(url as CFURL, nil),
       let image = CGImageSourceCreateThumbnailAtIndex(
         source, 0,
@@ -234,7 +245,7 @@ struct NoteImageFinder: Sendable {
     request.recognitionLanguages = preferredLanguages.filter(supported.contains)
     guard (try? VNImageRequestHandler(cgImage: image).perform([request])) != nil,
       let results = request.results
-    else { return ("", false) }
+    else { return nil }
     var observations: [(characters: Int, box: CGRect)] = []
     var lines: [String] = []
     for observation in results {
@@ -257,6 +268,9 @@ struct NoteImageFinder: Sendable {
 private final class OCRResults: @unchecked Sendable {
   private let lock = NSLock()
   private var values: [(text: String, heavy: Bool)?]
+  private var failed = 0
+  var failures: Int { lock.lock(); defer { lock.unlock() }; return failed }
+  func recordFailure() { lock.lock(); failed += 1; lock.unlock() }
   init(count: Int) { values = Array(repeating: nil, count: count) }
   func set(_ index: Int, _ value: (text: String, heavy: Bool)) { lock.lock(); values[index] = value; lock.unlock() }
   func get(_ index: Int) -> (text: String, heavy: Bool)? { lock.lock(); defer { lock.unlock() }; return values[index] }
