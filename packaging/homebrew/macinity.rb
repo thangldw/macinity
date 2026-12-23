@@ -3,8 +3,8 @@
 # not notarized, so Homebrew's official cask repository would reject it.
 # `version` and `sha256` are written from release.json by scripts/sync_cask.py; do not edit them by hand.
 cask "macinity" do
-  version "3.3.2"
-  sha256 "c34b648f564dfac4f314f75c0a3915f60223f5bbb6934697f8307a5e0479a28b"
+  version "3.3.3"
+  sha256 "ea46ef368cca724fcf6502dc8ba5583ca9c7242bf1f7a258c7b15574afda7a7c"
 
   url "https://github.com/thangldw/macinity/releases/download/v#{version}/Macinity-#{version}.dmg"
   name "Macinity"

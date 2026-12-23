@@ -1,11 +1,12 @@
-# Macinity 3.3.2
+# Macinity 3.3.3
 
 ## English
 
-Macinity 3.3.2 unifies monitoring and utilities in a native Mac workspace. Developed by [thangldw](https://thangldw.github.io/) & Codex.
+Macinity 3.3.3 unifies monitoring and utilities in a native Mac workspace. Developed by [thangldw](https://thangldw.github.io/) & Codex.
 
+- New in 3.3.3: Large Files, Notes & Screenshots and Sort Photos by Month work on any folder you choose, including external disks. System, app and library-package folders are refused, and files stored only in the cloud are skipped rather than downloaded. If macOS fails to read text in images, the app now says so instead of treating them as having no text.
 - Sort Photos by Month: moves photos and videos into YYYYMM folders by date taken (else created), with a preview, no overwriting and undo of the last sort.
-- Notes & Screenshots: finds screenshots, photos of text, exact copies and damaged images; search the recognised text. New in 3.3.2: reads Japanese, Vietnamese with accents, Chinese and English, and search ignores accents. Reading happens on this Mac, at roughly 4 images per second.
+- Notes & Screenshots: finds screenshots, photos of text, exact copies and damaged images; search the recognised text. Reads Japanese, Vietnamese with accents, Chinese and English, and search ignores accents. Reading happens on this Mac, at roughly 4 images per second.
 - Large Files: finds big files you have not used for a while.
 - Battery: a plain-language verdict from macOS health, charge cycles and charging history.
 - Files removed by these tools go to the Trash and can be restored.
@@ -16,10 +17,11 @@ Current GUI performance, full VoiceOver, physical Intel/macOS 13, active Etherne
 
 ## Tiếng Việt
 
-Macinity 3.3.2 hợp nhất giám sát và tiện ích trong không gian quản lý Mac native. Phát triển bởi [thangldw](https://thangldw.github.io/) & Codex.
+Macinity 3.3.3 hợp nhất giám sát và tiện ích trong không gian quản lý Mac native. Phát triển bởi [thangldw](https://thangldw.github.io/) & Codex.
 
+- Mới trong 3.3.3: Tệp lớn, Ghi chú & ảnh chụp màn hình và Sắp xếp ảnh theo tháng dùng được với thư mục bất kỳ bạn chọn, kể cả ổ ngoài. Thư mục hệ thống, ứng dụng và gói thư viện bị từ chối; file chỉ lưu trên đám mây được bỏ qua, không tải về. Nếu macOS không đọc được chữ trong ảnh, app sẽ báo thay vì coi như ảnh không có chữ.
 - Sắp xếp ảnh theo tháng: chuyển ảnh và video vào thư mục YYYYMM theo ngày chụp (không có thì ngày tạo), có xem trước, không ghi đè và hoàn tác được lần gần nhất.
-- Ghi chú & ảnh chụp màn hình: tìm ảnh chụp màn hình, ảnh chụp chữ, bản sao y hệt và ảnh hỏng; tìm theo chữ nhận được. Mới trong 3.3.2: đọc được tiếng Nhật, tiếng Việt có dấu, tiếng Trung và tiếng Anh, tìm kiếm không cần gõ dấu. Chữ được đọc ngay trên máy, khoảng 4 ảnh mỗi giây.
+- Ghi chú & ảnh chụp màn hình: tìm ảnh chụp màn hình, ảnh chụp chữ, bản sao y hệt và ảnh hỏng; tìm theo chữ nhận được. Đọc được tiếng Nhật, tiếng Việt có dấu, tiếng Trung và tiếng Anh, tìm kiếm không cần gõ dấu. Chữ được đọc ngay trên máy, khoảng 4 ảnh mỗi giây.
 - Tệp lớn: tìm tệp lớn lâu chưa dùng.
 - Pin: đánh giá dễ hiểu từ sức khỏe macOS, số chu kỳ sạc và lịch sử sạc.
 - Tệp bị loại bởi các công cụ này được chuyển vào Thùng rác và khôi phục được.
@@ -30,10 +32,11 @@ Hiệu năng GUI hiện tại, VoiceOver đầy đủ, Intel/macOS 13 thật, Et
 
 ## 日本語
 
-Macinity 3.3.2は監視と各ツールをMac管理用のnative workspaceに統合します。[thangldw](https://thangldw.github.io/) & Codexが開発しました。
+Macinity 3.3.3は監視と各ツールをMac管理用のnative workspaceに統合します。[thangldw](https://thangldw.github.io/) & Codexが開発しました。
 
+- 3.3.3の新機能：「大きなファイル」「メモとスクリーンショット」「写真を月別に整理」で、外付けディスクを含む任意のフォルダを選べます。システム、アプリ、ライブラリパッケージのフォルダは選択できず、クラウドにのみ保存されたファイルはダウンロードせずスキップします。macOSが画像の文字を読み取れなかった場合は、文字なしと扱わずに通知します。
 - 写真を月別に整理：写真と動画を撮影日（なければ作成日）でYYYYMMフォルダへ移動します。プレビュー付きで上書きせず、直前の振り分けを取り消せます。
-- メモとスクリーンショット：スクリーンショット、文字の写真、同一コピー、破損画像を探し、認識した文字で検索できます。3.3.2の新機能：日本語、ベトナム語（声調記号付き）、中国語、英語を読み取り、検索では声調記号を無視します。読み取りはこのMac上で行い、1秒あたり約4枚です。
+- メモとスクリーンショット：スクリーンショット、文字の写真、同一コピー、破損画像を探し、認識した文字で検索できます。日本語、ベトナム語（声調記号付き）、中国語、英語を読み取り、検索では声調記号を無視します。読み取りはこのMac上で行い、1秒あたり約4枚です。
 - 大きなファイル：長く使っていない大きなファイルを探します。
 - バッテリー：macOSのヘルス情報、充電サイクル数、充電履歴に基づく平易な判定。
 - これらのツールで取り除いたファイルはゴミ箱へ移動され、復元できます。
