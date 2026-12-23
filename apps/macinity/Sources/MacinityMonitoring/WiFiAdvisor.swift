@@ -144,11 +144,12 @@ public enum WiFiAdvisor {
           && ($0.rssi ?? -100) >= -72
       })
     {
+      let band = better.band ?? "5 GHz"
       findings.append(
         .init(
           id: "band:prefer-5ghz", severity: .notice, title: "A faster band is available",
           detail:
-            "This Mac is on 2.4 GHz, but the same network is also visible on \(better.band ?? "5 GHz") with a good signal (\(better.rssi ?? 0) dBm). Joining that band is usually faster and less crowded."
+            "This Mac is on 2.4 GHz, but the same network is also visible on \(band) with a good signal (\(better.rssi ?? 0) dBm). Joining that band is usually faster and less crowded."
         ))
     }
     if let width = reading.widthMHz, width >= 40 {

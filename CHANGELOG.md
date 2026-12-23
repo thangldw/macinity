@@ -2,6 +2,10 @@
 
 ## English
 
+### Macinity 3.6.0 — 2026-12-23
+
+Ad-hoc signed, not notarized. Mac Health opens on a new Health Check page: one overall answer, then one sentence and one next step per topic. Technical notes on the health pages are folded away. Sentences in Security, Wi-Fi advice, Wi-Fi history and slowness history that appeared in English are translated, including those with values inside.
+
 ### Macinity 3.5.0 — 2026-12-23
 
 Ad-hoc signed, not notarized. Liquid Glass on macOS 26 and later for the sidebar, page tabs, search field and main buttons; cards stay solid and older macOS versions keep the previous look. Release builds now record the SDK they were built with, without which macOS kept the old window style.
@@ -52,6 +56,10 @@ Tests, source/locale checks, universal packaging and exact release artifact veri
 
 ## Tiếng Việt
 
+### Macinity 3.6.0 — 2026-12-23
+
+Ký ad-hoc, chưa notarized. Sức khỏe máy mở ra trang Khám tổng quát mới: một câu trả lời chung, rồi mỗi mục một câu và một việc nên làm. Ghi chú kỹ thuật ở các trang sức khỏe được thu gọn. Các câu còn hiện tiếng Anh ở Bảo mật, tư vấn Wi-Fi, lịch sử Wi-Fi và lịch sử máy chậm đã được dịch, kể cả câu có số liệu bên trong.
+
 ### Macinity 3.5.0 — 2026-12-23
 
 Ký ad-hoc, chưa notarized. Liquid Glass trên macOS 26 trở lên cho thanh bên, tab trang, ô tìm kiếm và nút chính; thẻ nội dung vẫn có nền đặc và macOS cũ hơn giữ giao diện trước đây. Bản phát hành nay ghi đúng SDK đã dùng để build; thiếu thông tin này, macOS giữ kiểu cửa sổ cũ.
@@ -101,6 +109,10 @@ Bundle ID/executable/module/thư mục dữ liệu hiện có giữ tương thí
 [Readiness](docs/production/RELEASE-READINESS.md) ghi tests/source/locale/universal/artifact checks. Foreground profiling/IntelmacOS 13Ethernet vật lý/full VoiceOver/Japanese copy/OS notification chưa proof. Resource deviations cũ không proofpackage mới. Release Macinity cũ giữ trong [GitHubhistory](https://github.com/thangldw/macinity/releases).
 
 ## 日本語
+
+### Macinity 3.6.0 — 2026-12-23
+
+Ad-hoc署名、未notarized。「Macの健康」は新しい健康チェックのページで開きます。全体の答えに続き、項目ごとに一文と次の操作を表示します。技術的な注記は折りたたみました。セキュリティ、Wi-Fiのアドバイス、Wi-Fi履歴、動作が遅い時間の履歴で英語のまま表示されていた文を、値を含む文も含めて翻訳しました。
 
 ### Macinity 3.5.0 — 2026-12-23
 

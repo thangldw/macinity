@@ -26,7 +26,7 @@ struct BatteryThermalView: View {
           SystemBatteryHealthView(records: model.health.archive.records)
           BatteryHistoryView(model: model.health)
           if let battery = hardware.reading.battery.value {
-            VStack(alignment: .leading, spacing: 14) {
+            MacinityDetails { VStack(alignment: .leading, spacing: 14) {
               Text(L10n.text("Battery details")).font(.title2.bold())
               let fresh =
                 hardware.reading.battery.freshness(
@@ -70,26 +70,26 @@ struct BatteryThermalView: View {
                 horizontal: false, vertical: true)
               Text("IOPowerSources · AppleSmartBattery").font(.caption).foregroundStyle(.secondary)
             }.macinitySurface()
+              Text(
+                L10n.text(
+                  "Thermal state is macOS's coarse system condition, not a temperature in °C. Macs without an internal battery report Unsupported."
+                )
+              )
+              .font(.callout).foregroundStyle(.secondary)
+              Label(
+                L10n.text("Per-process energy: Unsupported"), systemImage: "questionmark.circle"
+              )
+              .foregroundStyle(.secondary)
+            }
           }
         } else {
           Text(L10n.text("Warming up"))
         }
-        Text(
-          L10n.text(
-            "Thermal state is macOS's coarse system condition, not a temperature in °C. Macs without an internal battery report Unsupported."
-          )
-        )
-        .font(.callout).foregroundStyle(.secondary)
         Button(L10n.text("Review temperatures and fans")) {
           MacinityRuntime.shared.navigation.open(.section(.sensors))
         }.buttonStyle(.bordered)
         KeepAwakeView(monitoring: model)
         SleepInspectorView(engine: model.engine)
-        Label(
-          L10n.text("Per-process energy: Unsupported"),
-          systemImage: "questionmark.circle"
-        )
-        .foregroundStyle(.secondary)
       }.padding(28)
     }.environment(
       \.locale, AppLanguage(rawValue: languageCode)?.locale ?? AppLanguage.defaultLanguage.locale)

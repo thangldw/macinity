@@ -98,6 +98,8 @@ struct SystemBatteryHealthView: View {
       if loading { ProgressView() }
       if failed { Text(L10n.text("Unavailable")).foregroundStyle(.secondary) }
       if let report {
+        adviceCard(report)
+        Divider()
         LabeledContent(L10n.text("Battery condition"), value: condition(report.condition))
         LabeledContent(
           L10n.text("Maximum Capacity"),
@@ -105,7 +107,6 @@ struct SystemBatteryHealthView: View {
             ?? L10n.text("Unavailable"))
         Text(report.observedAt.formatted(date: .abbreviated, time: .shortened)).font(.caption)
           .foregroundStyle(.secondary)
-        adviceCard(report)
       }
       Text(
         L10n.text(
@@ -134,7 +135,6 @@ struct SystemBatteryHealthView: View {
     let advice = BatteryAdvisor.advise(
       maximumCapacity: report.maximumCapacity, cycles: cycles, condition: report.condition,
       intervals: BatteryHistoryAnalysis.intervals(records))
-    Divider()
     VStack(alignment: .leading, spacing: 8) {
       Label(
         L10n.text(advice.summary),

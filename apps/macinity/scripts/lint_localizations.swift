@@ -42,13 +42,98 @@ while let url = enumerator?.nextObject() as? URL {
   }
 }
 
+// These files build their sentences away from L10n.text, so a missing translation would show up as
+// English on screen. Every sentence in them must exist in all four languages.
+let sentenceFiles = [
+  "MacinityMonitoring/SecurityStatus.swift", "MacinityMonitoring/WiFiAdvisor.swift",
+  "MacinityMonitoring/WiFiHistory.swift", "MacinityMonitoring/SlownessHistory.swift",
+  "MacinityMonitoring/BatteryAdvisor.swift", "Macinity/SecurityStatusView.swift",
+  "Macinity/WiFiHistoryView.swift", "Macinity/WiFiHistoryViewModel.swift",
+  "Macinity/SlownessHistoryViewModel.swift", "Macinity/HealthCheckup.swift",
+  "Macinity/HealthCheckView.swift", "Macinity/HomeView.swift",
+]
+// Values reported by macOS and compared in code, never shown as they are.
+let systemValues: Set<String> = [
+  "Check Battery", "Service Battery", "Replace Now", "Replace Soon", "Gateway ICMP",
+]
+
+/// String literals of one line, with each interpolation written as %@.
+func stringLiterals(in line: String) -> [String] {
+  var result: [String] = []
+  let characters = Array(line)
+  var index = 0
+  while index < characters.count {
+    guard characters[index] == "\"" else {
+      index += 1
+      continue
+    }
+    index += 1
+    var literal = ""
+    while index < characters.count, characters[index] != "\"" {
+      if characters[index] == "\\", index + 1 < characters.count {
+        if characters[index + 1] == "(" {
+          var depth = 1
+          index += 2
+          while index < characters.count, depth > 0 {
+            depth += characters[index] == "(" ? 1 : characters[index] == ")" ? -1 : 0
+            index += 1
+          }
+          literal += "%@"
+        } else {
+          literal.append(characters[index + 1])
+          index += 2
+        }
+      } else {
+        literal.append(characters[index])
+        index += 1
+      }
+    }
+    index += 1
+    result.append(literal)
+  }
+  return result
+}
+
+let templateSource = try String(
+  contentsOf: sources.appendingPathComponent("MacinityCore/Localization.swift"), encoding: .utf8)
+let languageKeys = try ["en", "vi", "ja", "zh-Hans"].map { language in
+  (language, try strings(at: resources.appendingPathComponent("\(language).lproj/Localizable.strings"))
+    .union(language == "vi" ? [] : try strings(at: resources.appendingPathComponent("\(language).lproj/Storage.strings")))
+    .union(language == "vi" ? [] : try strings(at: resources.appendingPathComponent("\(language).lproj/Changes.strings"))))
+}
+var sentences = Set<String>()
+var sentenceProblems: [String] = []
+for file in sentenceFiles {
+  let source = try String(contentsOf: sources.appendingPathComponent(file), encoding: .utf8)
+  for line in source.split(separator: "\n")
+  where !line.drop(while: { $0 == " " }).hasPrefix("//") {
+    for literal in stringLiterals(in: String(line)) {
+      let text = literal.trimmingCharacters(in: .whitespaces)
+      guard text.contains(" "), !systemValues.contains(text),
+        text.first?.isUppercase == true || text.hasSuffix(".") || (text.hasPrefix("%@ ") && text.count > 12)
+      else { continue }
+      sentences.insert(text)
+      if text.contains("%@"), !line.contains("format:"), !templateSource.contains("\"\(text)\"") {
+        sentenceProblems.append("Missing from L10n.templates: \(text)")
+      }
+    }
+  }
+}
+for text in sentences.sorted() {
+  for (language, keys) in languageKeys where !keys.contains(text) {
+    sentenceProblems.append("Missing \(language) sentence: \(text)")
+  }
+}
+
 let missingEnglish = literalKeys.subtracting(englishKeys).sorted()
 let asciiKeys = literalKeys.filter { $0.unicodeScalars.allSatisfy(\.isASCII) }
 let missingVietnamese = Set(asciiKeys).subtracting(vietnameseKeys).sorted()
-if !missingEnglish.isEmpty || !missingVietnamese.isEmpty {
+if !missingEnglish.isEmpty || !missingVietnamese.isEmpty || !sentenceProblems.isEmpty {
+  for problem in sentenceProblems { fputs(problem + "\n", stderr) }
   for key in missingEnglish { fputs("Missing English key: \(key)\n", stderr) }
   for key in missingVietnamese { fputs("Missing Vietnamese key: \(key)\n", stderr) }
   exit(1)
 }
 
+print("PASS: \(sentences.count) composed sentences have all four languages")
 print("PASS: \(literalKeys.count) literal L10n keys have English and Vietnamese coverage")

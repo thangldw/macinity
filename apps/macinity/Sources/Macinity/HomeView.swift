@@ -33,8 +33,8 @@ struct HomeView: View {
             fileTab = "Notes & Screenshots"
             coordinator.open(.section(.fileUtilities))
           }
-          task("Is my Mac safe?", "Check the built-in protections", "lock.shield.fill", .health) {
-            coordinator.open(.section(.security))
+          task("Is my Mac all right?", "Get a quick answer in one page", "heart.fill", .health) {
+            coordinator.open(.section(.checkup))
           }
           task("Wi-Fi is acting up", "See where the connection fails", "wifi", .home) {
             coordinator.open(.section(.networkTools))

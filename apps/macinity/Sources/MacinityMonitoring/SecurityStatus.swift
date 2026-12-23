@@ -130,7 +130,8 @@ public enum SecurityStatus {
     var advice = ""
     if let pending, pending > 0 {
       state = .warning
-      detail = "\(pending) software update\(pending == 1 ? "" : "s") waiting."
+      detail =
+        pending == 1 ? "1 software update waiting." : "\(pending) software updates waiting."
       advice = "Install updates: security fixes arrive through them."
     } else if pending == nil {
       state = .unknown

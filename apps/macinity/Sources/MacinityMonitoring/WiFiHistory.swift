@@ -268,9 +268,10 @@ public enum WiFiHistoryAnalysis {
             "Frequent roaming between access points of one network can cause short stalls. If this Mac mostly stays in one place, the signals from two access points may be similar."
         ))
     }
-    if let hour = summary.worstHour {
+    if let worst = summary.worstHour {
+      let hour = worst < 10 ? "0\(worst)" : "\(worst)"
       result.append(
-        WiFiFinding(id: "history.worstHour", severity: .info, title: "Weakest around \(String(format: "%02d", hour)):00",
+        WiFiFinding(id: "history.worstHour", severity: .info, title: "Weakest around \(hour):00",
           detail:
             "Signal was weak most often in this hour of the day. Neighbouring networks or household devices may be busiest then."
         ))
