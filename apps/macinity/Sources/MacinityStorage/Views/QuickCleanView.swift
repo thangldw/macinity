@@ -6,80 +6,31 @@ struct QuickCleanView: View {
   @State private var showsConfirmation = false
   @State private var showsErrors = false
   @State private var showsPurgeConfirmation = false
+  @State private var showsItems = false
 
   var body: some View {
-    VStack(spacing: 0) {
-      PageHeader(
-        title: "Dọn nhanh",
-        subtitle: "Cache, log và dữ liệu build có thể tạo lại",
-        symbol: "sparkles",
-        value: ByteCount.string(model.selectedBytes),
-        valueLabel: "đang được chọn"
-      )
-      Divider()
-      List {
-        Section("Hạng mục") {
-          ForEach($model.rows) { $row in
-            HStack(spacing: 14) {
-              Toggle("", isOn: $row.isSelected).toggleStyle(.checkbox).labelsHidden().disabled(
-                model.isWorking)
-              Image(systemName: row.target.symbol).frame(width: 24).foregroundStyle(MacinityTheme.info)
-              VStack(alignment: .leading, spacing: 3) {
-                HStack(spacing: 7) {
-                  Text(L10n.text(row.target.name)).fontWeight(.medium)
-                  Label(
-                    L10n.text(row.target.confidence.title),
-                    systemImage: row.target.confidence.symbol
-                  )
-                  .font(.caption2)
-                  .foregroundStyle(
-                    row.target.confidence == .safe
-                      ? MacinityTheme.positive : row.target.confidence == .review ? MacinityTheme.caution : MacinityTheme.critical)
-                }
-                Text(L10n.text(row.issue ?? row.target.detail))
-                  .font(.caption)
-                  .foregroundStyle(row.issue == nil ? Color.secondary : MacinityTheme.critical)
-                Text(L10n.text(row.target.confidenceReason))
-                  .font(.caption2)
-                  .foregroundStyle(.secondary)
-              }
-              Spacer()
-              Text(model.hasScanned ? ByteCount.string(row.bytes) : "—").foregroundStyle(.secondary)
-                .monospacedDigit()
+    ScrollView {
+      VStack(spacing: 18) {
+        hero
+        if let summary = model.cleanupSummary {
+          Text(L10n.text(summary)).font(.callout).foregroundStyle(MacinityTheme.positive)
+            .multilineTextAlignment(.center)
+        }
+        DisclosureGroup(isExpanded: $showsItems) {
+          VStack(spacing: 0) {
+            ForEach($model.rows) { $row in
+              itemRow($row)
+              Divider()
             }
-            .padding(.vertical, 6)
-          }
+          }.padding(.top, 8)
+        } label: {
+          Text(L10n.text("Choose what gets cleaned")).font(.headline)
         }
+        .macinitySurface(padding: 16)
       }
-      .listStyle(.inset)
-      Divider()
-      HStack(spacing: 12) {
-        if model.isWorking { ProgressView().controlSize(.small) }
-        VStack(alignment: .leading, spacing: 2) {
-          Text(L10n.text(model.status)).font(.callout)
-          if let summary = model.cleanupSummary {
-            Text(L10n.text(summary)).font(.caption).foregroundStyle(MacinityTheme.positive)
-          }
-        }
-        Spacer()
-        Button("Quét lại") { model.scan() }.disabled(model.isWorking)
-        if !model.pendingTrashMoves.isEmpty {
-          Button("Xóa hẳn \(ByteCount.string(model.pendingTrashBytes)) để giải phóng ngay") {
-            showsPurgeConfirmation = true
-          }
-          .disabled(model.isWorking)
-        }
-        Button("Chạy thử") { model.previewSelected() }
-          .help("Xem chính xác những gì sẽ bị dọn mà không thay đổi gì")
-          .disabled(model.isWorking || !model.hasScanned || model.selectedCount == 0)
-        Button("Dọn dẹp…") { showsConfirmation = true }
-          .buttonStyle(.borderedProminent)
-          .disabled(
-            model.isWorking || !model.hasScanned || model.selectedCount == 0
-              || model.selectedBytes == 0)
-      }
-      .padding(18)
+      .frame(maxWidth: 760).padding(24).frame(maxWidth: .infinity)
     }
+    .onAppear { if !model.hasScanned { model.scan() } }
     .sheet(
       isPresented: Binding(
         get: { model.dryRunReport != nil }, set: { if !$0 { model.dryRunReport = nil } })
@@ -111,5 +62,82 @@ struct QuickCleanView: View {
       Text(L10n.text(model.errorDetails ?? ""))
     }
     .onChange(of: model.errorDetails) { showsErrors = $0 != nil }
+  }
+
+  private var canClean: Bool {
+    !model.isWorking && model.hasScanned && model.selectedCount > 0 && model.selectedBytes > 0
+  }
+
+  /// One number and one button. Cleaning moves to the Trash, so freeing the space is a second,
+  /// separately confirmed step.
+  private var hero: some View {
+    VStack(spacing: 12) {
+      Image(systemName: "sparkles").font(.system(size: 36, weight: .semibold))
+        .foregroundStyle(MacinityTheme.accent).accessibilityHidden(true)
+      if !model.hasScanned || model.isWorking {
+        ProgressView()
+        Text(L10n.text(model.status)).font(.title3).foregroundStyle(MacinityTheme.secondary)
+      } else if model.selectedBytes > 0 {
+        Text(ByteCount.string(model.selectedBytes))
+          .font(.system(size: 52, weight: .bold)).monospacedDigit()
+        Text(L10n.text("ready to clean from caches, logs and build leftovers"))
+          .foregroundStyle(MacinityTheme.secondary).multilineTextAlignment(.center)
+      } else {
+        Text(L10n.text("Nothing to clean right now")).font(.title.bold())
+      }
+      Button {
+        showsConfirmation = true
+      } label: {
+        Text(L10n.text("Clean now")).font(.title3.bold())
+          .padding(.horizontal, 32).padding(.vertical, 6)
+      }
+      .buttonStyle(.borderedProminent).controlSize(.large).disabled(!canClean)
+      if !model.pendingTrashMoves.isEmpty {
+        Button {
+          showsPurgeConfirmation = true
+        } label: {
+          Text(
+            String(
+              format: L10n.text("Free %@ now"), ByteCount.string(model.pendingTrashBytes)))
+        }
+        .controlSize(.large).disabled(model.isWorking)
+      }
+      HStack(spacing: 18) {
+        Button(L10n.text("See what will be cleaned")) { model.previewSelected() }
+          .disabled(model.isWorking || !model.hasScanned || model.selectedCount == 0)
+        Button(L10n.text("Scan again")) { model.scan() }.disabled(model.isWorking)
+      }.buttonStyle(.link)
+    }
+    .frame(maxWidth: .infinity)
+    .macinitySurface(padding: 28)
+  }
+
+  private func itemRow(_ row: Binding<TargetRow>) -> some View {
+    let value = row.wrappedValue
+    return HStack(spacing: 14) {
+      Toggle("", isOn: row.isSelected).toggleStyle(.checkbox).labelsHidden()
+        .disabled(model.isWorking)
+      Image(systemName: value.target.symbol).frame(width: 24).foregroundStyle(MacinityTheme.info)
+      VStack(alignment: .leading, spacing: 3) {
+        HStack(spacing: 7) {
+          Text(L10n.text(value.target.name)).fontWeight(.medium)
+          Label(
+            L10n.text(value.target.confidence.title), systemImage: value.target.confidence.symbol
+          )
+          .font(.caption2)
+          .foregroundStyle(
+            value.target.confidence == .safe
+              ? MacinityTheme.positive
+              : value.target.confidence == .review ? MacinityTheme.caution : MacinityTheme.critical)
+        }
+        Text(L10n.text(value.issue ?? value.target.detail)).font(.caption)
+          .foregroundStyle(value.issue == nil ? Color.secondary : MacinityTheme.critical)
+        Text(L10n.text(value.target.confidenceReason)).font(.caption2).foregroundStyle(.secondary)
+      }
+      Spacer()
+      Text(model.hasScanned ? ByteCount.string(value.bytes) : "—")
+        .foregroundStyle(.secondary).monospacedDigit()
+    }
+    .padding(.vertical, 8)
   }
 }

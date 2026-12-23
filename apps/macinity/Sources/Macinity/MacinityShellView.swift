@@ -34,7 +34,7 @@ enum MacinitySection: String, CaseIterable, Identifiable {
 
   var title: String {
     switch self {
-    case .home: L10n.text("Action Center")
+    case .home: L10n.text("Home")
     case .diagnostics: L10n.text("Smart Diagnostics")
     case .security: L10n.text("Security")
     case .processes: L10n.text("Processes")
@@ -104,13 +104,6 @@ struct MacinityShellView: View {
     self.coordinator = coordinator
   }
 
-  private var selection: Binding<MacinitySection?> {
-    Binding(
-      get: { coordinator.selectedSection },
-      set: { if let section = $0 { coordinator.open(.section(section)) } }
-    )
-  }
-
   var body: some View {
     NavigationSplitView {
       VStack(spacing: 0) {
@@ -143,29 +136,11 @@ struct MacinityShellView: View {
         .buttonStyle(.plain).keyboardShortcut("k", modifiers: .command)
         .padding(.horizontal, 20).padding(.bottom, 10)
         Divider().padding(.horizontal, 16)
-        List(selection: selection) {
-          ForEach(MacinityArea.allCases) { area in
-            Section {
-              ForEach(area.sections) { section in
-                sidebarLabel(section.title, symbol: section.symbol)
-                  .font(
-                    .system(
-                      size: 13,
-                      weight: coordinator.selectedSection == section ? .semibold : .regular)
-                  )
-                  .padding(.vertical, 3)
-                  .listRowInsets(EdgeInsets(top: 2, leading: 12, bottom: 2, trailing: 12))
-                  .tag(section)
-              }
-            } header: {
-              Text(area.title).font(.caption.weight(.semibold))
-                .foregroundStyle(MacinityTheme.secondary)
-            }
-          }
+        ScrollView {
+          VStack(spacing: 4) {
+            ForEach(MacinityArea.allCases) { area in areaButton(area) }
+          }.padding(.horizontal, 14).padding(.vertical, 12)
         }
-        .listStyle(.sidebar)
-        .scrollContentBackground(.hidden)
-        .environment(\.defaultMinListRowHeight, 30)
         VStack(alignment: .leading, spacing: 12) {
           Divider()
           if #available(macOS 14.0, *) {
@@ -190,6 +165,7 @@ struct MacinityShellView: View {
       .navigationSplitViewColumnWidth(min: 220, ideal: 240, max: 280)
     } detail: {
       VStack(spacing: 0) {
+        areaTabs
         detailView.frame(maxWidth: .infinity, maxHeight: .infinity)
       }
       // Bound the column's minimum-width proposal before wrapped copy is measured.
@@ -203,6 +179,7 @@ struct MacinityShellView: View {
       AppLanguage(rawValue: languageCode)?.locale ?? AppLanguage.defaultLanguage.locale
     )
     .tint(MacinityTheme.action)
+    .fontDesign(.rounded)
     .background(MainWindowMarker())
     .frame(minWidth: 960, minHeight: 640)
     .task {
@@ -239,6 +216,64 @@ struct MacinityShellView: View {
         showsOnboarding = false
       }
       .interactiveDismissDisabled()
+    }
+  }
+
+  private func areaButton(_ area: MacinityArea) -> some View {
+    let selected = coordinator.selectedSection.area == area
+    return Button {
+      coordinator.openArea(area)
+    } label: {
+      HStack(spacing: 12) {
+        Image(systemName: area.symbol)
+          .font(.system(size: 14, weight: .semibold)).foregroundStyle(.white)
+          .frame(width: 30, height: 30)
+          .background(area.tint, in: RoundedRectangle(cornerRadius: 10))
+          .accessibilityHidden(true)
+        Text(area.title).font(.system(size: 14, weight: selected ? .bold : .medium))
+          .fixedSize(horizontal: false, vertical: true)
+        Spacer(minLength: 0)
+      }
+      .padding(.horizontal, 10).padding(.vertical, 8)
+      .background(
+        selected ? MacinityTheme.accentSoft : Color.clear,
+        in: RoundedRectangle(cornerRadius: MacinityTheme.compactRadius)
+      )
+      .contentShape(Rectangle())
+    }
+    .buttonStyle(.plain)
+    .accessibilityAddTraits(selected ? [.isSelected] : [])
+  }
+
+  /// The pages of the current area, so the sidebar can stay short.
+  @ViewBuilder
+  private var areaTabs: some View {
+    let sections = coordinator.selectedSection.area.sections
+    if sections.count > 1 {
+      ScrollView(.horizontal, showsIndicators: false) {
+        HStack(spacing: 8) {
+          ForEach(sections) { section in
+            let selected = coordinator.selectedSection == section
+            Button {
+              coordinator.open(.section(section))
+            } label: {
+              Label(section.title, systemImage: section.symbol)
+                .font(.system(size: 13, weight: selected ? .semibold : .regular))
+                .padding(.horizontal, 14).padding(.vertical, 7)
+                .foregroundStyle(selected ? Color.white : MacinityTheme.ink)
+                .background(selected ? MacinityTheme.action : MacinityTheme.surface, in: Capsule())
+                .overlay {
+                  Capsule().stroke(selected ? Color.clear : MacinityTheme.border)
+                    .allowsHitTesting(false)
+                }
+                .contentShape(Capsule())
+            }
+            .buttonStyle(.plain)
+            .accessibilityAddTraits(selected ? [.isSelected] : [])
+          }
+        }.padding(.horizontal, 28).padding(.vertical, 12)
+      }
+      Divider()
     }
   }
 

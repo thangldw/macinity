@@ -1,10 +1,11 @@
-# Macinity 3.3.4
+# Macinity 3.4.0
 
 ## English
 
-Macinity 3.3.4 unifies monitoring and utilities in a native Mac workspace. Developed by [thangldw](https://thangldw.github.io/) & Codex.
+Macinity 3.4.0 unifies monitoring and utilities in a native Mac workspace. Developed by [thangldw](https://thangldw.github.io/) & Codex.
 
-- New in 3.3.4: Duplicate Files, photo review and Storage Analyzer use the same folder menu. Duplicate Files and photo review skip files stored only in the cloud, hidden folders and app data in ~/Library, and Stop now really stops a duplicate scan.
+- New in 3.4.0: a friendlier design. The sidebar has six areas (Home, Clean & Organize, Mac Health, What's Running, Network & Devices, Toolbox), Home says how the Mac is doing in everyday words and offers common tasks, and Storage opens on a one-button cleanup.
+- Duplicate Files, photo review and Storage Analyzer use the same folder menu. Duplicate Files and photo review skip files stored only in the cloud, hidden folders and app data in ~/Library, and Stop now really stops a duplicate scan.
 - Large Files, Notes & Screenshots and Sort Photos by Month work on any folder you choose, including external disks. System, app and library-package folders are refused, and files stored only in the cloud are skipped rather than downloaded. If macOS fails to read text in images, the app now says so instead of treating them as having no text.
 - Sort Photos by Month: moves photos and videos into YYYYMM folders by date taken (else created), with a preview, no overwriting and undo of the last sort.
 - Notes & Screenshots: finds screenshots, photos of text, exact copies and damaged images; search the recognised text. Reads Japanese, Vietnamese with accents, Chinese and English, and search ignores accents. Reading happens on this Mac, at roughly 4 images per second.
@@ -18,9 +19,10 @@ Current GUI performance, full VoiceOver, physical Intel/macOS 13, active Etherne
 
 ## Tiếng Việt
 
-Macinity 3.3.4 hợp nhất giám sát và tiện ích trong không gian quản lý Mac native. Phát triển bởi [thangldw](https://thangldw.github.io/) & Codex.
+Macinity 3.4.0 hợp nhất giám sát và tiện ích trong không gian quản lý Mac native. Phát triển bởi [thangldw](https://thangldw.github.io/) & Codex.
 
-- Mới trong 3.3.4: Tệp trùng lặp, duyệt ảnh giống nhau và Phân tích dung lượng dùng chung menu chọn thư mục. Tệp trùng lặp và duyệt ảnh bỏ qua file chỉ có trên đám mây, thư mục ẩn và dữ liệu ứng dụng trong ~/Library; nút Dừng giờ dừng hẳn việc quét tệp trùng.
+- Mới trong 3.4.0: giao diện thân thiện hơn. Thanh bên còn sáu khu vực (Trang chủ, Dọn dẹp & sắp xếp, Sức khỏe máy, Đang chạy gì, Mạng & thiết bị, Hộp công cụ), Trang chủ nói tình trạng máy bằng lời dễ hiểu và đưa ra các việc hay làm, còn Dung lượng mở ra màn dọn dẹp một nút bấm.
+- Tệp trùng lặp, duyệt ảnh giống nhau và Phân tích dung lượng dùng chung menu chọn thư mục. Tệp trùng lặp và duyệt ảnh bỏ qua file chỉ có trên đám mây, thư mục ẩn và dữ liệu ứng dụng trong ~/Library; nút Dừng giờ dừng hẳn việc quét tệp trùng.
 - Tệp lớn, Ghi chú & ảnh chụp màn hình và Sắp xếp ảnh theo tháng dùng được với thư mục bất kỳ bạn chọn, kể cả ổ ngoài. Thư mục hệ thống, ứng dụng và gói thư viện bị từ chối; file chỉ lưu trên đám mây được bỏ qua, không tải về. Nếu macOS không đọc được chữ trong ảnh, app sẽ báo thay vì coi như ảnh không có chữ.
 - Sắp xếp ảnh theo tháng: chuyển ảnh và video vào thư mục YYYYMM theo ngày chụp (không có thì ngày tạo), có xem trước, không ghi đè và hoàn tác được lần gần nhất.
 - Ghi chú & ảnh chụp màn hình: tìm ảnh chụp màn hình, ảnh chụp chữ, bản sao y hệt và ảnh hỏng; tìm theo chữ nhận được. Đọc được tiếng Nhật, tiếng Việt có dấu, tiếng Trung và tiếng Anh, tìm kiếm không cần gõ dấu. Chữ được đọc ngay trên máy, khoảng 4 ảnh mỗi giây.
@@ -34,9 +36,10 @@ Hiệu năng GUI hiện tại, VoiceOver đầy đủ, Intel/macOS 13 thật, Et
 
 ## 日本語
 
-Macinity 3.3.4は監視と各ツールをMac管理用のnative workspaceに統合します。[thangldw](https://thangldw.github.io/) & Codexが開発しました。
+Macinity 3.4.0は監視と各ツールをMac管理用のnative workspaceに統合します。[thangldw](https://thangldw.github.io/) & Codexが開発しました。
 
-- 3.3.4の新機能：重複ファイル、写真の確認、容量分析で同じフォルダメニューを使えます。重複ファイルと写真の確認は、クラウドのみのファイル、隠しフォルダ、~/Library内のアプリデータをスキップし、「停止」で重複スキャンが確実に止まります。
+- 3.4.0の新機能：親しみやすいデザイン。サイドバーは6つのエリアになり、ホームはMacの状態を平易な言葉で伝えてよく使う操作を表示し、ストレージはワンボタンの掃除画面で開きます。
+- 重複ファイル、写真の確認、容量分析で同じフォルダメニューを使えます。重複ファイルと写真の確認は、クラウドのみのファイル、隠しフォルダ、~/Library内のアプリデータをスキップし、「停止」で重複スキャンが確実に止まります。
 - 「大きなファイル」「メモとスクリーンショット」「写真を月別に整理」で、外付けディスクを含む任意のフォルダを選べます。システム、アプリ、ライブラリパッケージのフォルダは選択できず、クラウドにのみ保存されたファイルはダウンロードせずスキップします。macOSが画像の文字を読み取れなかった場合は、文字なしと扱わずに通知します。
 - 写真を月別に整理：写真と動画を撮影日（なければ作成日）でYYYYMMフォルダへ移動します。プレビュー付きで上書きせず、直前の振り分けを取り消せます。
 - メモとスクリーンショット：スクリーンショット、文字の写真、同一コピー、破損画像を探し、認識した文字で検索できます。日本語、ベトナム語（声調記号付き）、中国語、英語を読み取り、検索では声調記号を無視します。読み取りはこのMac上で行い、1秒あたり約4枚です。

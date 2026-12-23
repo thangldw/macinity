@@ -10,8 +10,8 @@ public enum StorageDestination: String, CaseIterable, Sendable {
 }
 
 private enum StorageWorkspaceSection: String, CaseIterable, Identifiable {
-  case guardian = "Disk Guardian"
   case cleanup = "Dọn nhanh"
+  case guardian = "Disk Guardian"
   case analyzer = "Phân tích dung lượng"
   case duplicates = "Tệp trùng lặp"
   case similarPhotos = "Ảnh tương tự"
@@ -38,7 +38,7 @@ public struct StorageModuleView: View {
   private let destination: StorageDestination
   private let focusPath: String?
   private let applicationActivity: ((URL) -> AnyView)?
-  @State private var workspaceSection: StorageWorkspaceSection = .guardian
+  @State private var workspaceSection: StorageWorkspaceSection = .cleanup
   @StateObject private var diskGuardian = DiskGuardianViewModel()
   @StateObject private var cleaner = CleanerViewModel()
   @StateObject private var analyzer = AnalyzerViewModel()

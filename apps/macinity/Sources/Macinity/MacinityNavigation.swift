@@ -1,55 +1,62 @@
 import MacinityCore
 import SwiftUI
 
-/// Product areas group existing routes without changing persisted route identities.
+/// Product areas group existing routes by what the person wants to do, without changing
+/// persisted route identities.
 enum MacinityArea: String, CaseIterable, Identifiable {
-  case overview, mac, thermals, software, files, network
+  case home, clean, health, activity, connect, tools
   var id: String { rawValue }
 
   var title: String {
     switch self {
-    case .overview: L10n.text("Overview")
-    case .mac: L10n.text("My Mac")
-    case .thermals: L10n.text("Thermals")
-    case .software: L10n.text("Software")
-    case .files: L10n.text("Files")
-    case .network: L10n.text("Network")
+    case .home: L10n.text("Home")
+    case .clean: L10n.text("Clean & Organize")
+    case .health: L10n.text("Mac Health")
+    case .activity: L10n.text("What's Running")
+    case .connect: L10n.text("Network & Devices")
+    case .tools: L10n.text("Toolbox")
     }
   }
 
   var symbol: String {
     switch self {
-    case .overview: "house"
-    case .mac: "laptopcomputer"
-    case .thermals: "thermometer.medium"
-    case .software: "square.grid.2x2"
-    case .files: "folder"
-    case .network: "network"
+    case .home: "house.fill"
+    case .clean: "sparkles"
+    case .health: "heart.fill"
+    case .activity: "waveform.path.ecg"
+    case .connect: "wifi"
+    case .tools: "wrench.and.screwdriver.fill"
     }
+  }
+
+  var tint: Color {
+    let index: Int
+    switch self {
+    case .home: index = 0
+    case .clean: index = 6
+    case .health: index = 3
+    case .activity: index = 2
+    case .connect: index = 1
+    case .tools: index = 5
+    }
+    return MacinityTheme.tileSeries[index]
   }
 
   var sections: [MacinitySection] {
     switch self {
-    case .overview: [.home, .diagnostics, .security, .healthHistory, .changes]
-    case .mac: [.hardware, .devices, .cpuMemory, .workspaces, .clipboard]
-    case .thermals: [.sensors, .batteryThermal]
-    case .software: [.applications, .developerTools, .startup, .processes, .projects]
-    case .files: [.diskActivity, .externalDrives, .fileUtilities, .storage, .recovery]
-    case .network: [.networkTools, .networkActivity]
+    case .home: [.home]
+    case .clean: [.storage, .fileUtilities, .applications, .projects, .recovery]
+    case .health: [.diagnostics, .security, .batteryThermal, .sensors, .healthHistory]
+    case .activity: [.processes, .cpuMemory, .diskActivity, .networkActivity, .changes]
+    case .connect: [.networkTools, .devices, .externalDrives, .hardware]
+    case .tools: [.workspaces, .clipboard, .startup, .developerTools]
     }
   }
 }
 
 extension MacinitySection {
   var area: MacinityArea {
-    switch self {
-    case .home, .diagnostics, .security, .healthHistory, .changes: .overview
-    case .hardware, .devices, .cpuMemory, .workspaces, .clipboard: .mac
-    case .sensors, .batteryThermal: .thermals
-    case .applications, .developerTools, .startup, .processes, .projects: .software
-    case .diskActivity, .externalDrives, .fileUtilities, .storage, .recovery: .files
-    case .networkTools, .networkActivity: .network
-    }
+    MacinityArea.allCases.first { $0.sections.contains(self) } ?? .home
   }
 
   static func matching(_ query: String) -> [Self] {
