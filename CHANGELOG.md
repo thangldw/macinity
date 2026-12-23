@@ -2,6 +2,10 @@
 
 ## English
 
+### Macinity 3.4.0 — 2026-12-23
+
+Ad-hoc signed, not notarized. Friendlier design: the sidebar has six areas with page tabs, Home states how the Mac is doing in everyday words and offers common tasks, and Storage opens on a one-button cleanup.
+
 ### Macinity 3.3.4 — 2026-12-23
 
 Ad-hoc signed, not notarized. Duplicate Files, photo review and Storage Analyzer use the shared folder menu. Duplicate Files and photo review skip online-only cloud files, hidden folders and app data in ~/Library, and refuse system folders. Stop now stops a running duplicate scan.
@@ -44,6 +48,10 @@ Tests, source/locale checks, universal packaging and exact release artifact veri
 
 ## Tiếng Việt
 
+### Macinity 3.4.0 — 2026-12-23
+
+Ký ad-hoc, chưa notarized. Giao diện thân thiện hơn: thanh bên còn sáu khu vực với các tab trang, Trang chủ nói tình trạng máy bằng lời dễ hiểu và đưa ra việc hay làm, Dung lượng mở ra màn dọn dẹp một nút bấm.
+
 ### Macinity 3.3.4 — 2026-12-23
 
 Ký ad-hoc, chưa notarized. Tệp trùng lặp, duyệt ảnh và Phân tích dung lượng dùng chung menu chọn thư mục. Tệp trùng lặp và duyệt ảnh bỏ qua file chỉ có trên đám mây, thư mục ẩn và dữ liệu ứng dụng trong ~/Library, đồng thời từ chối thư mục hệ thống. Nút Dừng giờ dừng hẳn việc quét tệp trùng.
@@ -85,6 +93,10 @@ Bundle ID/executable/module/thư mục dữ liệu hiện có giữ tương thí
 [Readiness](docs/production/RELEASE-READINESS.md) ghi tests/source/locale/universal/artifact checks. Foreground profiling/IntelmacOS 13Ethernet vật lý/full VoiceOver/Japanese copy/OS notification chưa proof. Resource deviations cũ không proofpackage mới. Release Macinity cũ giữ trong [GitHubhistory](https://github.com/thangldw/macinity/releases).
 
 ## 日本語
+
+### Macinity 3.4.0 — 2026-12-23
+
+Ad-hoc署名、未notarized。親しみやすいデザイン：サイドバーは6エリアとページタブになり、ホームはMacの状態を平易な言葉で伝えてよく使う操作を表示し、ストレージはワンボタンの掃除画面で開きます。
 
 ### Macinity 3.3.4 — 2026-12-23
 
