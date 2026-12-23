@@ -7,22 +7,36 @@ import SwiftUI
 final class MacinitySettingsViewModel: ObservableObject {
   @Published private(set) var coverage = DiskAccessProbe().assess()
   @Published private(set) var hasLegacySchedule = ScheduledScanService().hasLegacyLaunchAgent
-  @Published private(set) var latestVersion: SemanticVersion?
+  @Published private(set) var latestRelease: ReleaseInfo?
   @Published private(set) var isCheckingUpdates = false
   @Published private(set) var isReplacingSchedule = false
+  @Published private(set) var installStage: UpdateInstallStage?
   @Published var statusMessage: String?
   @Published var errorMessage: String?
   @Published var replacementIntervalHours = 24
 
   private let scheduledScan: ScheduledScanService
   private let updateChecker: ReleaseUpdateChecker
+  private let installer: UpdateInstaller
+
+  var latestVersion: SemanticVersion? { latestRelease?.version }
+
+  /// An installable newer release exists and no other task is running.
+  var updateAvailable: ReleaseInfo? {
+    guard let latestRelease, latestRelease.isInstallable,
+      let current = SemanticVersion(AppMetadata.version), current < latestRelease.version
+    else { return nil }
+    return latestRelease
+  }
 
   init(
     scheduledScan: ScheduledScanService = ScheduledScanService(),
-    updateChecker: ReleaseUpdateChecker = ReleaseUpdateChecker()
+    updateChecker: ReleaseUpdateChecker = ReleaseUpdateChecker(),
+    installer: UpdateInstaller = UpdateInstaller()
   ) {
     self.scheduledScan = scheduledScan
     self.updateChecker = updateChecker
+    self.installer = installer
   }
 
   func refresh() {
@@ -57,7 +71,7 @@ final class MacinitySettingsViewModel: ObservableObject {
     errorMessage = nil
     Task {
       do {
-        latestVersion = try await updateChecker.latestVersion()
+        latestRelease = try await updateChecker.latestRelease()
         let current = SemanticVersion(AppMetadata.version)
         statusMessage =
           if let latestVersion, let current, current < latestVersion {
@@ -70,6 +84,28 @@ final class MacinitySettingsViewModel: ObservableObject {
         errorMessage = error.localizedDescription
       }
       isCheckingUpdates = false
+    }
+  }
+
+  func installUpdate() {
+    guard installStage == nil, let release = updateAvailable else { return }
+    guard !ScanActivityRegistry.shared.isActive else {
+      errorMessage = L10n.text("Finish the active scan before installing an update.")
+      return
+    }
+    installStage = .downloading
+    errorMessage = nil
+    statusMessage = nil
+    Task {
+      do {
+        // On success this call quits the app from a detached swapper and never returns here.
+        try await installer.installAndRelaunch(release) { [weak self] stage in
+          self?.installStage = stage
+        }
+      } catch {
+        errorMessage = error.localizedDescription
+        installStage = nil
+      }
     }
   }
 }
@@ -176,7 +212,33 @@ struct SettingsView: View {
             Label(L10n.text("Check for Updates"), systemImage: "arrow.triangle.2.circlepath")
           }
         }
-        .disabled(model.isCheckingUpdates || model.isReplacingSchedule)
+        .disabled(model.isCheckingUpdates || model.isReplacingSchedule || model.installStage != nil)
+
+        if let release = model.updateAvailable {
+          if let stage = model.installStage {
+            HStack(spacing: 8) {
+              ProgressView().controlSize(.small)
+              Text(stage.message).foregroundStyle(.secondary)
+            }
+          } else {
+            Button {
+              model.installUpdate()
+            } label: {
+              Label(
+                String(
+                  format: L10n.text("Download and install %@"), release.version.description),
+                systemImage: "square.and.arrow.down")
+            }
+            .disabled(model.isReplacingSchedule)
+            Text(
+              L10n.text(
+                "Macinity downloads the universal DMG, checks it against the release checksum, then replaces this copy and restarts. The old version moves to the Trash."
+              )
+            )
+            .font(.caption).foregroundStyle(.secondary)
+            .fixedSize(horizontal: false, vertical: true)
+          }
+        }
       }
 
       if let status = model.statusMessage {

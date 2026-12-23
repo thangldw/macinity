@@ -1755,3 +1755,19 @@
 "Xóa hẳn các mục vừa dọn?" = "整理した項目を完全に削除しますか？";
 "Xóa vĩnh viễn %@ mà Macinity vừa chuyển vào Trash. Các mục khác trong Trash không bị ảnh hưởng. Sau bước này không thể khôi phục." = "Macinityがゴミ箱に移動した%@を完全に削除します。ゴミ箱内の他の項目には影響しません。この操作は取り消せません。";
 "mỗi %@ giờ" = "%1$@時間ごと";
+
+"Automatic update needs Macinity in the Applications folder. Download the DMG from GitHub and install it by hand." = "自動アップデートには、Macinityがアプリケーションフォルダにあることが必要です。GitHubからDMGをダウンロードして手動でインストールしてください。";
+"The download failed (HTTP %d). Try again later." = "ダウンロードに失敗しました（HTTP %d）。後でもう一度お試しください。";
+"The release checksum could not be read, so the download was not installed." = "リリースのチェックサムを読み取れなかったため、ダウンロードはインストールされませんでした。";
+"The download did not match its checksum and was discarded. Nothing was changed." = "ダウンロードがチェックサムと一致しなかったため破棄しました。変更はありません。";
+"The downloaded disk image could not be opened." = "ダウンロードしたディスクイメージを開けませんでした。";
+"The downloaded disk image did not contain Macinity." = "ダウンロードしたディスクイメージにMacinityが含まれていませんでした。";
+"The downloaded app failed its signature check and was discarded." = "ダウンロードしたアプリが署名チェックに合格しなかったため破棄しました。";
+"The update could not be installed: %@" = "アップデートをインストールできませんでした：%@";
+"could not write to the Applications folder" = "アプリケーションフォルダに書き込めませんでした";
+"Downloading the update…" = "アップデートをダウンロード中…";
+"Checking the download…" = "ダウンロードを確認中…";
+"Installing. Macinity will restart…" = "インストール中です。Macinityを再起動します…";
+"Finish the active scan before installing an update." = "アップデートをインストールする前に、実行中のスキャンを終了してください。";
+"Download and install %@" = "%@をダウンロードしてインストール";
+"Macinity downloads the universal DMG, checks it against the release checksum, then replaces this copy and restarts. The old version moves to the Trash." = "Macinityはuniversal DMGをダウンロードし、リリースのチェックサムと照合してから、このコピーを置き換えて再起動します。古いバージョンはゴミ箱へ移動します。";

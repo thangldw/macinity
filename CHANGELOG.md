@@ -2,6 +2,10 @@
 
 ## English
 
+### Macinity 3.6.3 — 2026-12-23
+
+Ad-hoc signed, not notarized. Macinity can install its own updates: Check for Updates in Settings now offers a Download and install button that fetches the universal DMG, verifies it against the release checksum, replaces the running copy and restarts, moving the old version to the Trash. It refuses to install on a checksum or signature mismatch, and only runs when Macinity is in the Applications folder.
+
 ### Macinity 3.6.2 — 2026-12-23
 
 Ad-hoc signed, not notarized. Fixes page text showing through the title and tabs while scrolling on macOS 26 and later, introduced in 3.6.1. The title and tabs now sit on the page colour.
@@ -64,6 +68,10 @@ Tests, source/locale checks, universal packaging and exact release artifact veri
 
 ## Tiếng Việt
 
+### Macinity 3.6.3 — 2026-12-23
+
+Ký ad-hoc, chưa notarized. Macinity tự cài được bản cập nhật: mục Kiểm tra cập nhật trong Cài đặt nay có nút Tải và cài — tải DMG universal, đối chiếu checksum của bản phát hành, thay bản đang chạy rồi khởi động lại và chuyển bản cũ vào Thùng rác. App từ chối cài nếu checksum hoặc chữ ký không khớp, và chỉ chạy khi Macinity nằm trong thư mục Applications.
+
 ### Macinity 3.6.2 — 2026-12-23
 
 Ký ad-hoc, chưa notarized. Sửa lỗi chữ trong trang lộ qua tiêu đề và hàng tab khi cuộn trên macOS 26 trở lên, phát sinh từ 3.6.1. Tiêu đề và hàng tab nay nằm trên nền màu của trang.
@@ -125,6 +133,10 @@ Bundle ID/executable/module/thư mục dữ liệu hiện có giữ tương thí
 [Readiness](docs/production/RELEASE-READINESS.md) ghi tests/source/locale/universal/artifact checks. Foreground profiling/IntelmacOS 13Ethernet vật lý/full VoiceOver/Japanese copy/OS notification chưa proof. Resource deviations cũ không proofpackage mới. Release Macinity cũ giữ trong [GitHubhistory](https://github.com/thangldw/macinity/releases).
 
 ## 日本語
+
+### Macinity 3.6.3 — 2026-12-23
+
+Ad-hoc署名、未notarized。Macinityが自分のアップデートをインストールできます。設定の「アップデートを確認」に「ダウンロードしてインストール」ボタンが加わり、universal DMGを取得してリリースのチェックサムで検証し、実行中のコピーを置き換えて再起動し、古いバージョンをゴミ箱へ移動します。チェックサムや署名が一致しない場合はインストールを拒否し、Macinityがアプリケーションフォルダにあるときに限り実行します。
 
 ### Macinity 3.6.2 — 2026-12-23
 

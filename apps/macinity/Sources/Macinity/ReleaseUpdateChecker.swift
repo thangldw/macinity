@@ -51,8 +51,26 @@ enum ReleaseUpdateError: LocalizedError {
   }
 }
 
+/// The newest public release, with the download it carries. `dmgURL` and `checksumURL` are
+/// absent when the release has no universal DMG asset (for example a notes-only draft).
+struct ReleaseInfo: Equatable, Sendable {
+  let version: SemanticVersion
+  let dmgURL: URL?
+  let dmgName: String?
+  let checksumURL: URL?
+
+  var isInstallable: Bool { dmgURL != nil && checksumURL != nil }
+}
+
 struct ReleaseUpdateChecker: Sendable {
-  private struct Release: Decodable { let tagName: String }
+  private struct ReleaseAsset: Decodable {
+    let name: String
+    let browserDownloadUrl: String
+  }
+  private struct Release: Decodable {
+    let tagName: String
+    let assets: [ReleaseAsset]?
+  }
   private static let endpoint = URL(
     string: "https://api.github.com/repos/thangldw/macinity/releases/latest")!
   private let session: any URLSessionProtocol
@@ -62,6 +80,10 @@ struct ReleaseUpdateChecker: Sendable {
   }
 
   func latestVersion() async throws -> SemanticVersion? {
+    try await latestRelease()?.version
+  }
+
+  func latestRelease() async throws -> ReleaseInfo? {
     var request = URLRequest(url: Self.endpoint)
     request.httpMethod = "GET"
     request.setValue("application/vnd.github+json", forHTTPHeaderField: "Accept")
@@ -71,6 +93,19 @@ struct ReleaseUpdateChecker: Sendable {
     guard (200..<300).contains(status) else { throw ReleaseUpdateError.invalidResponse(status) }
     let decoder = JSONDecoder()
     decoder.keyDecodingStrategy = .convertFromSnakeCase
-    return SemanticVersion(try decoder.decode(Release.self, from: data).tagName)
+    let release = try decoder.decode(Release.self, from: data)
+    guard let version = SemanticVersion(release.tagName) else { return nil }
+    let assets = (release.assets ?? []).map { ($0.name, URL(string: $0.browserDownloadUrl)) }
+    return Self.makeInfo(version: version, assets: assets)
+  }
+
+  /// Picks the universal DMG and its matching `.sha256` out of a release's assets. Kept pure and
+  /// internal so the selection can be tested without touching the network.
+  static func makeInfo(version: SemanticVersion, assets: [(name: String, url: URL?)]) -> ReleaseInfo
+  {
+    let dmg = assets.first { $0.name.lowercased().hasSuffix(".dmg") }
+    let checksum = assets.first { $0.name.lowercased().hasSuffix(".dmg.sha256") }
+    return ReleaseInfo(
+      version: version, dmgURL: dmg?.url, dmgName: dmg?.name, checksumURL: checksum?.url)
   }
 }
