@@ -1,0 +1,43 @@
+# Macinity 3.3.1
+
+## English
+
+Macinity 3.3.1 unifies monitoring and utilities in a native Mac workspace. Developed by [thangldw](https://thangldw.github.io/) & Codex.
+
+- Sort Photos by Month: moves photos and videos into YYYYMM folders by date taken (else created), with a preview, no overwriting and undo of the last sort.
+- Notes & Screenshots: finds screenshots, photos of text, exact copies and damaged images; search the recognised text. Reading happens on this Mac. Latin-script text only for now.
+- Large Files: finds big files you have not used for a while.
+- Battery: a plain-language verdict from macOS health, charge cycles and charging history.
+- Files removed by these tools go to the Trash and can be restored.
+
+Download the universal DMG and matching SHA-256 from this release. Requires macOS 13+. **Ad-hoc signed, not notarized**: after a blocked first launch, use **System Settings → Privacy & Security → Open Anyway**. Never disable Gatekeeper. Quit older app copies before installing Macinity.app; keep only the version you intend to launch. The bundle ID and Macinity data directory remain compatible.
+
+Current GUI performance, full VoiceOver, physical Intel/macOS 13, active Ethernet, real package/service/eject mutations and Accessibility window restoration are not fully verified. Sensor availability depends on hardware. No fan control, hard CPU caps, firewall, password extraction or privileged repair is provided. See [release readiness](../production/RELEASE-READINESS.md) and [utility boundaries](../product/SUPER-APP-EXPANSION.md).
+
+## Tiếng Việt
+
+Macinity 3.3.1 hợp nhất giám sát và tiện ích trong không gian quản lý Mac native. Phát triển bởi [thangldw](https://thangldw.github.io/) & Codex.
+
+- Sắp xếp ảnh theo tháng: chuyển ảnh và video vào thư mục YYYYMM theo ngày chụp (không có thì ngày tạo), có xem trước, không ghi đè và hoàn tác được lần gần nhất.
+- Ghi chú & ảnh chụp màn hình: tìm ảnh chụp màn hình, ảnh chụp chữ, bản sao y hệt và ảnh hỏng; tìm theo chữ nhận được. Chữ được đọc ngay trên máy, hiện chỉ hỗ trợ chữ Latin.
+- Tệp lớn: tìm tệp lớn lâu chưa dùng.
+- Pin: đánh giá dễ hiểu từ sức khỏe macOS, số chu kỳ sạc và lịch sử sạc.
+- Tệp bị loại bởi các công cụ này được chuyển vào Thùng rác và khôi phục được.
+
+Tải DMG universal và SHA-256 cùng phiên bản. Yêu cầu macOS 13+. **Ký ad-hoc, chưa notarized**: nếu lần mở đầu bị chặn, dùng **System Settings → Privacy & Security → Open Anyway**. Không tắt Gatekeeper. Thoát các bản app cũ trước khi cài Macinity.app; chỉ giữ bản muốn sử dụng. Bundle ID và thư mục dữ liệu Macinity vẫn tương thích.
+
+Hiệu năng GUI hiện tại, VoiceOver đầy đủ, Intel/macOS 13 thật, Ethernet hoạt động, thao tác package/dịch vụ/tháo ổ thật và khôi phục cửa sổ qua Accessibility chưa được kiểm chứng đầy đủ. Sensor phụ thuộc máy. Không có điều khiển quạt, hard CPU cap, firewall, lấy mật khẩu hoặc sửa hệ thống đặc quyền. Xem [release readiness](../production/RELEASE-READINESS.md) và [giới hạn tiện ích](../product/SUPER-APP-EXPANSION.md).
+
+## 日本語
+
+Macinity 3.3.1は監視と各ツールをMac管理用のnative workspaceに統合します。[thangldw](https://thangldw.github.io/) & Codexが開発しました。
+
+- 写真を月別に整理：写真と動画を撮影日（なければ作成日）でYYYYMMフォルダへ移動します。プレビュー付きで上書きせず、直前の振り分けを取り消せます。
+- メモとスクリーンショット：スクリーンショット、文字の写真、同一コピー、破損画像を探し、認識した文字で検索できます。読み取りはこのMac上で行い、現在はラテン文字のみ対応です。
+- 大きなファイル：長く使っていない大きなファイルを探します。
+- バッテリー：macOSのヘルス情報、充電サイクル数、充電履歴に基づく平易な判定。
+- これらのツールで取り除いたファイルはゴミ箱へ移動され、復元できます。
+
+Universal DMGと対応するSHA-256を取得してください。macOS 13以降が必要です。**Ad-hoc署名、未notarized**です。初回起動が拒否された場合は **System Settings → Privacy & Security → Open Anyway** を使用し、Gatekeeperは無効にしないでください。旧バージョンを終了してからMacinity.appをインストールしてください。bundle IDとMacinityの保存先は維持します。
+
+現行GUI性能、完全なVoiceOver、Intel/macOS 13実機、Ethernet、実際のpackage/service/取り出し操作、Accessibilityによる配置復元は十分に検証されていません。センサーは機種依存です。ファン制御、hard CPU cap、firewall、パスワード取得、特権修復は提供しません。[公開条件](../production/RELEASE-READINESS.md)と[ツールの制限](../product/SUPER-APP-EXPANSION.md)をご確認ください。
