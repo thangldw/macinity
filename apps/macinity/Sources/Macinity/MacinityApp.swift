@@ -193,10 +193,12 @@ final class MacinityAppDelegate: NSObject, NSApplicationDelegate {
       }
 
       let hostingController = NSHostingController(rootView: MacinityFallbackRootView())
+      // Same title bar as the SwiftUI window: page title, sidebar button, content behind it.
+      if #available(macOS 14.0, *) { hostingController.sceneBridgingOptions = .all }
       let window = NSWindow(contentViewController: hostingController)
       window.title = AppMetadata.displayName
       window.identifier = NSUserInterfaceItemIdentifier("macinity-main")
-      window.styleMask = [.titled, .closable, .miniaturizable, .resizable]
+      window.styleMask = [.titled, .closable, .miniaturizable, .resizable, .fullSizeContentView]
       window.setContentSize(NSSize(width: 1_320, height: 900))
       window.contentMinSize = NSSize(width: 960, height: 640)
       window.isRestorable = false

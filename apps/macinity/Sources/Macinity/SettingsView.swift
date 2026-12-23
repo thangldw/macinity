@@ -193,7 +193,7 @@ struct SettingsView: View {
       \.locale,
       AppLanguage(rawValue: languageCode)?.locale ?? AppLanguage.defaultLanguage.locale
     )
-    .tint(MacinityTheme.action)
+    .tint(MacinityTheme.accent)
     .frame(width: 660, height: 620)
     .onAppear { model.refresh() }
     .onChange(of: model.errorMessage) { showsError = $0 != nil }

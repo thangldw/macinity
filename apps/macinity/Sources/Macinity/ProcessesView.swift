@@ -53,7 +53,7 @@ struct ProcessesView: View {
             Text(L10n.text("Memory")).tag(ProcessOrdering.memory)
             Text(L10n.text("Name")).tag(ProcessOrdering.name)
             Text("PID").tag(ProcessOrdering.pid)
-          }.pickerStyle(.segmented).frame(width: 260)
+          }.pickerStyle(.segmented).fixedSize()
         }
         HStack {
           Text(String(format: L10n.text("%d processes shown"), rows.count))
@@ -184,7 +184,7 @@ struct ProcessesView: View {
         identity)
       if model.applicationMapped(to: identity) {
         Button(L10n.text("Review in Applications")) { model.openMappedApplication(for: identity) }
-          .buttonStyle(.borderedProminent)
+          .macinityProminentButton()
       }
     }
     .frame(maxWidth: .infinity, alignment: .leading)

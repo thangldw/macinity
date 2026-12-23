@@ -55,6 +55,7 @@ struct SecurityStatusView: View {
         }
         privacyCard
       }.padding(28).frame(maxWidth: 1000, alignment: .leading)
+        .frame(maxWidth: .infinity, alignment: .leading)
     }
     .onAppear { if model.checks.isEmpty { model.refresh() } }
   }

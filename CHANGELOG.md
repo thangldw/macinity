@@ -2,6 +2,10 @@
 
 ## English
 
+### Macinity 3.5.0 — 2026-12-23
+
+Ad-hoc signed, not notarized. Liquid Glass on macOS 26 and later for the sidebar, page tabs, search field and main buttons; cards stay solid and older macOS versions keep the previous look. Release builds now record the SDK they were built with, without which macOS kept the old window style.
+
 ### Macinity 3.4.0 — 2026-12-23
 
 Ad-hoc signed, not notarized. Friendlier design: the sidebar has six areas with page tabs, Home states how the Mac is doing in everyday words and offers common tasks, and Storage opens on a one-button cleanup.
@@ -48,6 +52,10 @@ Tests, source/locale checks, universal packaging and exact release artifact veri
 
 ## Tiếng Việt
 
+### Macinity 3.5.0 — 2026-12-23
+
+Ký ad-hoc, chưa notarized. Liquid Glass trên macOS 26 trở lên cho thanh bên, tab trang, ô tìm kiếm và nút chính; thẻ nội dung vẫn có nền đặc và macOS cũ hơn giữ giao diện trước đây. Bản phát hành nay ghi đúng SDK đã dùng để build; thiếu thông tin này, macOS giữ kiểu cửa sổ cũ.
+
 ### Macinity 3.4.0 — 2026-12-23
 
 Ký ad-hoc, chưa notarized. Giao diện thân thiện hơn: thanh bên còn sáu khu vực với các tab trang, Trang chủ nói tình trạng máy bằng lời dễ hiểu và đưa ra việc hay làm, Dung lượng mở ra màn dọn dẹp một nút bấm.
@@ -93,6 +101,10 @@ Bundle ID/executable/module/thư mục dữ liệu hiện có giữ tương thí
 [Readiness](docs/production/RELEASE-READINESS.md) ghi tests/source/locale/universal/artifact checks. Foreground profiling/IntelmacOS 13Ethernet vật lý/full VoiceOver/Japanese copy/OS notification chưa proof. Resource deviations cũ không proofpackage mới. Release Macinity cũ giữ trong [GitHubhistory](https://github.com/thangldw/macinity/releases).
 
 ## 日本語
+
+### Macinity 3.5.0 — 2026-12-23
+
+Ad-hoc署名、未notarized。macOS 26以降でサイドバー、ページタブ、検索欄、主要ボタンがLiquid Glassに対応。カードは不透明のままで、古いmacOSでは従来の外観を維持します。リリースビルドに使用したSDKを正しく記録するようにしました。この記録がないと、macOSは古いウィンドウ形式を使います。
 
 ### Macinity 3.4.0 — 2026-12-23
 

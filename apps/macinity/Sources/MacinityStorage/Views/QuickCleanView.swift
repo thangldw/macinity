@@ -91,7 +91,7 @@ struct QuickCleanView: View {
         Text(L10n.text("Clean now")).font(.title3.bold())
           .padding(.horizontal, 32).padding(.vertical, 6)
       }
-      .buttonStyle(.borderedProminent).controlSize(.large).disabled(!canClean)
+      .macinityProminentButton().controlSize(.large).disabled(!canClean)
       if !model.pendingTrashMoves.isEmpty {
         Button {
           showsPurgeConfirmation = true

@@ -91,7 +91,7 @@ struct StartupManagerView: View {
             Button(L10n.text("Apply")) {
               pending = nil
               Task { await change(entry) }
-            }.buttonStyle(.borderedProminent)
+            }.macinityProminentButton()
           }
         }.padding(24).frame(width: 480)
       }

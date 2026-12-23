@@ -109,7 +109,7 @@ struct DiagnosticsExportView: View {
               ? "Could not save the report. Choose a writable location and try again."
               : "Could not save diagnostics. Choose a writable location and try again."
           }
-        }.disabled(preview.isEmpty).buttonStyle(.borderedProminent)
+        }.disabled(preview.isEmpty).macinityProminentButton()
       }
     }.padding(24).frame(width: 640, height: 560).background(MacinityTheme.surface)
       .onAppear { refreshPreview() }

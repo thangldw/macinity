@@ -26,7 +26,7 @@ struct SmartDiagnosticsView: View {
           Button(L10n.text("Analyze latest evidence")) {
             model.analyze(topic, monitoring: MacinityRuntime.shared.monitoring)
           }
-          .buttonStyle(.borderedProminent).disabled(model.busy)
+          .macinityProminentButton().disabled(model.busy)
           if model.busy {
             ProgressView().controlSize(.small)
             Button(L10n.text("Cancel")) { model.cancel() }

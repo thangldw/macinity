@@ -163,7 +163,7 @@ struct DuplicateFilesView: View {
             Button("Quét") { model.scan() }
           }
           Button("Chuyển vào Trash…") { confirmsTrash = true }
-            .buttonStyle(.borderedProminent)
+            .macinityProminentButton()
             .disabled(model.isWorking || model.selectedPaths.isEmpty)
         }
       }

@@ -108,7 +108,7 @@ struct OnboardingView: View {
           .foregroundStyle(.secondary)
         Spacer()
         Button(L10n.text("Continue to Macinity"), action: onComplete)
-          .buttonStyle(.borderedProminent)
+          .macinityProminentButton()
           .keyboardShortcut(.defaultAction)
       }
     }
