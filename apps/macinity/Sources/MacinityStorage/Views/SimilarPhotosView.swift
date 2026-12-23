@@ -69,7 +69,7 @@ struct SimilarPhotosView: View {
           } else {
             Button("Quét ảnh") { model.scan() }
           }
-          Button("Chuyển vào Trash…") { confirmsTrash = true }.buttonStyle(.borderedProminent)
+          Button("Chuyển vào Trash…") { confirmsTrash = true }.macinityProminentButton()
             .disabled(model.selectedPaths.isEmpty || model.isWorking)
         }
       }.padding(18)

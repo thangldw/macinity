@@ -88,7 +88,7 @@ struct MenuBarDiagnosticsView: View {
             format: "%d:%02d:%02d", awake.remaining / 3600, awake.remaining / 60 % 60,
             awake.remaining % 60)
         ).font(.caption.monospacedDigit())
-        Button(L10n.text("Stop")) { awake.stop() }.buttonStyle(.borderedProminent)
+        Button(L10n.text("Stop")) { awake.stop() }.macinityProminentButton()
       } else {
         ForEach([15, 30, 60], id: \.self) { minutes in
           Button("\(minutes) min") { awake.start(minutes: minutes, pid: nil) }

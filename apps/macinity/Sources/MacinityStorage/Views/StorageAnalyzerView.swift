@@ -51,7 +51,7 @@ struct StorageAnalyzerView: View {
         if model.isScanning {
           Button("Dừng") { model.cancel() }
         } else {
-          Button("Quét dung lượng") { model.scan() }.buttonStyle(.borderedProminent)
+          Button("Quét dung lượng") { model.scan() }.macinityProminentButton()
         }
       }
       }

@@ -28,6 +28,7 @@ for language in en ja zh-Hans; do
     "$APP_DIR/Contents/Resources/$language.lproj/Localizable.strings"
 done
 chmod +x "$APP_DIR/Contents/MacOS/Macinity"
+"$PROJECT_DIR/scripts/stamp_sdk.sh" "$APP_DIR/Contents/MacOS/Macinity"
 # Existing scheduled scans may still address the previous executable path.
 ln -s Macinity "$APP_DIR/Contents/MacOS/Toolbox"
 

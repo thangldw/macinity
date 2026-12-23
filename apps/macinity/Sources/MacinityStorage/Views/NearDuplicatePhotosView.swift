@@ -180,7 +180,7 @@ struct NearDuplicatePhotosView: View {
           Button(L10n.text("Quét ảnh")) { model.scan() }.disabled(model.isTrashing)
         }
         Button(L10n.text("Chuyển vào Trash…")) { confirmsTrash = true }
-          .buttonStyle(.borderedProminent).disabled(model.deleteCount == 0 || model.isWorking)
+          .macinityProminentButton().disabled(model.deleteCount == 0 || model.isWorking)
       }
     }.padding(18)
   }

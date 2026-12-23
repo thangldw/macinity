@@ -117,7 +117,7 @@ struct WorkspacePresetsView: View {
             Task {
               await model.save(name: name, selected: selected, folders: folders, options: options)
             }
-          }.buttonStyle(.borderedProminent)
+          }.macinityProminentButton()
         }.disabled(model.busy).frame(maxWidth: .infinity, alignment: .leading).macinitySurface()
         if !model.status.isEmpty { Text(L10n.text(model.status)).font(.callout) }
         Text(L10n.text("Saved work profiles")).font(.title2.bold())

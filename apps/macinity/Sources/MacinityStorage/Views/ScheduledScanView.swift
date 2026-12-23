@@ -31,7 +31,7 @@ struct ScheduledScanView: View {
             Button(L10n.text(model.isEnabled ? "Cập nhật lịch" : "Bật lịch quét")) {
               model.enable(hours: selectedHours)
             }
-            .buttonStyle(.borderedProminent).disabled(model.isWorking)
+            .macinityProminentButton().disabled(model.isWorking)
             if model.isEnabled {
               Button("Tắt lịch", role: .destructive) { model.disable() }.disabled(model.isWorking)
             }

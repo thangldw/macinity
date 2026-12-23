@@ -39,7 +39,7 @@ struct DeepCleanView: View {
         Text(L10n.text(model.status))
         Spacer()
         Button("Quét chuyên sâu") { model.scan() }.disabled(model.isWorking)
-        Button("Dọn mục đã chọn…") { confirms = true }.buttonStyle(.borderedProminent).disabled(
+        Button("Dọn mục đã chọn…") { confirms = true }.macinityProminentButton().disabled(
           model.selectedBytes == 0 || model.isWorking)
       }.padding(18)
     }.alert("Xác nhận dọn chuyên sâu", isPresented: $confirms) {

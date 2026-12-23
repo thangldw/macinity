@@ -92,7 +92,7 @@ struct ProjectsView: View {
           "Macinity chỉ quét thư mục bạn chọn và chỉ đề xuất artifact có marker hệ sinh thái rõ ràng."
       )
       Button("Chọn project…") { chooseProjects() }
-        .buttonStyle(.borderedProminent)
+        .macinityProminentButton()
         .keyboardShortcut("o", modifiers: [.command])
       Spacer(minLength: 30)
     }
@@ -244,7 +244,7 @@ struct ProjectsView: View {
           .disabled(model.roots.isEmpty)
       }
       Button("Chuyển vào Trash…") { showsCleanupConfirmation = true }
-        .buttonStyle(.borderedProminent)
+        .macinityProminentButton()
         .disabled(model.selectedArtifacts.isEmpty || model.isWorking)
     }
     .padding(18)

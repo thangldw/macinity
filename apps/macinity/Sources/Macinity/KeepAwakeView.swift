@@ -86,7 +86,7 @@ struct KeepAwakeView: View {
           Button("\(minutes) min") { controller.start(minutes: minutes, pid: nil) }
         }
         if controller.remaining > 0 {
-          Button(L10n.text("Stop")) { controller.stop() }.buttonStyle(.borderedProminent)
+          Button(L10n.text("Stop")) { controller.stop() }.macinityProminentButton()
         }
       }.buttonStyle(.bordered)
       HStack {

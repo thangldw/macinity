@@ -83,7 +83,7 @@ struct InstallTraceDropView: View {
         .foregroundStyle(.secondary)
         .multilineTextAlignment(.center)
       Button("Chọn installer…") { chooseInstaller() }
-        .buttonStyle(.borderedProminent)
+        .macinityProminentButton()
         .keyboardShortcut("o", modifiers: [.command])
     }
     .padding(34)
@@ -132,7 +132,7 @@ struct InstallTraceDropView: View {
       } label: {
         Label("Lưu baseline và mở installer", systemImage: "play.circle.fill")
       }
-      .buttonStyle(.borderedProminent)
+      .macinityProminentButton()
       .keyboardShortcut(.return, modifiers: [.command])
       .disabled(coordinator.isWorking)
     }
@@ -177,7 +177,7 @@ struct InstallTraceDropView: View {
         } label: {
           Label("Hoàn tất và so sánh", systemImage: "checkmark.circle.fill")
         }
-        .buttonStyle(.borderedProminent)
+        .macinityProminentButton()
         .keyboardShortcut(.return, modifiers: [.command])
         Button("Hủy phiên", role: .cancel) { cancel() }
           .keyboardShortcut(.cancelAction)
@@ -205,7 +205,7 @@ struct InstallTraceDropView: View {
             errorMessage = error.localizedDescription
           }
         }
-        .buttonStyle(.borderedProminent)
+        .macinityProminentButton()
         Button("Bỏ phiên", role: .destructive) { cancel() }
       }
     }

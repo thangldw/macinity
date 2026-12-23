@@ -28,6 +28,10 @@ omitted:
 
 ## English
 
+### Liquid Glass — December 23, 2026
+
+On macOS 26 and later, glass is limited to the layer that floats above content: the system sidebar, page tabs, search field and main buttons. Pages scroll beneath the tabs with a soft edge. Cards, tables and charts stay opaque. The selected tab is a solid #3F57D1 fill, because tinted glass turns grey in inactive windows and hides white text. Earlier macOS versions draw the flat look. Use the helpers in MacinityCore/MacinityGlass.swift instead of calling the glass APIs directly. Root tint is the accent, so secondary button text stays readable in dark mode; main buttons set the action fill themselves. scripts/stamp_sdk.sh records the build SDK in the binary; without it macOS keeps the old window style.
+
 ### Blue restyle — December 18, 2026
 
 The user picked brand blue #3F57D1 on a warm cream canvas for thangldw.github.io and their apps (option A of their mock-up, replacing an earlier sage proposal). MacinityTheme now uses that palette: warm off-white canvas, white surfaces with 20-point radii, thin warm borders and a 1-point shadow on the surface shape only, blue #3F57D1 for accent and prominent buttons, and pastel status tones (positive mint, caution mustard, critical rose, info sky), each with a fill and line. The Action Center identity strip is a blue hero banner with white text and translucent stat tiles; its content and button are unchanged. Choice chips use 12-point radii with a soft blue selection. Storage treemap tiles use fixed deep tones that keep white labels above 5:1. Dark mode is a matching blue-tinted variant. This supersedes the graphite and cobalt values below; the app icon and brand mark are unchanged.
@@ -123,6 +127,10 @@ Display live timestamps, CPU normalization, occupied-memory cache semantics, cap
 
 ## Tiếng Việt
 
+### Liquid Glass — 23/12/2026
+
+Từ macOS 26, chất liệu kính chỉ dùng cho lớp nổi trên nội dung: thanh bên của hệ thống, tab trang, ô tìm kiếm và nút chính. Nội dung cuộn bên dưới hàng tab với mép mờ. Thẻ, bảng và biểu đồ giữ nền đặc. Tab đang chọn tô đặc #3F57D1, vì kính nhuộm màu chuyển xám khi cửa sổ không hoạt động và làm mất chữ trắng. macOS cũ hơn dùng giao diện phẳng. Dùng các hàm trong MacinityCore/MacinityGlass.swift, không gọi thẳng API kính. Tint gốc là màu nhấn để chữ trên nút phụ dễ đọc ở chế độ tối; nút chính tự đặt màu nền. scripts/stamp_sdk.sh ghi SDK đã build vào file chạy; thiếu bước này macOS giữ kiểu cửa sổ cũ.
+
 ### Đổi sang tông xanh dương — 18/12/2026
 
 Người dùng chọn màu thương hiệu xanh dương #3F57D1 trên nền kem ấm cho thangldw.github.io và các app (phương án A trong bản mẫu, thay cho đề xuất sage trước đó). MacinityTheme dùng bảng màu này: nền trắng ngà ấm, surface trắng bo góc 20 point, viền mảnh tông ấm và bóng 1 point chỉ trên hình nền, xanh dương #3F57D1 cho màu nhấn và nút chính, cùng các tông pastel cho trạng thái (positive xanh bạc hà, caution vàng mù tạt, critical hồng, info xanh trời), mỗi tông có màu nền và viền. Dải thông tin máy ở Action Center thành banner xanh dương với chữ trắng và ô số liệu trong mờ; nội dung và nút giữ nguyên. Chip lựa chọn bo 12 point, mục đang chọn nền xanh dương nhạt. Ô treemap dung lượng dùng tông đậm cố định để chữ trắng trên 5:1. Chế độ tối là biến thể ánh xanh dương tương ứng. Thay thế các giá trị graphite và cobalt bên dưới; icon và brand mark giữ nguyên.
@@ -214,6 +222,10 @@ MacinityTheme/macinitySurface dùng chung app/Core/Storage. Header/status/Metric
 Ghi timestamp, CPU normalization, memory gồm cache, capacity khác rate, unsupported/stale. Overview chỉ xếp hạng CPU đã đo và hiển thị coverage; màn hình đầy đủ vẫn giữ process bị hạn chế quyền. App correlation không phải quyền xóa. Giữ confirmation/target checks cleanup-recovery, com.thang.toolbox, thư mục dữ liệu và preference keys cũ; source module/executable dùng Macinity.
 
 ## 日本語
+
+### Liquid Glass — 2026年12月23日
+
+macOS 26以降では、ガラス素材をコンテンツの上に浮く層（システムのサイドバー、ページタブ、検索欄、主要ボタン）に限定します。ページはタブの下を柔らかい境界でスクロールします。カード、表、グラフは不透明のままです。選択中のタブは #3F57D1 で塗りつぶします。色付きガラスは非アクティブなウィンドウで灰色になり、白文字が読めなくなるためです。古いmacOSではフラットな外観を使います。ガラスAPIを直接呼ばず、MacinityCore/MacinityGlass.swift のヘルパーを使用してください。ルートのtintはアクセント色で、ダークモードでも副ボタンの文字が読めます。主要ボタンは自身で塗り色を設定します。scripts/stamp_sdk.sh がビルドSDKをバイナリに記録します。これがないとmacOSは古いウィンドウ形式を使います。
 
 ### ブルー配色への変更 — 2026年12月18日
 

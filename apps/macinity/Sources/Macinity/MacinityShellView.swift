@@ -125,13 +125,8 @@ struct MacinityShellView: View {
             Text("⌘K").foregroundStyle(MacinityTheme.secondary)
           }
           .font(.system(size: 13)).padding(.horizontal, 10).padding(.vertical, 8)
-          .background(
-            MacinityTheme.surface, in: RoundedRectangle(cornerRadius: MacinityTheme.compactRadius)
-          )
-          .overlay {
-            RoundedRectangle(cornerRadius: MacinityTheme.compactRadius)
-              .stroke(MacinityTheme.border, lineWidth: 1).allowsHitTesting(false)
-          }
+          .contentShape(Rectangle())
+          .macinityGlassControl(in: RoundedRectangle(cornerRadius: MacinityTheme.compactRadius))
         }
         .buttonStyle(.plain).keyboardShortcut("k", modifiers: .command)
         .padding(.horizontal, 20).padding(.bottom, 10)
@@ -161,24 +156,23 @@ struct MacinityShellView: View {
           .padding(.horizontal, 28).padding(.vertical, 16)
       }
       .foregroundStyle(MacinityTheme.ink)
-      .background(MacinityTheme.sidebar)
+      .macinitySidebarBackground()
       .navigationSplitViewColumnWidth(min: 220, ideal: 240, max: 280)
     } detail: {
-      VStack(spacing: 0) {
-        areaTabs
-        detailView.frame(maxWidth: .infinity, maxHeight: .infinity)
-      }
-      // Bound the column's minimum-width proposal before wrapped copy is measured.
-      // Otherwise NavigationSplitView can derive a multi-screen minimum height.
-      .frame(minWidth: 600)
-      .background(MacinityTheme.canvas)
-      .navigationTitle(coordinator.selectedSection.title)
+      detailView.frame(maxWidth: .infinity, maxHeight: .infinity)
+        .macinityTopBar { areaTabs }
+        // Bound the column's minimum-width proposal before wrapped copy is measured.
+        // Otherwise NavigationSplitView can derive a multi-screen minimum height.
+        .frame(minWidth: 600)
+        .background(MacinityTheme.canvas)
+        .navigationTitle(coordinator.selectedSection.title)
     }
     .environment(
       \.locale,
       AppLanguage(rawValue: languageCode)?.locale ?? AppLanguage.defaultLanguage.locale
     )
-    .tint(MacinityTheme.action)
+    // Secondary buttons draw their text in the tint, so it must stay readable on dark surfaces.
+    .tint(MacinityTheme.accent)
     .fontDesign(.rounded)
     .background(MainWindowMarker())
     .frame(minWidth: 960, minHeight: 640)
@@ -251,29 +245,28 @@ struct MacinityShellView: View {
     let sections = coordinator.selectedSection.area.sections
     if sections.count > 1 {
       ScrollView(.horizontal, showsIndicators: false) {
-        HStack(spacing: 8) {
-          ForEach(sections) { section in
-            let selected = coordinator.selectedSection == section
-            Button {
-              coordinator.open(.section(section))
-            } label: {
-              Label(section.title, systemImage: section.symbol)
-                .font(.system(size: 13, weight: selected ? .semibold : .regular))
-                .padding(.horizontal, 14).padding(.vertical, 7)
-                .foregroundStyle(selected ? Color.white : MacinityTheme.ink)
-                .background(selected ? MacinityTheme.action : MacinityTheme.surface, in: Capsule())
-                .overlay {
-                  Capsule().stroke(selected ? Color.clear : MacinityTheme.border)
-                    .allowsHitTesting(false)
-                }
-                .contentShape(Capsule())
+        MacinityGlassGroup(spacing: 4) {
+          HStack(spacing: 8) {
+            ForEach(sections) { section in
+              let selected = coordinator.selectedSection == section
+              Button {
+                coordinator.open(.section(section))
+              } label: {
+                Label(section.title, systemImage: section.symbol)
+                    .fixedSize()
+                  .font(.system(size: 13, weight: selected ? .semibold : .regular))
+                  .padding(.horizontal, 14).padding(.vertical, 7)
+                  .foregroundStyle(selected ? Color.white : MacinityTheme.ink)
+                  .contentShape(Capsule())
+                  .macinityGlassControl(fill: selected ? MacinityTheme.action : nil, in: Capsule())
+              }
+              .buttonStyle(.plain)
+              .accessibilityAddTraits(selected ? [.isSelected] : [])
             }
-            .buttonStyle(.plain)
-            .accessibilityAddTraits(selected ? [.isSelected] : [])
-          }
-        }.padding(.horizontal, 28).padding(.vertical, 12)
+          }.padding(.horizontal, 28).padding(.vertical, 12)
+        }
       }
-      Divider()
+      if #unavailable(macOS 26.0) { Divider() }
     }
   }
 
