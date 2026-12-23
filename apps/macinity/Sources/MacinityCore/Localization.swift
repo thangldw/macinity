@@ -75,11 +75,84 @@ public enum L10n {
     "Weak signal %@% of the time",
     "Weakest around %@:00",
     "Wi-Fi went from connected to disconnected %@ times in this period. Repeated drops usually point at the router, its channel, or interference rather than the Mac.",
+    "Không thể lưu snapshot: %@",
+    "Đã phát hiện %@ thay đổi từ snapshot và %@ FSEvent.",
+    "Không thể lưu kết quả: %@",
+    "Không thể hủy phiên: %@",
+    "Đã lưu baseline gồm %@ mục.",
+    "Không thể lưu baseline: %@",
+    "Baseline có %@ thay đổi.",
+    "So sánh hai phiên có %@ thay đổi.",
+    "- Phiên: %@",
+    "- Bắt đầu: %@",
+    "- Kết thúc: %@",
+    "- Tổng thay đổi: %@",
+    "- Quan trọng: %@",
+    "Chữ ký: %@.",
+    "Team ID: %@.",
+    "Install Trace đã lưu %@ thay đổi.",
+    "Macinity chỉ nhận .dmg, .pkg hoặc .app: %@",
+    "Không thể export báo cáo: %@",
+    "Không thể đọc dữ liệu cũ tại %@: %@",
+    "Migration marker không hợp lệ tại %@: %@",
+    "Không thể xác minh dữ liệu đã migrate tại %@",
+    "Tìm thấy %@ ứng dụng",
+    "Gỡ ứng dụng: %@",
+    "Đường dẫn không an toàn đã bị chặn: %@",
+    "Đã chuyển %@ từ %@ mục vào Trash. Dung lượng chỉ được giải phóng sau khi xóa hẳn.",
+    "Đã xử lý %@ từ %@ mục.",
+    "Đã xóa hẳn %@ và giải phóng dung lượng.",
+    "Có thể xem xét %@",
+    "Đã chuyển %@ vào Trash",
+    "Có %@ dữ liệu an toàn để bạn xem xét. Macinity chưa xóa gì.",
+    "Có %@ để xem xét và %@ vị trí không thể đọc. Macinity chưa xóa gì.",
+    "Đã bật lịch quét mỗi %@ giờ.",
+    "Command vượt quá giới hạn %@ giây.",
+    "Command kết thúc với mã %@.",
+    "Đang chạy %@…",
+    "%@: hoàn tất",
+    "%@: thất bại",
+    "Đã kiểm tra %@ phiên bản",
+    "Gỡ runtime %@ %@",
+    "%@: đường dẫn không an toàn",
+    "%@: không xác định được bản giữ lại",
+    "%@: nội dung đã thay đổi, thao tác bị hủy",
+    "Không thể ghi báo cáo: %@",
+    "Thời gian: %@",
+    "Vị trí quét: %@",
+    "Đã chuyển vào Trash: %@ tệp — %@",
+    "Bản giữ lại: %@",
+    "Đã chuyển:   %@",
+    "Sẵn sàng quét %@",
+    "Tìm thấy %@ nhóm • Có thể giải phóng %@",
+    "Đã chuyển %@ tệp (%@) vào Trash.",
+    "Bản sao đã chuyển vào Trash; báo cáo: %@",
+    "%@ đang lưu bản sao đầy đủ trên máy",
+    "Đĩa ảo %@ đang chiếm dung lượng",
+    "%@ bản chụp Time Machine cục bộ trên máy",
+    "Đã gỡ %@ tệp khỏi máy, giải phóng khoảng %@. Tệp vẫn nằm trên iCloud và sẽ tải lại khi bạn mở.",
+    "Bỏ qua %@ tệp chưa tải lên xong.",
+    "%@ tệp gặp lỗi.",
+    "Không thể gỡ bản tải về: %@",
+    "Đã khôi phục %@ mục (%@).",
+    "%@: không còn trong Trash",
+    "%@: vị trí gốc đã có dữ liệu",
+    "Tìm thấy %@ chuỗi ảnh tương tự",
+    "%@ được nhận diện từ marker %@ và có thể tạo lại.",
+    "Đã chọn %@ project root.",
+    "Không thể lưu evidence: %@",
+    "Tìm thấy %@ artifact trong %@ project.",
+    "Không thể ghi activity: %@",
+    "Đã chuyển %@ vào Trash.",
+    "Đã chuyển %@; %@ mục thất bại.",
+    "Đang phân tích %@…",
+    "Đã quét %@ tệp • %@",
+    "mỗi %@ giờ",
   ]
   private static let templatePatterns: [(key: String, pattern: NSRegularExpression)] =
     templates.compactMap { key in
       let body = key.components(separatedBy: "%@").map(NSRegularExpression.escapedPattern)
-        .joined(separator: "(.{1,80}?)")
+        .joined(separator: "(.{1,400}?)")
       return (try? NSRegularExpression(pattern: "^" + body + "$")).map { (key, $0) }
     }
 
@@ -87,16 +160,12 @@ public enum L10n {
   /// Returns nil unless every part is known, so a text is never half translated.
   static func compose(_ source: String, lookup: (String) -> String?) -> String? {
     if let exact = lookup(source) { return exact }
-    let range = NSRange(source.startIndex..., in: source)
-    for (key, pattern) in templatePatterns {
-      guard let match = pattern.firstMatch(in: source, range: range), var result = lookup(key)
-      else { continue }
-      for index in stride(from: match.numberOfRanges - 1, to: 0, by: -1) {
-        guard let value = Range(match.range(at: index), in: source) else { return nil }
-        result = result.replacingOccurrences(of: "%\(index)$@", with: source[value])
-      }
-      return result
+    if source.contains("\n") {
+      let parts = source.components(separatedBy: "\n")
+      let done = parts.map { translated($0, lookup: lookup) }
+      return done == parts ? nil : done.joined(separator: "\n")
     }
+    // Sentence by sentence first, so a value never swallows a neighbouring sentence.
     var end = source.endIndex
     while let stop = source.range(of: ". ", options: .backwards, range: source.startIndex..<end) {
       let head = String(source[..<source.index(after: stop.lowerBound)])
@@ -107,8 +176,27 @@ public enum L10n {
       }
       end = stop.lowerBound
     }
+    let range = NSRange(source.startIndex..., in: source)
+    for (key, pattern) in templatePatterns {
+      guard let match = pattern.firstMatch(in: source, range: range), var result = lookup(key)
+      else { continue }
+      for index in stride(from: match.numberOfRanges - 1, to: 0, by: -1) {
+        guard let value = Range(match.range(at: index), in: source) else { return nil }
+        result = result.replacingOccurrences(of: "%\(index)$@", with: translated(String(source[value]), lookup: lookup))
+      }
+      return result
+    }
     return nil
   }
+
+  /// A value inside a sentence, or one line of several: translated when it is itself a known
+  /// sentence. Single words stay as they are, because they may be the name of an app or a file.
+  private static func translated(_ value: String, lookup: (String) -> String?) -> String {
+    value.contains(" ") ? compose(value, lookup: lookup) ?? value : value
+  }
+
+  /// Results of the slower path, so redrawing a view does not search the templates again.
+  private nonisolated(unsafe) static let composed = NSCache<NSString, NSString>()
 
   public static func text(_ source: String) -> String {
     let language =
@@ -126,16 +214,23 @@ public enum L10n {
       if localized != missing { return localized }
     }
 
-    if language != .english, source.contains(" "),
-      let composed = compose(
-        source,
-        lookup: { key in
-          let value = bundle.localizedString(forKey: key, value: missing, table: "Localizable")
-          return value == missing ? nil : value
-        })
-    {
-      return composed
+    if source.contains(" ") {
+      let cacheKey = (language.rawValue + "\u{1F}" + source) as NSString
+      if let known = composed.object(forKey: cacheKey) { return known as String }
+      let lookup = { (key: String) -> String? in
+        let value = bundle.localizedString(forKey: key, value: missing, table: "Localizable")
+        return value == missing ? nil : value
+      }
+      let result = compose(source, lookup: lookup) ?? fallback(source, language, bundle)
+      composed.setObject(result as NSString, forKey: cacheKey)
+      return result
     }
+    return fallback(source, language, bundle)
+  }
+
+  private static func fallback(_ source: String, _ language: AppLanguage, _ bundle: Bundle)
+    -> String
+  {
     guard language != .vietnamese else { return source }
     return phraseKeys.reduce(source) { result, phrase in
       for table in ["Storage", "Changes"] {

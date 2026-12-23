@@ -11,7 +11,7 @@ public enum AppMetadata {
   public static let bundleIdentifier = "com.thang.toolbox"
 
   public static var version: String {
-    Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String ?? "3.6.0"
+    Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String ?? "3.6.1"
   }
 
   public static var build: String {

@@ -119,6 +119,36 @@ for file in sentenceFiles {
     }
   }
 }
+// Vietnamese sources are the base language of the storage and change modules: each one needs the
+// other three languages, or people using those would see Vietnamese.
+let vietnameseLetters = CharacterSet(charactersIn: "ăđơưạảãấầẩẫậắằẳẵặẹẻẽếềểễệỉịọỏốồổỗộớờởỡợụủứừửữựỳỵỷỹ")
+let notShown: Set<String> = ["ảnh chụp màn hình", "đ", "Đ"]
+func generic(_ key: String) -> String {
+  key.replacingOccurrences(of: "%lld", with: "%@").replacingOccurrences(of: "%d", with: "%@")
+    .replacingOccurrences(of: "%%", with: "%")
+}
+let genericKeys = languageKeys.map { ($0.0, Set($0.1.map(generic))) }
+var vietnameseCount = 0
+for module in ["MacinityStorage", "MacinityChanges", "MacinityCore"] {
+  let files = manager.enumerator(
+    at: sources.appendingPathComponent(module), includingPropertiesForKeys: nil)
+  while let url = files?.nextObject() as? URL {
+    guard url.pathExtension == "swift", url.lastPathComponent != "Localization.swift" else { continue }
+    for line in try String(contentsOf: url, encoding: .utf8).split(separator: "\n")
+    where !line.drop(while: { $0 == " " }).hasPrefix("//") {
+      for literal in stringLiterals(in: String(line)) {
+        let text = generic(literal.trimmingCharacters(in: .whitespaces))
+        guard text.lowercased().unicodeScalars.contains(where: vietnameseLetters.contains),
+          !notShown.contains(text)
+        else { continue }
+        vietnameseCount += 1
+        for (language, keys) in genericKeys where language != "vi" && !keys.contains(text) {
+          sentenceProblems.append("Missing \(language) text: \(text)")
+        }
+      }
+    }
+  }
+}
 for text in sentences.sorted() {
   for (language, keys) in languageKeys where !keys.contains(text) {
     sentenceProblems.append("Missing \(language) sentence: \(text)")
@@ -135,5 +165,6 @@ if !missingEnglish.isEmpty || !missingVietnamese.isEmpty || !sentenceProblems.is
   exit(1)
 }
 
+print("PASS: \(vietnameseCount) Vietnamese texts have the other three languages")
 print("PASS: \(sentences.count) composed sentences have all four languages")
 print("PASS: \(literalKeys.count) literal L10n keys have English and Vietnamese coverage")

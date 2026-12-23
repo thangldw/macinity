@@ -399,15 +399,15 @@ struct DuplicateScanner: Sendable {
     let reportURL = reports.appendingPathComponent(
       "duplicates_\(formatter.string(from: Date())).txt")
     var lines = [
-      "BÁO CÁO TỆP TRÙNG LẶP — DISKORA",
+      "BÁO CÁO TỆP TRÙNG LẶP — MACINITY",
       "Thời gian: \(Date().formatted(date: .numeric, time: .standard))",
       "Vị trí quét: \(rootURL.path)",
       "Đã chuyển vào Trash: \(records.count) tệp — \(ByteCount.string(movedBytes))",
       String(repeating: "-", count: 72),
-    ]
+    ].map(L10n.text)
     for record in records {
-      lines.append("Bản giữ lại: \(record.original)")
-      lines.append("Đã chuyển:   \(record.duplicate)")
+      lines.append(L10n.text("Bản giữ lại: \(record.original)"))
+      lines.append(L10n.text("Đã chuyển:   \(record.duplicate)"))
       lines.append(String(repeating: "-", count: 40))
     }
     try lines.joined(separator: "\n").write(to: reportURL, atomically: true, encoding: .utf8)

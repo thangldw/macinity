@@ -120,7 +120,7 @@ struct HistoryView: View {
           .textSelection(.enabled)
       }
       ForEach(activity.errors, id: \.self) { message in
-        Text(message)
+        Text(L10n.text(message))
           .font(.caption)
           .foregroundStyle(MacinityTheme.critical)
       }

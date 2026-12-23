@@ -200,7 +200,7 @@ struct InstallTraceDropView: View {
           do {
             try coordinator.resumeInterruptedTrace()
             selectedInstaller = coordinator.activeMetadata
-            sessionTitle = coordinator.activeMetadata?.displayName ?? "Install Trace khôi phục"
+            sessionTitle = coordinator.activeMetadata?.displayName ?? L10n.text("Install Trace khôi phục")
           } catch {
             errorMessage = error.localizedDescription
           }

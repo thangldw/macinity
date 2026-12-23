@@ -58,7 +58,7 @@ final class ChangeoraViewModel: ObservableObject {
 
   func startWatching() {
     guard activeSnapshot == nil, !isScanning else { return }
-    capture(name: "Trước thay đổi") { [weak self] snapshot in
+    capture(name: L10n.text("Trước thay đổi")) { [weak self] snapshot in
       guard let self else { return }
       do {
         try store.saveActiveSnapshot(snapshot)
@@ -75,7 +75,7 @@ final class ChangeoraViewModel: ObservableObject {
   func finishWatching(title: String) {
     guard let baseline = activeSnapshot, !isScanning else { return }
     let events = eventJournal.stop()
-    capture(name: "Sau thay đổi") { [weak self] snapshot in
+    capture(name: L10n.text("Sau thay đổi")) { [weak self] snapshot in
       guard let self else { return }
       let comparison = diffEngine.compare(
         before: baseline, after: snapshot, events: events,
@@ -83,7 +83,7 @@ final class ChangeoraViewModel: ObservableObject {
       ).compacted()
       let cleanTitle = title.trimmingCharacters(in: .whitespacesAndNewlines)
       let session = WatchSession(
-        title: cleanTitle.isEmpty ? "Phiên thay đổi" : cleanTitle,
+        title: cleanTitle.isEmpty ? L10n.text("Phiên thay đổi") : cleanTitle,
         startedAt: baseline.createdAt,
         finishedAt: snapshot.createdAt,
         comparison: comparison,
@@ -188,11 +188,11 @@ final class ChangeoraViewModel: ObservableObject {
       "",
       "| Mức | Thay đổi | Loại | Tên | Đường dẫn | Attribution | Lý do |",
       "| --- | --- | --- | --- | --- | --- | --- |",
-    ]
+    ].map(L10n.text)
     lines += comparison.changes.map { change in
       let item = change.item
       return
-        "| \(change.risk.title) | \(change.kind.rawValue) | \(item.category.rawValue) | \(escape(item.name)) | `\(escape(redact(item.path)))` | \(escape(change.attributedApplication ?? item.ownerHint ?? "—")) | \(escape(change.riskReason ?? "—")) |"
+        "| \(L10n.text(change.risk.title)) | \(L10n.text(change.kind.rawValue)) | \(L10n.text(item.category.rawValue)) | \(escape(item.name)) | `\(escape(redact(item.path)))` | \(escape(change.attributedApplication ?? item.ownerHint ?? "—")) | \(escape(change.riskReason.map(L10n.text) ?? "—")) |"
     }
     lines.append("")
     lines.append("Generated locally by Macinity \(AppMetadata.version).")
